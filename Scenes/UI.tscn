@@ -9,7 +9,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_ig5si"]
 font_size = 13
 
-[node name="UI" type="Control" node_paths=PackedStringArray("custom_res_text_box", "fps_text", "custom_res", "profiler")]
+[node name="UI" type="Control" node_paths=PackedStringArray("custom_res_text_box", "fps_text", "custom_res", "profiler", "account_label", "logout_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,6 +24,8 @@ custom_res_text_box = NodePath("HBoxContainer/VBoxContainer/custom_resolution/cu
 fps_text = NodePath("HBoxContainer/VBoxContainer2/profiler")
 custom_res = [NodePath("HBoxContainer/VBoxContainer/custom_resolution"), NodePath("HBoxContainer/VBoxContainer/custom_resolution_apply_label")]
 profiler = [NodePath("HBoxContainer/VBoxContainer2/profiler"), NodePath("HBoxContainer/VBoxContainer2/HSeparator")]
+account_label = NodePath("HBoxContainer/VBoxContainer2/account_label")
+logout_button = NodePath("HBoxContainer/VBoxContainer2/logout_button")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 1
@@ -161,8 +163,24 @@ theme_override_styles/separator = ExtResource("2_j6um5")
 layout_mode = 2
 text = "To capture/uncapture cursor, press ESC"
 
+[node name="HSeparator3" type="HSeparator" parent="HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_styles/separator = ExtResource("2_j6um5")
+
+[node name="account_label" type="Label" parent="HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = ""
+autowrap_mode = 2
+
+[node name="logout_button" type="Button" parent="HBoxContainer/VBoxContainer2"]
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "Log Out"
+
 [connection signal="item_selected" from="HBoxContainer/VBoxContainer/time_of_day_select" to="." method="_on_time_selected"]
 [connection signal="item_selected" from="HBoxContainer/VBoxContainer/resolution_select" to="." method="_on_res_selected"]
 [connection signal="text_submitted" from="HBoxContainer/VBoxContainer/custom_resolution/custom_resolution_input" to="." method="_on_custom_res_input"]
 [connection signal="item_selected" from="HBoxContainer/VBoxContainer/quality_select" to="." method="_on_quality_selected"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/Button" to="." method="_on_quit_selected"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer2/logout_button" to="." method="_on_logout_pressed"]

@@ -24,6 +24,10 @@ boot_splash/stretch_mode=0
 boot_splash/image="res://Textures/bistro_godot_loading.png"
 config/icon="res://Textures/bistro_godot.png"
 
+[autoload]
+
+AuthManager="*res://Scripts/AuthManager.gd"
+
 [display]
 
 window/size/viewport_width=1080

@@ -22,3 +22,11 @@ Build/Mac/*
 !Build/Mac/.gitkeep
 Build/Linux/*
 !Build/Linux/.gitkeep
+
+# Backend (Node/Prisma)
+backend/node_modules/
+backend/dist/
+backend/.env
+
+# Claude Code local session state
+.claude/

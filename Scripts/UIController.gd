@@ -27,6 +27,8 @@ class_name UIController
 @export var night_ambient_audio: AudioStreamPlayer
 @export var day_music: AudioStreamPlayer
 @export var night_music: AudioStreamPlayer
+@export var account_label: Label
+@export var logout_button: Button
 
 const UPPER_RES_LIMIT = 8640.0
 const LOWER_RES_LIMIT = 96.0
@@ -55,10 +57,28 @@ func _ready():
 	_on_time_selected(2)
 	
 	get_viewport().connect("size_changed", _on_viewport_resize)
-	
+
 	if !enable_profiler:
 		for control in profiler:
 			control.visible = false
+
+	AuthManager.login_succeeded.connect(_on_auth_user_changed)
+	AuthManager.session_restored.connect(_on_auth_user_changed)
+	AuthManager.logged_out.connect(_on_auth_logged_out)
+	_on_auth_logged_out()
+	if AuthManager.is_logged_in():
+		_on_auth_user_changed(AuthManager.current_user)
+
+func _on_auth_user_changed(user: Dictionary):
+	account_label.text = "Logged in as " + str(user.get("email", ""))
+	logout_button.visible = true
+
+func _on_auth_logged_out():
+	account_label.text = ""
+	logout_button.visible = false
+
+func _on_logout_pressed():
+	AuthManager.logout()
 
 func _process(delta):
 	pass

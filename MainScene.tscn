@@ -83,6 +83,7 @@
 [ext_resource type="PackedScene" uid="uid://dph2jwqw0jaw" path="res://Scenes/FoliageSound.tscn" id="76_oe8ap"]
 [ext_resource type="AudioStream" uid="uid://bn5hg5d1ypbxh" path="res://Audio/Prop Sounds/Wood/Bump3_Wood.wav" id="77_xftyf"]
 [ext_resource type="AudioStream" uid="uid://qi7xfi47dn6t" path="res://Audio/Prop Sounds/Wood/Scrape_Wood.wav" id="78_uqm4d"]
+[ext_resource type="PackedScene" path="res://Scenes/LoginScreen.tscn" id="79_login"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_u4h6w"]
 lightmap_size_hint = Vector2i(644, 462)
@@ -745,6 +746,8 @@ day_ambient_audio = NodePath("../Audio/DayAmbient")
 night_ambient_audio = NodePath("../Audio/NightAmbient")
 day_music = NodePath("../Audio/DayMusic")
 night_music = NodePath("../Audio/NightMusic")
+
+[node name="LoginScreen" parent="." instance=ExtResource("79_login")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1750846989]
 environment = ExtResource("33_vhloy")

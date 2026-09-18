@@ -6,7 +6,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Bistro-Demo-Tweaked is a Godot 4.4 (Forward+) showcase project built on the Amazon Lumberyard Bistro reference scene, demonstrating lighting/rendering quality and a walkable, physics-enabled environment. It is primarily a content/scene project — gameplay logic is a thin layer (`Scripts/`) driving lighting, UI, scalability settings, and prop audio around a large static level (`MainScene.tscn`).
 
-There is no build step, package manager, or test suite — this is a Godot editor project, not a standard software repo.
+There is no build step, package manager, or test suite for the Godot side — it's an editor project, not a standard software repo. A separate `backend/` folder holds a real Node.js/TypeScript/Prisma/PostgreSQL API (see "Backend" below) that is fully independent of the Godot project and has its own build/test tooling.
+
+## Backend (`backend/`)
+
+A standalone Express + Prisma + PostgreSQL API implementing authentication and session management (register/login/refresh/logout, JWT access tokens + rotating DB-backed refresh tokens, RBAC via a `Role` enum). Wired into the Godot client via the `AuthManager` autoload (see "Auth UI" below). See `backend/README.md` for setup, the endpoint list, and a manual curl walkthrough.
+
+Key design points worth knowing before touching this code:
+- Sessions are **not** stateless JWT-only: each login/refresh creates a row in the `Session` table (`backend/prisma/schema.prisma`) storing only a sha256 hash of the refresh token, never the raw value.
+- Refresh tokens rotate on every use (`backend/src/modules/auth/session.service.ts`) — presenting an already-used (revoked) refresh token is treated as a compromise signal and revokes every session for that user, not just the one token.
+- An expired access token returns `401 { "error": "TOKEN_EXPIRED" }` specifically (distinct from `TOKEN_INVALID`) so a client knows to call `/auth/refresh` rather than immediately bouncing to login.
+- Commands: `cd backend && npm run dev` (server), `npm test` (vitest + supertest integration tests against a real Postgres via `docker compose up -d`), `npx prisma migrate dev` (schema changes), `npm run seed` (creates `admin@example.com` / `user@example.com` dev accounts).
 
 ## Running the project
 
@@ -55,6 +65,13 @@ Impact loudness is derived from `_integrate_forces` contact impulse relative to 
 
 ### Player character
 The player is the third-party `Godot-Human-For-Scale/Human-For-Scale.tscn` addon (drag-and-drop character controller, first/third person, sprint/jump/noclip/flashlight/physics-gun) — it is not custom code in this repo; see `Godot-Human-For-Scale/README.md` for its controls. Don't modify it in place for project-specific behavior; prefer composing around it.
+
+### Auth UI (`AuthManager` + `LoginScreen`)
+`Scripts/AuthManager.gd` is the project's first autoload singleton (registered in `project.godot`) — the only code that talks to the `backend/` API or touches local session state. It owns the access/refresh tokens, the current user dict, an `HTTPRequest` + `Timer` pair (both `PROCESS_MODE_ALWAYS` so they keep working while the game is paused), and persists only the refresh token (never the access token or password) to `user://session.cfg` via `ConfigFile`. Refresh tokens rotate on every use, mirroring the backend's session design — `AuthManager` overwrites its stored token with the rotated value from every `/auth/refresh` response.
+
+`Scenes/LoginScreen.tscn` + `Scripts/LoginScreen.gd` is a modal gate instanced as a sibling of `UI` in `MainScene.tscn`. It drives itself purely off `AuthManager` signals (`session_restored`, `login_succeeded`, `session_expired`, etc.) and blocks the game via `get_tree().paused = true` — since no other node in the project overrides `process_mode`, pausing alone freezes the player controller and `UIController` by inheritance, with no changes needed to either. It sets `Input.mouse_mode = MOUSE_MODE_VISIBLE` on open but deliberately does **not** restore it on close — the Human-For-Scale controller re-captures the mouse on its own next unpaused tick, which is how the modal coexists with that addon without editing it. On launch it attempts a silent `/auth/refresh` before showing the login form, so a returning player skips straight past it.
+
+`UIController.gd` has a small `account_label`/`logout_button` pair wired to the same `AuthManager` signals, proving the round-trip end-to-end in the existing HUD rather than just closing the modal.
 
 ### Mesh/asset import conventions
 See `Meshes/Mesh_Guide.md` for the exact Blender/import steps used for collision-occlusion meshes (`*_ColOcc.glb`: generate physics, Mesh+Occluder occluder type, Trimesh shape) versus prop meshes (`*_Props.glb`: dynamic light baking, meshes extracted for per-instance RigidBody creation).

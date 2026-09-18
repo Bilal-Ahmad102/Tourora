@@ -1,0 +1,92 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/LoginScreen.gd" id="1_login"]
+[ext_resource type="StyleBox" uid="uid://dwtrhw44g5vck" path="res://Materials/separator_horizontal.tres" id="2_sep"]
+
+[node name="LoginScreen" type="Control" node_paths=PackedStringArray("email_field", "password_field", "confirm_password_field", "display_name_field", "status_label", "submit_button", "toggle_mode_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_login")
+email_field = NodePath("Panel/EmailField")
+password_field = NodePath("Panel/PasswordField")
+confirm_password_field = NodePath("Panel/ConfirmPasswordField")
+display_name_field = NodePath("Panel/DisplayNameField")
+status_label = NodePath("Panel/StatusLabel")
+submit_button = NodePath("Panel/SubmitButton")
+toggle_mode_button = NodePath("Panel/ToggleModeButton")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -150.0
+offset_right = 160.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="Panel"]
+layout_mode = 2
+text = "Sign In"
+
+[node name="StatusLabel" type="Label" parent="Panel"]
+layout_mode = 2
+text = ""
+autowrap_mode = 2
+
+[node name="EmailField" type="LineEdit" parent="Panel"]
+layout_mode = 2
+placeholder_text = "Email"
+
+[node name="PasswordField" type="LineEdit" parent="Panel"]
+layout_mode = 2
+placeholder_text = "Password"
+secret = true
+
+[node name="ConfirmPasswordField" type="LineEdit" parent="Panel"]
+visible = false
+layout_mode = 2
+placeholder_text = "Confirm Password"
+secret = true
+
+[node name="DisplayNameField" type="LineEdit" parent="Panel"]
+visible = false
+layout_mode = 2
+placeholder_text = "Display Name (optional)"
+
+[node name="HSeparator" type="HSeparator" parent="Panel"]
+layout_mode = 2
+theme_override_styles/separator = ExtResource("2_sep")
+
+[node name="SubmitButton" type="Button" parent="Panel"]
+layout_mode = 2
+focus_mode = 1
+text = "Log In"
+
+[node name="ToggleModeButton" type="Button" parent="Panel"]
+layout_mode = 2
+focus_mode = 0
+text = "Need an account? Register"
+
+[connection signal="pressed" from="Panel/SubmitButton" to="." method="_on_submit_pressed"]
+[connection signal="pressed" from="Panel/ToggleModeButton" to="." method="_on_toggle_mode"]

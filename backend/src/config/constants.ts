@@ -1,0 +1,18 @@
+export const ARGON2_OPTIONS = {
+  // argon2id, tuned for an interactive login endpoint (not a batch job).
+  memoryCost: 19456, // ~19 MB
+  timeCost: 2,
+  parallelism: 1,
+};
+
+export const REFRESH_TOKEN_BYTES = 48;
+
+export const LOGIN_RATE_LIMIT = {
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+};
+
+export const REGISTER_RATE_LIMIT = {
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+};
