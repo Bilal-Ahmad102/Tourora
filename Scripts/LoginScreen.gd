@@ -2,9 +2,13 @@ extends Control
 
 class_name LoginScreen
 
+@export var email_label: Label
 @export var email_field: LineEdit
+@export var password_label: Label
 @export var password_field: LineEdit
+@export var confirm_password_label: Label
 @export var confirm_password_field: LineEdit
+@export var display_name_label: Label
 @export var display_name_field: LineEdit
 @export var status_label: Label
 @export var submit_button: Button
@@ -110,7 +114,9 @@ func _on_toggle_mode() -> void:
 
 
 func _apply_mode() -> void:
+	confirm_password_label.visible = _mode_is_register
 	confirm_password_field.visible = _mode_is_register
+	display_name_label.visible = _mode_is_register
 	display_name_field.visible = _mode_is_register
 	submit_button.text = "Register" if _mode_is_register else "Log In"
 	toggle_mode_button.text = "Have an account? Log In" if _mode_is_register else "Need an account? Register"
@@ -138,7 +144,9 @@ func _set_busy(busy: bool) -> void:
 
 func _show_form() -> void:
 	_set_busy(false)
+	email_label.visible = true
 	email_field.visible = true
+	password_label.visible = true
 	password_field.visible = true
 	submit_button.visible = true
 	toggle_mode_button.visible = true
@@ -146,9 +154,13 @@ func _show_form() -> void:
 
 
 func _hide_form() -> void:
+	email_label.visible = false
 	email_field.visible = false
+	password_label.visible = false
 	password_field.visible = false
+	confirm_password_label.visible = false
 	confirm_password_field.visible = false
+	display_name_label.visible = false
 	display_name_field.visible = false
 	submit_button.visible = false
 	toggle_mode_button.visible = false

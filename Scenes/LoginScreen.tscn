@@ -1,9 +1,12 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://Scripts/LoginScreen.gd" id="1_login"]
-[ext_resource type="StyleBox" uid="uid://dwtrhw44g5vck" path="res://Materials/separator_horizontal.tres" id="2_sep"]
+[ext_resource type="StyleBoxFlat" path="res://Materials/panel_dark_rounded.tres" id="2_panel"]
+[ext_resource type="StyleBoxFlat" path="res://Materials/field_dark_rounded.tres" id="3_field"]
+[ext_resource type="StyleBoxFlat" path="res://Materials/field_dark_rounded_focus.tres" id="4_field_focus"]
+[ext_resource type="StyleBoxFlat" path="res://Materials/field_dark_rounded_hover.tres" id="5_field_hover"]
 
-[node name="LoginScreen" type="Control" node_paths=PackedStringArray("email_field", "password_field", "confirm_password_field", "display_name_field", "status_label", "submit_button", "toggle_mode_button")]
+[node name="LoginScreen" type="Control" node_paths=PackedStringArray("email_label", "email_field", "password_label", "password_field", "confirm_password_label", "confirm_password_field", "display_name_label", "display_name_field", "status_label", "submit_button", "toggle_mode_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,13 +15,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
 script = ExtResource("1_login")
-email_field = NodePath("Panel/EmailField")
-password_field = NodePath("Panel/PasswordField")
-confirm_password_field = NodePath("Panel/ConfirmPasswordField")
-display_name_field = NodePath("Panel/DisplayNameField")
-status_label = NodePath("Panel/StatusLabel")
-submit_button = NodePath("Panel/SubmitButton")
-toggle_mode_button = NodePath("Panel/ToggleModeButton")
+email_label = NodePath("PanelContainer/Form/EmailLabel")
+email_field = NodePath("PanelContainer/Form/EmailField")
+password_label = NodePath("PanelContainer/Form/PasswordLabel")
+password_field = NodePath("PanelContainer/Form/PasswordField")
+confirm_password_label = NodePath("PanelContainer/Form/ConfirmPasswordLabel")
+confirm_password_field = NodePath("PanelContainer/Form/ConfirmPasswordField")
+display_name_label = NodePath("PanelContainer/Form/DisplayNameLabel")
+display_name_field = NodePath("PanelContainer/Form/DisplayNameField")
+status_label = NodePath("PanelContainer/Form/StatusLabel")
+submit_button = NodePath("PanelContainer/Form/SubmitButton")
+toggle_mode_button = NodePath("PanelContainer/Form/ToggleModeButton")
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 1
@@ -30,63 +37,116 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Panel" type="VBoxContainer" parent="."]
-custom_minimum_size = Vector2(320, 0)
+[node name="PanelContainer" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -160.0
-offset_top = -150.0
-offset_right = 160.0
-offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = ExtResource("2_panel")
 
-[node name="TitleLabel" type="Label" parent="Panel"]
+[node name="Form" type="VBoxContainer" parent="PanelContainer"]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/Form"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.85098, 0.870588, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
 text = "Sign In"
 
-[node name="StatusLabel" type="Label" parent="Panel"]
+[node name="StatusLabel" type="Label" parent="PanelContainer/Form"]
 layout_mode = 2
-text = ""
+theme_override_colors/font_color = Color(0.87451, 0.643137, 0.376471, 1)
+horizontal_alignment = 1
 autowrap_mode = 2
+text = ""
 
-[node name="EmailField" type="LineEdit" parent="Panel"]
+[node name="EmailLabel" type="Label" parent="PanelContainer/Form"]
 layout_mode = 2
-placeholder_text = "Email"
+theme_override_colors/font_color = Color(0.639216, 0.647059, 0.678431, 0.85098)
+theme_override_font_sizes/font_size = 13
+text = "EMAIL"
 
-[node name="PasswordField" type="LineEdit" parent="Panel"]
+[node name="EmailField" type="LineEdit" parent="PanelContainer/Form"]
 layout_mode = 2
-placeholder_text = "Password"
+theme_override_colors/font_color = Color(0.831373, 0.831373, 0.847059, 0.94902)
+theme_override_colors/font_placeholder_color = Color(1, 1, 1, 0.349020)
+theme_override_styles/normal = ExtResource("3_field")
+theme_override_styles/focus = ExtResource("4_field_focus")
+placeholder_text = "you@example.com"
+
+[node name="PasswordLabel" type="Label" parent="PanelContainer/Form"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.647059, 0.678431, 0.85098)
+theme_override_font_sizes/font_size = 13
+text = "PASSWORD"
+
+[node name="PasswordField" type="LineEdit" parent="PanelContainer/Form"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831373, 0.831373, 0.847059, 0.94902)
+theme_override_colors/font_placeholder_color = Color(1, 1, 1, 0.349020)
+theme_override_styles/normal = ExtResource("3_field")
+theme_override_styles/focus = ExtResource("4_field_focus")
+placeholder_text = "********"
 secret = true
 
-[node name="ConfirmPasswordField" type="LineEdit" parent="Panel"]
+[node name="ConfirmPasswordLabel" type="Label" parent="PanelContainer/Form"]
 visible = false
 layout_mode = 2
-placeholder_text = "Confirm Password"
+theme_override_colors/font_color = Color(0.639216, 0.647059, 0.678431, 0.85098)
+theme_override_font_sizes/font_size = 13
+text = "CONFIRM PASSWORD"
+
+[node name="ConfirmPasswordField" type="LineEdit" parent="PanelContainer/Form"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.831373, 0.831373, 0.847059, 0.94902)
+theme_override_colors/font_placeholder_color = Color(1, 1, 1, 0.349020)
+theme_override_styles/normal = ExtResource("3_field")
+theme_override_styles/focus = ExtResource("4_field_focus")
+placeholder_text = "********"
 secret = true
 
-[node name="DisplayNameField" type="LineEdit" parent="Panel"]
+[node name="DisplayNameLabel" type="Label" parent="PanelContainer/Form"]
 visible = false
 layout_mode = 2
-placeholder_text = "Display Name (optional)"
+theme_override_colors/font_color = Color(0.639216, 0.647059, 0.678431, 0.85098)
+theme_override_font_sizes/font_size = 13
+text = "DISPLAY NAME (OPTIONAL)"
 
-[node name="HSeparator" type="HSeparator" parent="Panel"]
+[node name="DisplayNameField" type="LineEdit" parent="PanelContainer/Form"]
+visible = false
 layout_mode = 2
-theme_override_styles/separator = ExtResource("2_sep")
+theme_override_colors/font_color = Color(0.831373, 0.831373, 0.847059, 0.94902)
+theme_override_colors/font_placeholder_color = Color(1, 1, 1, 0.349020)
+theme_override_styles/normal = ExtResource("3_field")
+theme_override_styles/focus = ExtResource("4_field_focus")
+placeholder_text = "Traveler"
 
-[node name="SubmitButton" type="Button" parent="Panel"]
+[node name="SubmitButton" type="Button" parent="PanelContainer/Form"]
+custom_minimum_size = Vector2(0, 38)
 layout_mode = 2
 focus_mode = 1
+theme_override_colors/font_color = Color(0.85098, 0.85098, 0.870588, 1)
+theme_override_styles/normal = ExtResource("3_field")
+theme_override_styles/hover = ExtResource("5_field_hover")
+theme_override_styles/pressed = ExtResource("4_field_focus")
+theme_override_styles/focus = ExtResource("4_field_focus")
 text = "Log In"
 
-[node name="ToggleModeButton" type="Button" parent="Panel"]
+[node name="ToggleModeButton" type="Button" parent="PanelContainer/Form"]
 layout_mode = 2
 focus_mode = 0
+theme_override_colors/font_color = Color(0.560784, 0.6, 0.792157, 1)
+theme_override_colors/font_hover_color = Color(0.694118, 0.72549, 0.882353, 1)
+flat = true
 text = "Need an account? Register"
 
-[connection signal="pressed" from="Panel/SubmitButton" to="." method="_on_submit_pressed"]
-[connection signal="pressed" from="Panel/ToggleModeButton" to="." method="_on_toggle_mode"]
+[connection signal="pressed" from="PanelContainer/Form/SubmitButton" to="." method="_on_submit_pressed"]
+[connection signal="pressed" from="PanelContainer/Form/ToggleModeButton" to="." method="_on_toggle_mode"]
