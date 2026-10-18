@@ -1,7 +1,11 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://gon2ds1btohy"]
 
 [ext_resource type="PackedScene" path="res://Scenes/LoginScreen.tscn" id="1_login"]
+[ext_resource type="PackedScene" uid="uid://cs7jqc4cd1fx4" path="res://Assets/Lighthouse_Tower.glb" id="2_uu6xs"]
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=301667617]
 
-[node name="LoginScreen" parent="." instance=ExtResource("1_login")]
+[node name="LoginScreen" parent="." unique_id=1594117967 instance=ExtResource("1_login")]
+
+[node name="Lighthouse_Tower" parent="." unique_id=1001592825 instance=ExtResource("2_uu6xs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2084107, 0, -5.2056904)

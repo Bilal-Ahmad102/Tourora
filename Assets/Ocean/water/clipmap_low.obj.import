@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://chrrwybdy63c8"
+path="res://.godot/imported/clipmap_low.obj-82844cca0b0ca1bf25486bac6c9dbac5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/clipmap_low.obj-82844cca0b0ca1bf25486bac6c9dbac5.mesh"]
+
+source_file="res://Assets/Ocean/water/clipmap_low.obj"
+dest_files=["res://.godot/imported/clipmap_low.obj-82844cca0b0ca1bf25486bac6c9dbac5.mesh", "res://.godot/imported/clipmap_low.obj-82844cca0b0ca1bf25486bac6c9dbac5.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,1 @@
+coast_distance.png: meters from the nearest cliff or rock (0 to 32 m as 0 to 255), over world X -110..110 and Z -75..145. Baked from the Headland polygon and the Rocks footprints. Rebake if the coastline or rocks move.

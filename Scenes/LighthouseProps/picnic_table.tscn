@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Props/wooden_picnic_table/wooden_picnic_table.gltf" id="1_table"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(3.04, 0.75, 2.24)
+
+[node name="PicnicTable" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_table")]
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.375, 0)
+shape = SubResource("shape")

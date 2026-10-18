@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://c8u4sy0hibct0"
+path="res://.godot/imported/transpose.glsl-e70b079e8fedc034e057c87a3038b585.res"
+
+[deps]
+
+source_file="res://Assets/Ocean/shaders/compute/transpose.glsl"
+dest_files=["res://.godot/imported/transpose.glsl-e70b079e8fedc034e057c87a3038b585.res"]
+
+[params]
+

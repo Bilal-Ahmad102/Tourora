@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/tree_lod.gd" id="1_lod"]
+[ext_resource type="PackedScene" path="res://Assets/Props/searsia_medium/searsia_medium.gltf" id="2_near"]
+[ext_resource type="PackedScene" path="res://Assets/Props/searsia_medium_far/searsia_medium_far.gltf" id="3_far"]
+
+[sub_resource type="CylinderShape3D" id="trunk_shape"]
+height = 2.5
+radius = 0.12
+
+[node name="Tree" type="StaticBody3D" node_paths=PackedStringArray("near_model", "far_model", "shadow_model")]
+script = ExtResource("1_lod")
+near_model = NodePath("Model")
+far_model = NodePath("ModelFar")
+shadow_model = NodePath("ShadowProxy")
+
+[node name="Model" parent="." instance=ExtResource("2_near")]
+
+[node name="ModelFar" parent="." instance=ExtResource("3_far")]
+
+[node name="ShadowProxy" parent="." instance=ExtResource("3_far")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.25, 0)
+shape = SubResource("trunk_shape")

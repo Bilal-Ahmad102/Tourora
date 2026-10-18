@@ -1,0 +1,2397 @@
+[gd_scene format=4 uid="uid://ckcnoch2e5khn"]
+
+[ext_resource type="Shader" uid="uid://cvd0x7lon1ur6" path="res://addons/sky_3d/shaders/SkyMaterial.gdshader" id="29_7dd64"]
+[ext_resource type="Texture2D" uid="uid://cfqk60lpl5ljv" path="res://addons/sky_3d/assets/resources/SNoise.tres" id="30_mwvja"]
+[ext_resource type="Texture2D" uid="uid://cecwdqjol0ckd" path="res://addons/sky_3d/assets/textures/noiseClouds.png" id="31_l7h32"]
+[ext_resource type="Texture2D" uid="uid://2r8ylu6rg5dp" path="res://addons/sky_3d/assets/thirdparty/textures/moon/MoonMap.png" id="32_qgegq"]
+[ext_resource type="Texture2D" uid="uid://djpfuyxkryegn" path="res://addons/sky_3d/assets/textures/noise.jpg" id="33_sxh4h"]
+[ext_resource type="Texture2D" uid="uid://bm7dot7t7u1q4" path="res://addons/sky_3d/assets/thirdparty/textures/milkyway/StarField.jpg" id="34_fq5hk"]
+[ext_resource type="Texture2D" uid="uid://c1vwcdcdvb74a" path="res://addons/sky_3d/assets/thirdparty/textures/milkyway/Milkyway.jpg" id="35_urpeu"]
+[ext_resource type="Script" uid="uid://b4tkplvh7fq40" path="res://addons/sky_3d/src/SkyDome.gd" id="37_m62fh"]
+[ext_resource type="Script" uid="uid://cjmkcj8hwm7ts" path="res://addons/sky_3d/src/TimeOfDay.gd" id="38_ol86x"]
+[ext_resource type="PackedScene" uid="uid://jgl7ov75y2kg" path="res://Assets/Light House/Lighthouse_Tower_Withtexture.glb" id="65_tg7tt"]
+[ext_resource type="Script" uid="uid://nyr3s0x4q58p" path="res://Scripts/ambient_audio.gd" id="ambient_audio"]
+[ext_resource type="Texture2D" uid="uid://xjnn46oou4wh" path="res://Assets/Textures/asphalt_02/asphalt_02_diff_2k.jpg" id="asphalt_diff"]
+[ext_resource type="Texture2D" uid="uid://cjdt8el4q1e8c" path="res://Assets/Textures/asphalt_02/asphalt_02_nor_gl_2k.jpg" id="asphalt_nor_gl"]
+[ext_resource type="Texture2D" uid="uid://xdpxedtw23xt" path="res://Assets/Textures/asphalt_02/asphalt_02_rough_2k.jpg" id="asphalt_rough"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/bench.tscn" id="bench"]
+[ext_resource type="Texture2D" uid="uid://dwooaw2dwoks1" path="res://Assets/Textures/dirt/dirt_diff_2k.jpg" id="dirt_diff"]
+[ext_resource type="Texture2D" uid="uid://qj7iu2bbpvnd" path="res://Assets/Textures/dirt/dirt_disp_2k.jpg" id="dirt_height"]
+[ext_resource type="Texture2D" uid="uid://djuv7cp8ke1qy" path="res://Assets/Textures/dirt/dirt_nor_gl_2k.jpg" id="dirt_nor_gl"]
+[ext_resource type="Texture2D" uid="uid://8eqyluvdsucx" path="res://Assets/Textures/dirt/dirt_rough_2k.jpg" id="dirt_rough"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/flagpole.tscn" id="flagpole"]
+[ext_resource type="Script" uid="uid://c7ugrgvvy0d08" path="res://Scripts/flower_clump.gd" id="flower_clump_script"]
+[ext_resource type="Script" uid="uid://ddlunigg1iwhp" path="res://Scripts/grass_clump.gd" id="grass_clump_script"]
+[ext_resource type="Texture2D" uid="uid://cickblqwtwtaf" path="res://Assets/Textures/Grass004/Grass004_2K-JPG_Color.jpg" id="grass_diff"]
+[ext_resource type="Texture2D" uid="uid://b5x7el41h6k0e" path="res://Assets/Textures/Grass004/Grass004_2K-JPG_Displacement.jpg" id="grass_height"]
+[ext_resource type="Texture2D" uid="uid://b77h64666fa1w" path="res://Assets/Textures/Grass004/Grass004_2K-JPG_NormalGL.jpg" id="grass_nor_gl"]
+[ext_resource type="Texture2D" uid="uid://dy6j51k2yxo8b" path="res://Assets/Textures/Grass004/Grass004_2K-JPG_Roughness.jpg" id="grass_rough"]
+[ext_resource type="Shader" uid="uid://b0cbsxeg55tni" path="res://Materials/grass.gdshader" id="grass_shader"]
+[ext_resource type="Shader" uid="uid://kgg2qn7g46rp" path="res://Materials/headland_ground.gdshader" id="ground_shader"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/info_sign.tscn" id="info_sign"]
+[ext_resource type="Script" uid="uid://bryglhpt6ayai" path="res://Scripts/nature_materials.gd" id="nature_materials"]
+[ext_resource type="Script" path="res://Scripts/ocean.gd" id="ocean_script"]
+[ext_resource type="Script" path="res://Assets/Ocean/water/wave_cascade_parameters.gd" id="ocean_cascade"]
+[ext_resource type="Material" path="res://Assets/Ocean/water/mat_water.tres" id="ocean_mat"]
+[ext_resource type="ArrayMesh" path="res://Assets/Ocean/water/clipmap_high.obj" id="ocean_mesh"]
+[ext_resource type="Shader" path="res://Assets/Ocean/shaders/sea_spray.gdshader" id="ocean_spray_shader"]
+[ext_resource type="Material" path="res://Assets/Ocean/water/mat_spray.tres" id="ocean_spray_process"]
+[ext_resource type="Texture2D" path="res://Assets/Ocean/water/sea_spray.png" id="ocean_spray_texture"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/picnic_table.tscn" id="picnic_table"]
+[ext_resource type="PackedScene" uid="uid://b7jhe4fob784n" path="res://Assets/Plants/celandine_01/celandine_01.gltf" id="plant_celandine_01"]
+[ext_resource type="PackedScene" uid="uid://ok6evgc37cjq" path="res://Assets/Plants/crystalline_iceplant/crystalline_iceplant.gltf" id="plant_crystalline_iceplant"]
+[ext_resource type="PackedScene" uid="uid://b0h60etlc23mc" path="res://Assets/Plants/dandelion_01/dandelion_01.gltf" id="plant_dandelion_01"]
+[ext_resource type="PackedScene" uid="uid://t8aw45sr4htp" path="res://Assets/Plants/fern_02/fern_02.gltf" id="plant_fern_02"]
+[ext_resource type="PackedScene" uid="uid://co6d8yv480st5" path="res://Assets/Plants/flower_empodium/flower_empodium.gltf" id="plant_flower_empodium"]
+[ext_resource type="PackedScene" uid="uid://cm25d1hxhxuk4" path="res://Assets/Plants/flower_gazania/flower_gazania.gltf" id="plant_flower_gazania"]
+[ext_resource type="PackedScene" uid="uid://c6pa7f3o1c016" path="res://Assets/Plants/flower_heliophila/flower_heliophila.gltf" id="plant_flower_heliophila"]
+[ext_resource type="PackedScene" uid="uid://dbdndylsdbx0r" path="res://Assets/Plants/flower_stinkkruid/flower_stinkkruid.gltf" id="plant_flower_stinkkruid"]
+[ext_resource type="PackedScene" uid="uid://cwqobxr1gdp45" path="res://Assets/Plants/flower_ursinia/flower_ursinia.gltf" id="plant_flower_ursinia"]
+[ext_resource type="PackedScene" uid="uid://bf3yyxt37sub5" path="res://Assets/Plants/nettle_plant/nettle_plant.gltf" id="plant_nettle_plant"]
+[ext_resource type="PackedScene" uid="uid://dxeybc02dlxtj" path="res://Assets/Plants/periwinkle_plant/periwinkle_plant.gltf" id="plant_periwinkle_plant"]
+[ext_resource type="PackedScene" uid="uid://bsr7f5ylijj3a" path="res://Assets/Plants/searsia_lucida/searsia_lucida.gltf" id="plant_searsia_lucida"]
+[ext_resource type="PackedScene" uid="uid://d36x85uf8fotn" path="res://Assets/Plants/shrub_01/shrub_01.gltf" id="plant_shrub_01"]
+[ext_resource type="PackedScene" uid="uid://4nc5ragsoq0p" path="res://Assets/Plants/shrub_02/shrub_02.gltf" id="plant_shrub_02"]
+[ext_resource type="PackedScene" uid="uid://ljmqujkxh0f1" path="res://Assets/Plants/shrub_03/shrub_03.gltf" id="plant_shrub_03"]
+[ext_resource type="PackedScene" uid="uid://1r40t6l1oeg2" path="res://Assets/Plants/shrub_sorrel_01/shrub_sorrel_01.gltf" id="plant_shrub_sorrel_01"]
+[ext_resource type="Script" uid="uid://bq1dsfujogvoj" path="res://Scripts/plant_spawn.gd" id="plant_spawn"]
+[ext_resource type="PackedScene" uid="uid://dekv6bcwalrxe" path="res://Assets/Plants/weed_plant_02/weed_plant_02.gltf" id="plant_weed_plant_02"]
+[ext_resource type="PackedScene" uid="uid://cwje878qmrr4y" path="res://Assets/Plants/wild_rooibos_bush/wild_rooibos_bush.gltf" id="plant_wild_rooibos_bush"]
+[ext_resource type="PackedScene" uid="uid://dyyxe0wfb6oyr" path="res://Player/Player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/rock_boulder_01.tscn" id="rock_boulder_01"]
+[ext_resource type="Texture2D" uid="uid://c21ss1an743bi" path="res://Assets/Textures/cliff_side/cliff_side_diff_2k.jpg" id="rock_diff"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/rock_namaqualand_boulder_02.tscn" id="rock_namaqualand_boulder_02"]
+[ext_resource type="Texture2D" uid="uid://d2dqtgqm4th4b" path="res://Assets/Textures/cliff_side/cliff_side_nor_gl_2k.jpg" id="rock_nor_gl"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/rock_rock_07.tscn" id="rock_rock_07"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/rock_rock_09.tscn" id="rock_rock_09"]
+[ext_resource type="Texture2D" uid="uid://dupjmyssplow3" path="res://Assets/Textures/cliff_side/cliff_side_rough_2k.jpg" id="rock_rough"]
+[ext_resource type="Script" uid="uid://deo0gxkmk2ahd" path="res://addons/sky_3d/src/Sky3D.gd" id="sky"]
+[ext_resource type="Script" uid="uid://1lv63ebdmluj" path="res://Scripts/snow_cover.gd" id="snow_cover"]
+[ext_resource type="Texture2D" uid="uid://6j52135cr8ex" path="res://Assets/Textures/snow/snow_02_diff_2k.jpg" id="snow_diff"]
+[ext_resource type="Texture2D" uid="uid://dsadberee5tae" path="res://Assets/Textures/snow/snow_02_nor_gl_2k.jpg" id="snow_nor_gl"]
+[ext_resource type="Texture2D" uid="uid://cku8ot2owvwww" path="res://Assets/Textures/snow/snow_02_rough_2k.jpg" id="snow_rough"]
+[ext_resource type="Script" uid="uid://d165lmmxkrq2q" path="res://Scripts/time_of_day_ui.gd" id="todui"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/tree_01.tscn" id="tree_01"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/tree_02.tscn" id="tree_02"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/tree_03.tscn" id="tree_03"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/tree_04.tscn" id="tree_04"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/tree_05.tscn" id="tree_05"]
+[ext_resource type="Script" uid="uid://dfw8724jxbn8" path="res://Scripts/vegetation_scatter.gd" id="vegetation"]
+[ext_resource type="Script" uid="uid://c78nh6prur0to" path="res://Scripts/weather_manager.gd" id="weather"]
+
+[sub_resource type="FastNoiseLite" id="noise_gen"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="noise_tex"]
+noise = SubResource("noise_gen")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ground_mat"]
+render_priority = 0
+shader = ExtResource("ground_shader")
+shader_parameter/grass_albedo = ExtResource("grass_diff")
+shader_parameter/grass_normal = ExtResource("grass_nor_gl")
+shader_parameter/grass_rough = ExtResource("grass_rough")
+shader_parameter/dirt_albedo = ExtResource("dirt_diff")
+shader_parameter/dirt_normal = ExtResource("dirt_nor_gl")
+shader_parameter/dirt_rough = ExtResource("dirt_rough")
+shader_parameter/rock_albedo = ExtResource("rock_diff")
+shader_parameter/rock_normal = ExtResource("rock_nor_gl")
+shader_parameter/rock_rough = ExtResource("rock_rough")
+shader_parameter/noise = SubResource("noise_tex")
+shader_parameter/grass_height = ExtResource("grass_height")
+shader_parameter/dirt_height = ExtResource("dirt_height")
+shader_parameter/snow_albedo = ExtResource("snow_diff")
+shader_parameter/snow_normal = ExtResource("snow_nor_gl")
+shader_parameter/snow_rough = ExtResource("snow_rough")
+shader_parameter/grass_tile = 4.0
+shader_parameter/dirt_tile = 3.0
+shader_parameter/rock_tile = 10.0
+shader_parameter/snow_tile = 6.0
+shader_parameter/snow_brightness = 1.3
+shader_parameter/snow_contrast = 0.45
+shader_parameter/rock_tint = Color(1, 0.92, 0.78, 1)
+shader_parameter/dirt_radius = 34.0
+shader_parameter/grass_roughness_min = 0.85
+shader_parameter/grass_specular = 0.2
+shader_parameter/height_blend_depth = 0.15
+shader_parameter/tiling_break_scale = 3.7
+shader_parameter/macro_strength = 0.22
+shader_parameter/macro_warm = Color(1.08, 1.02, 0.82, 1)
+shader_parameter/tall_grass_start = 20.0
+shader_parameter/tall_grass_full = 30.0
+shader_parameter/under_grass_amount = 0.55
+shader_parameter/under_grass_color = Color(0.1, 0.12, 0.04, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tg7tt"]
+shader = ExtResource("29_7dd64")
+shader_parameter/sky_visible = true
+shader_parameter/color_correction = Vector2(0, 1)
+shader_parameter/ground_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/horizon_offset = 0.0
+shader_parameter/atm_darkness = 0.5
+shader_parameter/atm_sun_intensity = 18.0
+shader_parameter/atm_day_tint = Color(0.807843, 0.909804, 1, 1)
+shader_parameter/atm_horizon_light_tint = Color(0.980392, 0.635294, 0.462745, 1)
+shader_parameter/atm_night_tint = Color(0, 0, 0, 0)
+shader_parameter/atm_level_params = Vector3(1, 0, 0)
+shader_parameter/atm_thickness = 0.7
+shader_parameter/atm_beta_ray = Vector3(5.804544e-06, 1.3562913e-05, 3.311258e-05)
+shader_parameter/atm_beta_mie = Vector3(3.038e-08, 3.038e-08, 3.038e-08)
+shader_parameter/sun_light_color = Color(0.99577874, 0.89932245, 0.85098875, 1)
+shader_parameter/sun_disk_color = Color(0.996094, 0.541334, 0.140076, 1)
+shader_parameter/sun_disk_intensity = 30.0
+shader_parameter/sun_disk_size = 0.02
+shader_parameter/atm_sun_mie_tint = Color(1, 1, 1, 1)
+shader_parameter/atm_sun_mie_intensity = 1.0
+shader_parameter/atm_sun_partial_mie_phase = Vector3(0.36, 1.64, 1.6)
+shader_parameter/moon_color = Color(1, 1, 1, 1)
+shader_parameter/moon_texture = ExtResource("32_qgegq")
+shader_parameter/moon_texture_alignment = Vector3(7, 1.4, 4.8)
+shader_parameter/moon_texture_flip_u = false
+shader_parameter/moon_texture_flip_v = false
+shader_parameter/moon_size = 0.07
+shader_parameter/atm_moon_mie_tint = Color(0.137255, 0.184314, 0.292196, 1)
+shader_parameter/atm_moon_mie_intensity = 0.0
+shader_parameter/atm_moon_partial_mie_phase = Vector3(0.36, 1.64, 1.6)
+shader_parameter/starmap_color = Color(0.709804, 0.709804, 0.709804, 0.854902)
+shader_parameter/starmap_texture = ExtResource("35_urpeu")
+shader_parameter/starmap_flip_u = false
+shader_parameter/starmap_flip_v = false
+shader_parameter/starmap_alignment = Vector3(2.68288, -0.25891, 0.40101)
+shader_parameter/star_rotation_offset = 9.38899
+shader_parameter/star_rotation = -10.846037272490918
+shader_parameter/star_tilt = -1.2915436464758039
+shader_parameter/star_field_color = Color(1, 1, 1, 1)
+shader_parameter/star_field_texture = ExtResource("34_fq5hk")
+shader_parameter/star_scintillation = 0.75
+shader_parameter/star_scintillation_speed = 0.01
+shader_parameter/noise_tex = ExtResource("33_sxh4h")
+shader_parameter/clouds_night_color = Color(0.090196, 0.094118, 0.129412, 1)
+shader_parameter/cirrus_visible = true
+shader_parameter/cirrus_intensity = 2.0
+shader_parameter/cirrus_coverage = 0.5
+shader_parameter/cirrus_thickness = 1.7
+shader_parameter/cirrus_absorption = 2.0
+shader_parameter/cirrus_sky_tint_fade = 0.5
+shader_parameter/cirrus_size = 1.0
+shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
+shader_parameter/cirrus_position1 = Vector2(0.3447311, 0.3447311)
+shader_parameter/cirrus_position2 = Vector2(0.3447311, 0.3447311)
+shader_parameter/cirrus_texture = ExtResource("30_mwvja")
+shader_parameter/cumulus_visible = true
+shader_parameter/cumulus_intensity = 0.6
+shader_parameter/cumulus_coverage = 0.55
+shader_parameter/cumulus_thickness = 0.0243
+shader_parameter/cumulus_absorption = 2.0
+shader_parameter/cumulus_noise_freq = 2.7
+shader_parameter/cumulus_sky_tint_fade = 0.0
+shader_parameter/cumulus_size = 0.5
+shader_parameter/cumulus_position = Vector2(1.7236645, 1.7236645)
+shader_parameter/cumulus_texture = ExtResource("31_l7h32")
+shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
+shader_parameter/cumulus_mie_intensity = 1.0
+shader_parameter/show_azimuthal_grid = false
+shader_parameter/azimuthal_grid_color = Color(0.87058824, 0.72156864, 0.5294118, 1)
+shader_parameter/azimuthal_grid_rotation_offset = 0.03
+shader_parameter/show_equatorial_grid = false
+shader_parameter/equatorial_grid_color = Color(0, 0.75, 1, 1)
+shader_parameter/equatorial_grid_rotation_offset = 0.03
+shader_parameter/moon_matrix = Basis(-0.9899722, -0.13579091, -0.038937416, -0.065378316, 0.6847628, -0.72582763, 0.12522368, -0.7160034, -0.6867738)
+
+[sub_resource type="Sky" id="Sky_eu1fi"]
+sky_material = SubResource("ShaderMaterial_tg7tt")
+
+[sub_resource type="Environment" id="Environment_0s8yj"]
+background_mode = 2
+sky = SubResource("Sky_eu1fi")
+ambient_light_source = 3
+ambient_light_color = Color(0.79111433, 0.7144829, 0.6760833, 1)
+ambient_light_sky_contribution = 0.7
+ambient_light_energy = 0.3
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_white = 6.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_uppaf"]
+
+[sub_resource type="Resource" id="ocean_cascade_swell"]
+script = ExtResource("ocean_cascade")
+tile_length = Vector2(88, 88)
+displacement_scale = 1.0
+normal_scale = 1.0
+wind_speed = 10.0
+wind_direction = 70.7
+fetch_length = 150.0
+swell = 0.8
+spread = 0.2
+detail = 1.0
+whitecap = 0.5
+foam_amount = 8.0
+
+[sub_resource type="Resource" id="ocean_cascade_chop"]
+script = ExtResource("ocean_cascade")
+tile_length = Vector2(57, 57)
+displacement_scale = 0.75
+normal_scale = 1.0
+wind_speed = 5.0
+wind_direction = 65.7
+fetch_length = 150.0
+swell = 0.8
+spread = 0.4
+detail = 1.0
+whitecap = 0.5
+foam_amount = 0.0
+
+[sub_resource type="Resource" id="ocean_cascade_ripple"]
+script = ExtResource("ocean_cascade")
+tile_length = Vector2(16, 16)
+displacement_scale = 0.0
+normal_scale = 0.25
+wind_speed = 20.0
+wind_direction = 70.7
+fetch_length = 550.0
+swell = 0.8
+spread = 0.4
+detail = 1.0
+whitecap = 0.25
+foam_amount = 3.0
+
+[sub_resource type="FastNoiseLite" id="ocean_spray_noise"]
+
+[sub_resource type="NoiseTexture2D" id="ocean_spray_dissolve"]
+seamless = true
+noise = SubResource("ocean_spray_noise")
+
+[sub_resource type="ShaderMaterial" id="ocean_spray_mat"]
+render_priority = 0
+shader = ExtResource("ocean_spray_shader")
+shader_parameter/max_alpha = 0.666
+shader_parameter/albedo_texture = ExtResource("ocean_spray_texture")
+shader_parameter/dissolve_texture = SubResource("ocean_spray_dissolve")
+
+[sub_resource type="QuadMesh" id="ocean_spray_quad"]
+
+[sub_resource type="BoxShape3D" id="fence_shape0"]
+size = Vector3(37.531, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape1"]
+size = Vector3(27.773, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape2"]
+size = Vector3(18.496, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape3"]
+size = Vector3(12.154, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape4"]
+size = Vector3(11.326, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape5"]
+size = Vector3(11.563, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape6"]
+size = Vector3(10.766, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape7"]
+size = Vector3(10.178, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape8"]
+size = Vector3(6.615, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape9"]
+size = Vector3(9.701, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape10"]
+size = Vector3(5.385, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape11"]
+size = Vector3(8.17, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape12"]
+size = Vector3(6.423, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape13"]
+size = Vector3(5.51, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape14"]
+size = Vector3(7.202, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape15"]
+size = Vector3(4.15, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape16"]
+size = Vector3(6.238, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape17"]
+size = Vector3(5.025, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape18"]
+size = Vector3(5.253, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape19"]
+size = Vector3(5.513, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape20"]
+size = Vector3(3.267, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape21"]
+size = Vector3(4.923, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape22"]
+size = Vector3(4.156, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape23"]
+size = Vector3(2.597, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape24"]
+size = Vector3(4.982, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape25"]
+size = Vector3(3.171, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape26"]
+size = Vector3(3.56, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape27"]
+size = Vector3(2.398, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape28"]
+size = Vector3(5.537, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape29"]
+size = Vector3(4.356, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape30"]
+size = Vector3(4.149, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape31"]
+size = Vector3(3.026, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape32"]
+size = Vector3(4.287, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape33"]
+size = Vector3(5.655, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape34"]
+size = Vector3(4.874, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape35"]
+size = Vector3(6.051, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape36"]
+size = Vector3(5.854, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape37"]
+size = Vector3(6.246, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape38"]
+size = Vector3(6.239, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape39"]
+size = Vector3(5.177, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape40"]
+size = Vector3(8.194, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape41"]
+size = Vector3(7.124, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape42"]
+size = Vector3(6.263, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape43"]
+size = Vector3(9.133, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape44"]
+size = Vector3(6.577, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape45"]
+size = Vector3(10.221, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape46"]
+size = Vector3(9.412, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape47"]
+size = Vector3(12.206, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape48"]
+size = Vector3(12.097, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape49"]
+size = Vector3(9.873, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape50"]
+size = Vector3(19.113, 1.2, 0.15)
+
+[sub_resource type="BoxShape3D" id="fence_shape51"]
+size = Vector3(27.81, 1.2, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="rail_mat"]
+albedo_color = Color(0.55, 0.57, 0.58, 1)
+metallic = 0.7
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="rail_mesh"]
+material = SubResource("rail_mat")
+size = Vector3(1, 0.05, 0.05)
+
+[sub_resource type="CylinderMesh" id="post_mesh"]
+material = SubResource("rail_mat")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.15
+radial_segments = 6
+rings = 1
+
+[sub_resource type="MultiMesh" id="post_multimesh"]
+transform_format = 1
+instance_count = 172
+mesh = SubResource("post_mesh")
+buffer = PackedFloat32Array(1, 0, 0, -18.666, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, -15.794, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, -12.922, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, -10.051, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, -7.179, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, -4.307, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, -1.436, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, 1.436, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, 4.307, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, 7.179, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, 10.051, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, 12.922, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, 15.794, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, 18.666, 0, 1, 0, 0.475, 0, 0, 1, 98.5, 1, 0, 0, 21.405, 0, 1, 0, 0.475, 0, 0, 1, 98.191, 1, 0, 0, 24.145, 0, 1, 0, 0.475, 0, 0, 1, 97.882, 1, 0, 0, 26.885, 0, 1, 0, 0.475, 0, 0, 1, 97.572, 1, 0, 0, 29.625, 0, 1, 0, 0.475, 0, 0, 1, 97.263, 1, 0, 0, 32.365, 0, 1, 0, 0.475, 0, 0, 1, 96.954, 1, 0, 0, 35.105, 0, 1, 0, 0.475, 0, 0, 1, 96.645, 1, 0, 0, 37.845, 0, 1, 0, 0.475, 0, 0, 1, 96.335, 1, 0, 0, 40.585, 0, 1, 0, 0.475, 0, 0, 1, 96.026, 1, 0, 0, 43.324, 0, 1, 0, 0.475, 0, 0, 1, 95.717, 1, 0, 0, 46.064, 0, 1, 0, 0.475, 0, 0, 1, 95.408, 1, 0, 0, 48.486, 0, 1, 0, 0.475, 0, 0, 1, 94.424, 1, 0, 0, 50.907, 0, 1, 0, 0.475, 0, 0, 1, 93.441, 1, 0, 0, 53.329, 0, 1, 0, 0.475, 0, 0, 1, 92.457, 1, 0, 0, 55.751, 0, 1, 0, 0.475, 0, 0, 1, 91.474, 1, 0, 0, 58.172, 0, 1, 0, 0.475, 0, 0, 1, 90.49, 1, 0, 0, 60.594, 0, 1, 0, 0.475, 0, 0, 1, 89.507, 1, 0, 0, 63.016, 0, 1, 0, 0.475, 0, 0, 1, 88.523, 1, 0, 0, 65.045, 0, 1, 0, 0.475, 0, 0, 1, 86.329, 1, 0, 0, 67.075, 0, 1, 0, 0.475, 0, 0, 1, 84.136, 1, 0, 0, 69.104, 0, 1, 0, 0.475, 0, 0, 1, 81.942, 1, 0, 0, 71.134, 0, 1, 0, 0.475, 0, 0, 1, 79.748, 1, 0, 0, 70.663, 0, 1, 0, 0.475, 0, 0, 1, 77.007, 1, 0, 0, 70.192, 0, 1, 0, 0.475, 0, 0, 1, 74.266, 1, 0, 0, 69.721, 0, 1, 0, 0.475, 0, 0, 1, 71.524, 1, 0, 0, 69.25, 0, 1, 0, 0.475, 0, 0, 1, 68.783, 1, 0, 0, 68.392, 0, 1, 0, 0.475, 0, 0, 1, 66.075, 1, 0, 0, 67.533, 0, 1, 0, 0.475, 0, 0, 1, 63.367, 1, 0, 0, 66.674, 0, 1, 0, 0.475, 0, 0, 1, 60.66, 1, 0, 0, 65.816, 0, 1, 0, 0.475, 0, 0, 1, 57.952, 1, 0, 0, 65.086, 0, 1, 0, 0.475, 0, 0, 1, 55.413, 1, 0, 0, 64.357, 0, 1, 0, 0.475, 0, 0, 1, 52.874, 1, 0, 0, 63.627, 0, 1, 0, 0.475, 0, 0, 1, 50.335, 1, 0, 0, 62.898, 0, 1, 0, 0.475, 0, 0, 1, 47.797, 1, 0, 0, 62.072, 0, 1, 0, 0.475, 0, 0, 1, 45.443, 1, 0, 0, 61.246, 0, 1, 0, 0.475, 0, 0, 1, 43.089, 1, 0, 0, 60.419, 0, 1, 0, 0.475, 0, 0, 1, 40.735, 1, 0, 0, 59.593, 0, 1, 0, 0.475, 0, 0, 1, 38.381, 1, 0, 0, 58.564, 0, 1, 0, 0.475, 0, 0, 1, 36.507, 1, 0, 0, 57.534, 0, 1, 0, 0.475, 0, 0, 1, 34.632, 1, 0, 0, 56.505, 0, 1, 0, 0.475, 0, 0, 1, 32.758, 1, 0, 0, 55.357, 0, 1, 0, 0.475, 0, 0, 1, 30.679, 1, 0, 0, 54.209, 0, 1, 0, 0.475, 0, 0, 1, 28.6, 1, 0, 0, 53.06, 0, 1, 0, 0.475, 0, 0, 1, 26.521, 1, 0, 0, 51.912, 0, 1, 0, 0.475, 0, 0, 1, 24.441, 1, 0, 0, 50.64, 0, 1, 0, 0.475, 0, 0, 1, 22.183, 1, 0, 0, 49.367, 0, 1, 0, 0.475, 0, 0, 1, 19.924, 1, 0, 0, 48.106, 0, 1, 0, 0.475, 0, 0, 1, 17.585, 1, 0, 0, 46.846, 0, 1, 0, 0.475, 0, 0, 1, 15.247, 1, 0, 0, 45.585, 0, 1, 0, 0.475, 0, 0, 1, 12.908, 1, 0, 0, 44.757, 0, 1, 0, 0.475, 0, 0, 1, 11.007, 1, 0, 0, 43.929, 0, 1, 0, 0.475, 0, 0, 1, 9.105, 1, 0, 0, 43.101, 0, 1, 0, 0.475, 0, 0, 1, 7.203, 1, 0, 0, 41.414, 0, 1, 0, 0.475, 0, 0, 1, 5.153, 1, 0, 0, 39.727, 0, 1, 0, 0.475, 0, 0, 1, 3.103, 1, 0, 0, 38.153, 0, 1, 0, 0.475, 0, 0, 1, 1.38, 1, 0, 0, 36.579, 0, 1, 0, 0.475, 0, 0, 1, -0.344, 1, 0, 0, 35.005, 0, 1, 0, 0.475, 0, 0, 1, -2.067, 1, 0, 0, 33.772, 0, 1, 0, 0.475, 0, 0, 1, -3.611, 1, 0, 0, 32.54, 0, 1, 0, 0.475, 0, 0, 1, -5.154, 1, 0, 0, 31.564, 0, 1, 0, 0.475, 0, 0, 1, -6.914, 1, 0, 0, 30.588, 0, 1, 0, 0.475, 0, 0, 1, -8.674, 1, 0, 0, 29.612, 0, 1, 0, 0.475, 0, 0, 1, -10.434, 1, 0, 0, 28.802, 0, 1, 0, 0.475, 0, 0, 1, -12.707, 1, 0, 0, 27.991, 0, 1, 0, 0.475, 0, 0, 1, -14.979, 1, 0, 0, 26.52, 0, 1, 0, 0.475, 0, 0, 1, -17.033, 1, 0, 0, 25.049, 0, 1, 0, 0.475, 0, 0, 1, -19.086, 1, 0, 0, 22.858, 0, 1, 0, 0.475, 0, 0, 1, -20.589, 1, 0, 0, 20.667, 0, 1, 0, 0.475, 0, 0, 1, -22.091, 1, 0, 0, 19.698, 0, 1, 0, 0.475, 0, 0, 1, -23.28, 1, 0, 0, 18.73, 0, 1, 0, 0.475, 0, 0, 1, -24.469, 1, 0, 0, 16.604, 0, 1, 0, 0.475, 0, 0, 1, -25.498, 1, 0, 0, 14.479, 0, 1, 0, 0.475, 0, 0, 1, -26.528, 1, 0, 0, 12.97, 0, 1, 0, 0.475, 0, 0, 1, -27.807, 1, 0, 0, 11.462, 0, 1, 0, 0.475, 0, 0, 1, -29.087, 1, 0, 0, 9.112, 0, 1, 0, 0.475, 0, 0, 1, -29.562, 1, 0, 0, 6.804, 0, 1, 0, 0.475, 0, 0, 1, -30.184, 1, 0, 0, 4.495, 0, 1, 0, 0.475, 0, 0, 1, -30.806, 1, 0, 0, 1.533, 0, 1, 0, 0.475, 0, 0, 1, -30.573, 1, 0, 0, 0.011, 0, 1, 0, 0.475, 0, 0, 1, -31.286, 1, 0, 0, -1.51, 0, 1, 0, 0.475, 0, 0, 1, -31.998, 1, 0, 0, -3.707, 0, 1, 0, 0.475, 0, 0, 1, -31.928, 1, 0, 0, -6.072, 0, 1, 0, 0.475, 0, 0, 1, -30.692, 1, 0, 0, -8.437, 0, 1, 0, 0.475, 0, 0, 1, -29.456, 1, 0, 0, -10.473, 0, 1, 0, 0.475, 0, 0, 1, -29.035, 1, 0, 0, -12.508, 0, 1, 0, 0.475, 0, 0, 1, -28.614, 1, 0, 0, -14.167, 0, 1, 0, 0.475, 0, 0, 1, -27.544, 1, 0, 0, -15.827, 0, 1, 0, 0.475, 0, 0, 1, -26.475, 1, 0, 0, -17.557, 0, 1, 0, 0.475, 0, 0, 1, -24.24, 1, 0, 0, -19.204, 0, 1, 0, 0.475, 0, 0, 1, -23.03, 1, 0, 0, -20.85, 0, 1, 0, 0.475, 0, 0, 1, -21.82, 1, 0, 0, -22.719, 0, 1, 0, 0.475, 0, 0, 1, -19.833, 1, 0, 0, -24.587, 0, 1, 0, 0.475, 0, 0, 1, -17.846, 1, 0, 0, -26.265, 0, 1, 0, 0.475, 0, 0, 1, -16.219, 1, 0, 0, -27.943, 0, 1, 0, 0.475, 0, 0, 1, -14.593, 1, 0, 0, -29.192, 0, 1, 0, 0.475, 0, 0, 1, -11.947, 1, 0, 0, -30.441, 0, 1, 0, 0.475, 0, 0, 1, -9.302, 1, 0, 0, -32.454, 0, 1, 0, 0.475, 0, 0, 1, -7.316, 1, 0, 0, -34.466, 0, 1, 0, 0.475, 0, 0, 1, -5.33, 1, 0, 0, -35.783, 0, 1, 0, 0.475, 0, 0, 1, -3.805, 1, 0, 0, -37.101, 0, 1, 0, 0.475, 0, 0, 1, -2.28, 1, 0, 0, -38.418, 0, 1, 0, 0.475, 0, 0, 1, -0.754, 1, 0, 0, -39.075, 0, 1, 0, 0.475, 0, 0, 1, 1.149, 1, 0, 0, -39.732, 0, 1, 0, 0.475, 0, 0, 1, 3.052, 1, 0, 0, -40.389, 0, 1, 0, 0.475, 0, 0, 1, 4.955, 1, 0, 0, -42.038, 0, 1, 0, 0.475, 0, 0, 1, 6.818, 1, 0, 0, -43.688, 0, 1, 0, 0.475, 0, 0, 1, 8.681, 1, 0, 0, -45.283, 0, 1, 0, 0.475, 0, 0, 1, 10.816, 1, 0, 0, -46.877, 0, 1, 0, 0.475, 0, 0, 1, 12.95, 1, 0, 0, -48.472, 0, 1, 0, 0.475, 0, 0, 1, 15.085, 1, 0, 0, -49.952, 0, 1, 0, 0.475, 0, 0, 1, 16.856, 1, 0, 0, -51.433, 0, 1, 0, 0.475, 0, 0, 1, 18.627, 1, 0, 0, -52.913, 0, 1, 0, 0.475, 0, 0, 1, 20.397, 1, 0, 0, -53.928, 0, 1, 0, 0.475, 0, 0, 1, 22.145, 1, 0, 0, -54.944, 0, 1, 0, 0.475, 0, 0, 1, 23.892, 1, 0, 0, -55.959, 0, 1, 0, 0.475, 0, 0, 1, 25.639, 1, 0, 0, -57.168, 0, 1, 0, 0.475, 0, 0, 1, 28.361, 1, 0, 0, -58.376, 0, 1, 0, 0.475, 0, 0, 1, 31.082, 1, 0, 0, -59.585, 0, 1, 0, 0.475, 0, 0, 1, 33.803, 1, 0, 0, -60.589, 0, 1, 0, 0.475, 0, 0, 1, 35.677, 1, 0, 0, -61.593, 0, 1, 0, 0.475, 0, 0, 1, 37.551, 1, 0, 0, -62.597, 0, 1, 0, 0.475, 0, 0, 1, 39.424, 1, 0, 0, -63.153, 0, 1, 0, 0.475, 0, 0, 1, 41.867, 1, 0, 0, -63.709, 0, 1, 0, 0.475, 0, 0, 1, 44.31, 1, 0, 0, -64.265, 0, 1, 0, 0.475, 0, 0, 1, 46.753, 1, 0, 0, -64.821, 0, 1, 0, 0.475, 0, 0, 1, 49.196, 1, 0, 0, -65.623, 0, 1, 0, 0.475, 0, 0, 1, 51.355, 1, 0, 0, -66.425, 0, 1, 0, 0.475, 0, 0, 1, 53.514, 1, 0, 0, -67.227, 0, 1, 0, 0.475, 0, 0, 1, 55.673, 1, 0, 0, -68.029, 0, 1, 0, 0.475, 0, 0, 1, 57.832, 1, 0, 0, -68.225, 0, 1, 0, 0.475, 0, 0, 1, 60.225, 1, 0, 0, -68.422, 0, 1, 0, 0.475, 0, 0, 1, 62.618, 1, 0, 0, -68.618, 0, 1, 0, 0.475, 0, 0, 1, 65.011, 1, 0, 0, -68.815, 0, 1, 0, 0.475, 0, 0, 1, 67.404, 1, 0, 0, -69.012, 0, 1, 0, 0.475, 0, 0, 1, 69.798, 1, 0, 0, -69.274, 0, 1, 0, 0.475, 0, 0, 1, 72.76, 1, 0, 0, -69.536, 0, 1, 0, 0.475, 0, 0, 1, 75.723, 1, 0, 0, -69.799, 0, 1, 0, 0.475, 0, 0, 1, 78.686, 1, 0, 0, -70.061, 0, 1, 0, 0.475, 0, 0, 1, 81.648, 1, 0, 0, -68.533, 0, 1, 0, 0.475, 0, 0, 1, 83.523, 1, 0, 0, -67.005, 0, 1, 0, 0.475, 0, 0, 1, 85.397, 1, 0, 0, -65.477, 0, 1, 0, 0.475, 0, 0, 1, 87.272, 1, 0, 0, -63.949, 0, 1, 0, 0.475, 0, 0, 1, 89.146, 1, 0, 0, -61.399, 0, 1, 0, 0.475, 0, 0, 1, 90.04, 1, 0, 0, -58.849, 0, 1, 0, 0.475, 0, 0, 1, 90.934, 1, 0, 0, -56.3, 0, 1, 0, 0.475, 0, 0, 1, 91.828, 1, 0, 0, -53.75, 0, 1, 0, 0.475, 0, 0, 1, 92.722, 1, 0, 0, -51.2, 0, 1, 0, 0.475, 0, 0, 1, 93.616, 1, 0, 0, -48.651, 0, 1, 0, 0.475, 0, 0, 1, 94.51, 1, 0, 0, -46.101, 0, 1, 0, 0.475, 0, 0, 1, 95.403, 1, 0, 0, -43.357, 0, 1, 0, 0.475, 0, 0, 1, 95.713, 1, 0, 0, -40.614, 0, 1, 0, 0.475, 0, 0, 1, 96.023, 1, 0, 0, -37.87, 0, 1, 0, 0.475, 0, 0, 1, 96.332, 1, 0, 0, -35.127, 0, 1, 0, 0.475, 0, 0, 1, 96.642, 1, 0, 0, -32.383, 0, 1, 0, 0.475, 0, 0, 1, 96.952, 1, 0, 0, -29.64, 0, 1, 0, 0.475, 0, 0, 1, 97.261, 1, 0, 0, -26.896, 0, 1, 0, 0.475, 0, 0, 1, 97.571, 1, 0, 0, -24.153, 0, 1, 0, 0.475, 0, 0, 1, 97.881, 1, 0, 0, -21.409, 0, 1, 0, 0.475, 0, 0, 1, 98.19)
+
+[sub_resource type="StandardMaterial3D" id="asphalt_mat"]
+albedo_color = Color(0.45, 0.45, 0.47, 1)
+albedo_texture = ExtResource("asphalt_diff")
+roughness_texture = ExtResource("asphalt_rough")
+normal_enabled = true
+normal_texture = ExtResource("asphalt_nor_gl")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="FastNoiseLite" id="wind_noise_gen"]
+frequency = 0.015
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="wind_noise_tex"]
+width = 256
+height = 256
+noise = SubResource("wind_noise_gen")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="grass_mat"]
+render_priority = 0
+shader = ExtResource("grass_shader")
+shader_parameter/base_color = Color(0.13, 0.15, 0.04, 1)
+shader_parameter/tip_color = Color(0.62, 0.68, 0.22, 1)
+shader_parameter/dry_tip_color = Color(0.74, 0.68, 0.38, 1)
+shader_parameter/dry_amount = 0.3
+shader_parameter/dead_amount = 0.12
+shader_parameter/dead_color = Color(0.42, 0.33, 0.18, 1)
+shader_parameter/petal_color = Color(0.95, 0.95, 0.92, 1)
+shader_parameter/center_color = Color(0.95, 0.75, 0.2, 1)
+shader_parameter/snow_color = Color(0.88, 0.9, 0.95, 1)
+shader_parameter/player_position = Vector3(0, -1000, 0)
+shader_parameter/push_radius = 0.8
+shader_parameter/fade_start = 20.0
+shader_parameter/fade_end = 28.0
+shader_parameter/clump_scale = 0.06
+shader_parameter/clump_height_min = 0.7
+shader_parameter/clump_height_max = 1.25
+shader_parameter/clump_dryness = 0.5
+shader_parameter/wind_noise = SubResource("wind_noise_tex")
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/gust_phase = 0.0
+shader_parameter/flutter_phase = 0.0
+shader_parameter/gust_scale = 0.025
+shader_parameter/wind_strength = 0.35
+shader_parameter/rest_bend = 0.45
+shader_parameter/gust_sheen = 0.12
+shader_parameter/edge_thicken = 0.012
+shader_parameter/light_wrap = 0.6
+shader_parameter/translucency = 0.8
+shader_parameter/back_side_light = 0.6
+shader_parameter/translucency_tint = Color(1, 1.1, 0.6, 1)
+shader_parameter/gloss = 0.12
+shader_parameter/shininess = 32.0
+
+[sub_resource type="ArrayMesh" id="grass_clump"]
+_surfaces = [{
+"aabb": AABB(-0.19645452, 0, -0.34722957, 0.56156325, 0.8811976, 0.97778463),
+"attribute_data": PackedByteArray("ea8A/wAAAAAAAAAAea8A/wAAgD8AAAAAea8A/wAAAACrqqo+ea8A/wAAgD+rqqo+ea8A/wAAAACrqio/ea8A/wAAgD+rqio/ea8A/wAAAD8AAIA/K/oA/wAAAAAAAAAAK/oA/wAAgD8AAAAAK/oA/wAAAACrqqo+K/oA/wAAgD+rqqo+K/oA/wAAAACrqio/K/oA/wAAgD+rqio/K/oA/wAAAD8AAIA/V5YA/wAAAAAAAAAAV5YA/wAAgD8AAAAAV5YA/wAAAACrqqo+V5YA/wAAgD+rqqo+V5YA/wAAAACrqio/V5YA/wAAgD+rqio/V5YA/wAAAD8AAIA/7ckA/wAAAAAAAAAA7ckA/wAAgD8AAAAA7ckA/wAAAACrqqo+7ckA/wAAgD+rqqo+7ckA/wAAAACrqio/7ckA/wAAgD+rqio/7ckA/wAAAD8AAIA/eIAA/wAAAAAAAAAAeIAA/wAAgD8AAAAAeIAA/wAAAACrqqo+eIAA/wAAgD+rqqo+eIAA/wAAAACrqio/eIAA/wAAgD+rqio/eIAA/wAAAD8AAIA/7eIA/wAAAAAAAAAA7eIA/wAAgD8AAAAA7eIA/wAAAACrqqo+7eIA/wAAgD+rqqo+7eIA/wAAAACrqio/7eIA/wAAgD+rqio/7eIA/wAAAD8AAIA/NmIA/wAAAAAAAAAANmIA/wAAgD8AAAAANmIA/wAAAACrqqo+NmIA/wAAgD+rqqo+NmIA/wAAAACrqio/NmIA/wAAgD+rqio/NmIA/wAAAD8AAIA/GEcA/wAAAAAAAAAAGEcA/wAAgD8AAAAAGEcA/wAAAACrqqo+GEcA/wAAgD+rqqo+GEcA/wAAAACrqio/GEcA/wAAgD+rqio/GEcA/wAAAD8AAIA/KUEA/wAAAAAAAAAAKUEA/wAAgD8AAAAAKUEA/wAAAACrqqo+KUEA/wAAgD+rqqo+KUEA/wAAAACrqio/KUEA/wAAgD+rqio/KUEA/wAAAD8AAIA/opEA/wAAAAAAAAAAopEA/wAAgD8AAAAAopEA/wAAAACrqqo+opEA/wAAgD+rqqo+opEA/wAAAACrqio/opEA/wAAgD+rqio/opEA/wAAAD8AAIA/CFoA/wAAAAAAAAAACFoA/wAAgD8AAAAACFoA/wAAAACrqqo+CFoA/wAAgD+rqqo+CFoA/wAAAACrqio/CFoA/wAAgD+rqio/CFoA/wAAAD8AAIA/WQsA/wAAAAAAAAAAWQsA/wAAgD8AAAAAWQsA/wAAAACrqqo+WQsA/wAAgD+rqqo+WQsA/wAAAACrqio/WQsA/wAAgD+rqio/WQsA/wAAAD8AAIA/Fm0A/wAAAAAAAAAAFm0A/wAAgD8AAAAAFm0A/wAAAACrqqo+Fm0A/wAAgD+rqqo+Fm0A/wAAAACrqio/Fm0A/wAAgD+rqio/Fm0A/wAAAD8AAIA/FrgA/wAAAAAAAAAAFrgA/wAAgD8AAAAAFrgA/wAAAACrqqo+FrgA/wAAgD+rqqo+FrgA/wAAAACrqio/FrgA/wAAgD+rqio/FrgA/wAAAD8AAIA/"),
+"format": 34359742495,
+"index_count": 210,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAgADAAQABAADAAUABAAFAAYABwAIAAkACQAIAAoACQAKAAsACwAKAAwACwAMAA0ADgAPABAAEAAPABEAEAARABIAEgARABMAEgATABQAFQAWABcAFwAWABgAFwAYABkAGQAYABoAGQAaABsAHAAdAB4AHgAdAB8AHgAfACAAIAAfACEAIAAhACIAIwAkACUAJQAkACYAJQAmACcAJwAmACgAJwAoACkAKgArACwALAArAC0ALAAtAC4ALgAtAC8ALgAvADAAMQAyADMAMwAyADQAMwA0ADUANQA0ADYANQA2ADcAOAA5ADoAOgA5ADsAOgA7ADwAPAA7AD0APAA9AD4APwBAAEEAQQBAAEIAQQBCAEMAQwBCAEQAQwBEAEUARgBHAEgASABHAEkASABJAEoASgBJAEsASgBLAEwATQBOAE8ATwBOAFAATwBQAFEAUQBQAFIAUQBSAFMAVABVAFYAVgBVAFcAVgBXAFgAWABXAFkAWABZAFoAWwBcAF0AXQBcAF4AXQBeAF8AXwBeAGAAXwBgAGEA"),
+"material": SubResource("grass_mat"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 98,
+"vertex_data": PackedByteArray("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")
+}]
+custom_aabb = AABB(-0.5964545, -0.4, -0.7472296, 1.3615632, 1.6811976, 1.7777846)
+script = ExtResource("grass_clump_script")
+segments = 3
+min_height = 0.4
+max_height = 0.9
+min_width = 0.02
+max_width = 0.035
+max_lean = 0.5
+material = SubResource("grass_mat")
+
+[sub_resource type="Resource" id="spawn_grass"]
+resource_name = "grass"
+script = ExtResource("plant_spawn")
+mesh = SubResource("grass_clump")
+count = 14000
+per_hit = 6
+spread = 0.6
+min_scale = 0.9
+max_scale = 1.3
+clusters = 0
+center_falloff = 10
+visible_distance = 28
+max_variants = 1
+
+[sub_resource type="ShaderMaterial" id="grass_far_mat"]
+render_priority = 0
+shader = ExtResource("grass_shader")
+shader_parameter/base_color = Color(0.13, 0.15, 0.04, 1)
+shader_parameter/tip_color = Color(0.62, 0.68, 0.22, 1)
+shader_parameter/dry_tip_color = Color(0.74, 0.68, 0.38, 1)
+shader_parameter/dry_amount = 0.3
+shader_parameter/dead_amount = 0.12
+shader_parameter/dead_color = Color(0.42, 0.33, 0.18, 1)
+shader_parameter/petal_color = Color(0.95, 0.95, 0.92, 1)
+shader_parameter/center_color = Color(0.95, 0.75, 0.2, 1)
+shader_parameter/snow_color = Color(0.88, 0.9, 0.95, 1)
+shader_parameter/player_position = Vector3(0, -1000, 0)
+shader_parameter/push_radius = 0.8
+shader_parameter/fade_start = 55.0
+shader_parameter/fade_end = 70.0
+shader_parameter/clump_scale = 0.06
+shader_parameter/clump_height_min = 0.7
+shader_parameter/clump_height_max = 1.25
+shader_parameter/clump_dryness = 0.5
+shader_parameter/wind_noise = SubResource("wind_noise_tex")
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/gust_phase = 0.0
+shader_parameter/flutter_phase = 0.0
+shader_parameter/gust_scale = 0.025
+shader_parameter/wind_strength = 0.35
+shader_parameter/rest_bend = 0.45
+shader_parameter/gust_sheen = 0.12
+shader_parameter/edge_thicken = 0.012
+shader_parameter/light_wrap = 0.6
+shader_parameter/translucency = 0.8
+shader_parameter/back_side_light = 0.6
+shader_parameter/translucency_tint = Color(1, 1.1, 0.6, 1)
+shader_parameter/gloss = 0.12
+shader_parameter/shininess = 32.0
+
+[sub_resource type="ArrayMesh" id="grass_clump_far"]
+_surfaces = [{
+"aabb": AABB(-0.2015075, 0, -0.26310766, 0.5666162, 0.8811976, 0.8936627),
+"attribute_data": PackedByteArray("ea8A/wAAAAAAAAAAea8A/wAAgD8AAAAAea8A/wAAAAAAAAA/ea8A/wAAgD8AAAA/ea8A/wAAAD8AAIA/K/oA/wAAAAAAAAAAK/oA/wAAgD8AAAAAK/oA/wAAAAAAAAA/K/oA/wAAgD8AAAA/K/oA/wAAAD8AAIA/V5YA/wAAAAAAAAAAV5YA/wAAgD8AAAAAV5YA/wAAAAAAAAA/V5YA/wAAgD8AAAA/V5YA/wAAAD8AAIA/7ckA/wAAAAAAAAAA7ckA/wAAgD8AAAAA7ckA/wAAAAAAAAA/7ckA/wAAgD8AAAA/7ckA/wAAAD8AAIA/eIAA/wAAAAAAAAAAeIAA/wAAgD8AAAAAeIAA/wAAAAAAAAA/eIAA/wAAgD8AAAA/eIAA/wAAAD8AAIA/7eIA/wAAAAAAAAAA7eIA/wAAgD8AAAAA7eIA/wAAAAAAAAA/7eIA/wAAgD8AAAA/7eIA/wAAAD8AAIA/NmIA/wAAAAAAAAAANmIA/wAAgD8AAAAANmIA/wAAAAAAAAA/NmIA/wAAgD8AAAA/NmIA/wAAAD8AAIA/GEcA/wAAAAAAAAAAGEcA/wAAgD8AAAAAGEcA/wAAAAAAAAA/GEcA/wAAgD8AAAA/GEcA/wAAAD8AAIA/"),
+"format": 34359742495,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAgADAAQABQAGAAcABwAGAAgABwAIAAkACgALAAwADAALAA0ADAANAA4ADwAQABEAEQAQABIAEQASABMAFAAVABYAFgAVABcAFgAXABgAGQAaABsAGwAaABwAGwAcAB0AHgAfACAAIAAfACEAIAAhACIAIwAkACUAJQAkACYAJQAmACcA"),
+"material": SubResource("grass_far_mat"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("EZ4uvgAAAAC5cMu8+1dOvgAAAABTL9U802QtviF3nj6AecE9c+xAviF3nj6QywA+eTEhviF3Hj9xnuA+ArZOPQAAAADUqfC8qDvHPAAAAAC0WlM7ttDlPbTivz68L2S9ZNrEPbTivz5s+xG91eWbPrTiPz/d6RK+3V2NPQAAAAAfRPs9pzQpPQAAAAAgHiU+lbXOPaWpuz7aUE8+X8SrPaWpuz4Yn2c+z/9QPqWpOz/N39w+CvngvQAAAADY+9e91LnUvQAAAABE9xW+zpbtvbZNgD4+62693AzmvbZNgD6xIqu9hF0LvrZNAD/ursA9dHm0PQAAAADu9SA+MFZsPQAAAADMuQU+RA0fPiqW4T7KIh0++N8LPiqW4T7wXgw+h++6PiqWYT/e+xg+suMSPgAAAACuwIi9EhjZPQAAAAAUD629OTo6PvKOjz5Ft++9+Z8iPvKOjz5SCAO+ZkadPvKODz8Mtoa+4tYMvQAAAAChe0K+cxO+vQAAAACBXlC+KnGhvaIjej6fDRS+YBnrvaIjej7nmRy+YCtJvqIj+j5N+6C7yENOvQAAAACfSlg+UmgEPAAAAACTElI+wMwqvfNHij6BnKE+cJ67u/NHij5/sp8+j8IAvfNHCj8ObCE/AADy069acZwAANqAJH/+vx0a4t5iTXaUkiL5nxB4xbCpLxPOYUQBpgAAbN2QYIeVAABbj+Nw9775DFzhSFzlkJ4OqZsMcfW31Bi9xmRRpqYAAG7Z3V1smAAAz4k/dpe/HBo+41RO4JHKHnGjEnJ/sUsudtBHQmikbMb/f+dVyq7//7OlkqH8uC/Gj3/sVaOuhv/1WWqhz7iZ7rx+HnA4vv//Np/vnFS7//977P2SM4vA7zNVt5WltIzuCRCSjC6QQeLVLeuUq6P//zWzbKiEsgAAg/SddECG5+SnPr+VU6uMH8gLAWp/mvjMuxhvbDmi//8UwaWq8KkAAMDgCWMnk2LlG8xPtxmwshxF5flLZJGSySLy9iwQkUFX/394owSa4rb/f3pWWKShXkpYLrhvhRarEVklQwGf/YQLNVcc754=")
+}]
+custom_aabb = AABB(-0.6015075, -0.4, -0.66310763, 1.3666162, 1.6811976, 1.6936626)
+script = ExtResource("grass_clump_script")
+blades = 8
+segments = 2
+min_height = 0.4
+max_height = 0.9
+min_width = 0.04
+max_width = 0.06
+max_lean = 0.5
+material = SubResource("grass_far_mat")
+
+[sub_resource type="Resource" id="spawn_grass_far"]
+resource_name = "grass_far"
+script = ExtResource("plant_spawn")
+mesh = SubResource("grass_clump_far")
+count = 5000
+per_hit = 4
+spread = 1.0
+material = SubResource("grass_far_mat")
+min_scale = 1.3
+max_scale = 1.7
+clusters = 0
+center_falloff = 10
+visible_distance = 70
+max_variants = 1
+
+[sub_resource type="ShaderMaterial" id="flower_mat"]
+render_priority = 0
+shader = ExtResource("grass_shader")
+shader_parameter/base_color = Color(0.13, 0.15, 0.04, 1)
+shader_parameter/tip_color = Color(0.62, 0.68, 0.22, 1)
+shader_parameter/dry_tip_color = Color(0.74, 0.68, 0.38, 1)
+shader_parameter/dry_amount = 0.3
+shader_parameter/dead_amount = 0.12
+shader_parameter/dead_color = Color(0.42, 0.33, 0.18, 1)
+shader_parameter/petal_color = Color(0.95, 0.95, 0.92, 1)
+shader_parameter/center_color = Color(0.95, 0.75, 0.2, 1)
+shader_parameter/snow_color = Color(0.88, 0.9, 0.95, 1)
+shader_parameter/player_position = Vector3(0, -1000, 0)
+shader_parameter/push_radius = 0.8
+shader_parameter/fade_start = 45.0
+shader_parameter/fade_end = 60.0
+shader_parameter/clump_scale = 0.06
+shader_parameter/clump_height_min = 0.7
+shader_parameter/clump_height_max = 1.25
+shader_parameter/clump_dryness = 0.5
+shader_parameter/wind_noise = SubResource("wind_noise_tex")
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/gust_phase = 0.0
+shader_parameter/flutter_phase = 0.0
+shader_parameter/gust_scale = 0.025
+shader_parameter/wind_strength = 0.35
+shader_parameter/rest_bend = 0.45
+shader_parameter/gust_sheen = 0.12
+shader_parameter/edge_thicken = 0.012
+shader_parameter/light_wrap = 0.6
+shader_parameter/translucency = 0.8
+shader_parameter/back_side_light = 0.6
+shader_parameter/translucency_tint = Color(1, 1.1, 0.6, 1)
+shader_parameter/gloss = 0.12
+shader_parameter/shininess = 32.0
+
+[sub_resource type="ArrayMesh" id="flower_clump"]
+_surfaces = [{
+"aabb": AABB(-0.14177331, 0, -0.15534489, 0.20741123, 1.2226769, 0.15252914),
+"attribute_data": PackedByteArray("zhEA/wAAAD8AAAAAzhEA/wAAAD8AAAAAzhEA/wAAAD+rqqo+zhEA/wAAAD+rqqo+zhEA/wAAAD+rqio/zhEA/wAAAD+rqio/zhEA/wAAAD8AAIA/zhEA/wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhH//wAAAD8AAIA/zhF//wAAAD8AAIA/zhF//wAAAD8AAIA/zhF//wAAAD8AAIA/zhF//wAAAD8AAIA/zhF//wAAAD8AAIA/zhF//wAAAD8AAIA/zhF//wAAAD8AAIA/VcYA/wAAAD8AAAAAVcYA/wAAAD8AAAAAVcYA/wAAAD+rqqo+VcYA/wAAAD+rqqo+VcYA/wAAAD+rqio/VcYA/wAAAD+rqio/VcYA/wAAAD8AAIA/VcYA/wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/Vcb//wAAAD8AAIA/VcZ//wAAAD8AAIA/VcZ//wAAAD8AAIA/VcZ//wAAAD8AAIA/VcZ//wAAAD8AAIA/VcZ//wAAAD8AAIA/VcZ//wAAAD8AAIA/VcZ//wAAAD8AAIA/KfQA/wAAAD8AAAAAKfQA/wAAAD8AAAAAKfQA/wAAAD+rqqo+KfQA/wAAAD+rqqo+KfQA/wAAAD+rqio/KfQA/wAAAD+rqio/KfQA/wAAAD8AAIA/KfQA/wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfT//wAAAD8AAIA/KfR//wAAAD8AAIA/KfR//wAAAD8AAIA/KfR//wAAAD8AAIA/KfR//wAAAD8AAIA/KfR//wAAAD8AAIA/KfR//wAAAD8AAIA/KfR//wAAAD8AAIA/"),
+"format": 34359742495,
+"index_count": 234,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAgADAAQABAADAAUABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJAAmACcAJAAnACgAJAAoACkAJAApACoAJAAqACUAKwAsAC0ALQAsAC4ALQAuAC8ALwAuADAALwAwADEAMQAwADIAMwA0ADUANQA0ADYANwA4ADkAOQA4ADoAOwA8AD0APQA8AD4APwBAAEEAQQBAAEIAQwBEAEUARQBEAEYARwBIAEkASQBIAEoASwBMAE0ATQBMAE4ATwBQAFEATwBRAFIATwBSAFMATwBTAFQATwBUAFUATwBVAFAAVgBXAFgAWABXAFkAWABZAFoAWgBZAFsAWgBbAFwAXABbAF0AXgBfAGAAYABfAGEAYgBjAGQAZABjAGUAZgBnAGgAaABnAGkAagBrAGwAbABrAG0AbgBvAHAAcABvAHEAcgBzAHQAdABzAHUAdgB3AHgAeAB3AHkAegB7AHwAegB8AH0AegB9AH4AegB+AH8AegB/AIAAegCAAHsA"),
+"material": SubResource("flower_mat"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 129,
+"vertex_data": PackedByteArray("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0SOSsJ5bCuHRI5KwnlsK4dEjkrCeWwrh0SOSsJ5bCuHRI5KwnlsK4dEjkrCeWwrh0SOSsJ5bCuHRI5KwnlsK4dEjkrCeWwrh0SOSsJ5bCuHRI5KwnlsK4dEjkrCx8/9/0XNZv7Hz/3/Rc1m/sfP/f9FzWb+x8/9/0XNZv7Hz/3/Rc1m/sfP/f9FzWb+x8/9/0XNZv7Hz/3/Rc1m//6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P+l9NVHM4bQ/6X01UczhtD/pfTVRzOG0P//adOVpdac//9p05Wl1pz//2nTlaXWnP//adOVpdac//9p05Wl1pz//2nTlaXWnP//adOVpdac//9p05Wl1pzmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ5qZx8g8HgdDmpnHyDweB0OamcfIPB4HQ")
+}]
+custom_aabb = AABB(-0.5417733, -0.4, -0.5553449, 1.0074112, 2.022677, 0.95252913)
+script = ExtResource("flower_clump_script")
+head_size = 0.05
+material = SubResource("flower_mat")
+
+[sub_resource type="Resource" id="spawn_flowers"]
+resource_name = "white_flowers"
+script = ExtResource("plant_spawn")
+mesh = SubResource("flower_clump")
+count = 1000
+per_hit = 5
+spread = 1.5
+min_scale = 0.9
+max_scale = 1.15
+clusters = 30
+min_center_distance = 22
+center_falloff = 10
+max_variants = 1
+
+[sub_resource type="ShaderMaterial" id="poppy_mat"]
+render_priority = 0
+shader = ExtResource("grass_shader")
+shader_parameter/base_color = Color(0.13, 0.15, 0.04, 1)
+shader_parameter/tip_color = Color(0.62, 0.68, 0.22, 1)
+shader_parameter/dry_tip_color = Color(0.74, 0.68, 0.38, 1)
+shader_parameter/dry_amount = 0.3
+shader_parameter/dead_amount = 0.12
+shader_parameter/dead_color = Color(0.42, 0.33, 0.18, 1)
+shader_parameter/petal_color = Color(1, 0.48, 0.05, 1)
+shader_parameter/center_color = Color(0.85, 0.55, 0.1, 1)
+shader_parameter/snow_color = Color(0.88, 0.9, 0.95, 1)
+shader_parameter/player_position = Vector3(0, -1000, 0)
+shader_parameter/push_radius = 0.8
+shader_parameter/fade_start = 45.0
+shader_parameter/fade_end = 60.0
+shader_parameter/clump_scale = 0.06
+shader_parameter/clump_height_min = 0.7
+shader_parameter/clump_height_max = 1.25
+shader_parameter/clump_dryness = 0.5
+shader_parameter/wind_noise = SubResource("wind_noise_tex")
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/gust_phase = 0.0
+shader_parameter/flutter_phase = 0.0
+shader_parameter/gust_scale = 0.025
+shader_parameter/wind_strength = 0.35
+shader_parameter/rest_bend = 0.45
+shader_parameter/gust_sheen = 0.12
+shader_parameter/edge_thicken = 0.012
+shader_parameter/light_wrap = 0.6
+shader_parameter/translucency = 0.8
+shader_parameter/back_side_light = 0.6
+shader_parameter/translucency_tint = Color(1, 1.1, 0.6, 1)
+shader_parameter/gloss = 0.12
+shader_parameter/shininess = 32.0
+
+[sub_resource type="ArrayMesh" id="poppy_clump"]
+_surfaces = [{
+"aabb": AABB(-0.08116595, 0, -0.1485936, 0.21195704, 1.1088163, 0.22782883),
+"attribute_data": PackedByteArray("1KgA/wAAAD8AAAAA1KgA/wAAAD8AAAAA1KgA/wAAAD+rqqo+1KgA/wAAAD+rqqo+1KgA/wAAAD+rqio/1KgA/wAAAD+rqio/1KgA/wAAAD8AAIA/1KgA/wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kj//wAAAD8AAIA/1Kh//wAAAD8AAIA/1Kh//wAAAD8AAIA/1Kh//wAAAD8AAIA/1Kh//wAAAD8AAIA/1Kh//wAAAD8AAIA/1Kh//wAAAD8AAIA/1Kh//wAAAD8AAIA/hiUA/wAAAD8AAAAAhiUA/wAAAD8AAAAAhiUA/wAAAD+rqqo+hiUA/wAAAD+rqqo+hiUA/wAAAD+rqio/hiUA/wAAAD+rqio/hiUA/wAAAD8AAIA/hiUA/wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiX//wAAAD8AAIA/hiV//wAAAD8AAIA/hiV//wAAAD8AAIA/hiV//wAAAD8AAIA/hiV//wAAAD8AAIA/hiV//wAAAD8AAIA/hiV//wAAAD8AAIA/hiV//wAAAD8AAIA/"),
+"format": 34359742495,
+"index_count": 168,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAgADAAQABAADAAUABAAFAAYABgAFAAcACAAJAAoACgAJAAsACgALAAwADAALAA0ADgAPAAsACwAPABAACwAQABEAEQAQABIACQAIABAAEAAIABMAEAATABQAFAATABUADwAOABYAFgAOAAoAFgAKABcAFwAKABgAGQAaABsAGQAbABwAGQAcAB0AGQAdAB4AGQAeAB8AGQAfABoAIAAhACIAIgAhACMAIgAjACQAJAAjACUAJAAlACYAJgAlACcAKAApACoAKgApACsAKgArACwALAArAC0ALgAvADAAMAAvADEAMAAxADIAMgAxADMAKQAoADQANAAoADUANAA1ADYANgA1ADcALwAuADgAOAAuADkAOAA5ADoAOgA5ADsAPAA9AD4APAA+AD8APAA/AEAAPABAAEEAPABBAEIAPABCAD0A"),
+"material": SubResource("poppy_mat"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 67,
+"vertex_data": PackedByteArray("+T9CPQAAAADsZ629bespPQAAAACsI6+9YYdPPR6hkT5Diqy91TI3PR6hkT4DRq69mF13PR6hET9G8am9DAlfPR6hET8Grau9T+GcPa1xWj/3nKW9CbeQPa1xWj+3WKe9WxaSPU8CWz9Y5Za9/YGbPQvhWT9WELa9uCkXPV/0YD/cJom9CD9cPbvPXD8sb/u90ZenPIS0aD/2a6u9d5kSPUzwZD9OqAm+jZWGPVlcWj/fL6u9ywKnPQGHWj/PxaG9agXlPSFsXT9E6ti9kRiBPXunYz/sKBi+YS/tPak1ZD8meAi+wnrCPcWQYT/oQ029Ge4FPjrwZT841Nq9a3XsPXK0aT8l32W9wnrCPcWQYT/qQ029lam0PUP9aj+t3Cu9iiURPRVvaj/Hn2q9KViXPVcrXD9JUaq9xkqrPTcWWz/iBKi920ChPQC5Wz9xJ5e9QP6MPcDRWz9xQpe9kMWCPbVHWz/kOqi9e8+MPeykWj9VGLm9FhKhPSyMWj9V/bi9Wjv9vAAAAAAURqI9Wr7nvAAAAADkOJc9xar7vP/ksz51XYw9xS3mvP/ksz5FUIE9Bvn2vP/kMz8zRxU9BnzhvP/kMz+nWf48HSbvvL/rhj8Bnou8HanZvL/rhj+/0re86ff4vHP0hj8kEOK8UdfPvAvjhj83wUK8YHX1u1ZgiT+nCmu9/t4yPIYgiT8A02E5dcpVPFeAjT+GonW9ivzzPFVGjT8URfm7ZhakvKLihj9MWra8alwSvdz0hj90Fo28/N4yPIYgiT8A02E5tBw/vVpjiT+7EZk83J5+PG1HjT+OSKQ8VLwWvS2EjT+u6hY9sxw/vVpjiT+7EZk8j0GFvSqjiT+cYx+9gfSDva+zjT/FRbk8VTqmvbHtjT8BrvO8j0GFvSqjiT+dYx+9XHX1u1ZgiT+nCmu9Dg+JvZnsjT/rI2u9QuhuvNmvjT8p9Ze9QQDivN/Qhz9BjaC8VViSvFhAhz8NQaG8y+O6vGtBhz80CDa8rPUFvQRPhz919jW8uDMavYpbhz9PL6G8/u0FvXdahz9CbOe8bdS6vN5Mhz8idee8//8I8K6P9Yj//wjwro/1iP//CPCuj/WI//8I8K6P9Yj//wjwro/1iP//CPCuj/WI//8I8K6P9Yj//wjwro/1iNueJfyzA5Gw254l/LMDkbDbniX8swORsNueJfyzA5Gw254l/LMDkbDbniX8swORsNueJfyzA5Gw254l/LMDkbDbniX8swORsNueJfyzA5Gw254l/LMDkbDbniX8swORsNueJfyzA5Gw254l/LMDkbDbniX8swORsNueJfyzA5Gw254l/LMDkbDbniX8swORsNueJfyzA5Gw254l/LMDkbDbniX8swORsNueJfyzA5Gw254l/LMDkbDbniX8swORsCDW/3/fWze3INb/f99bN7cg1v9/31s3tyDW/3/fWze3INb/f99bN7cg1v9/31s3tyDW/3/fWze3INb/f99bN7cNhXv4qAd+wg2Fe/ioB37CDYV7+KgHfsINhXv4qAd+wg2Fe/ioB37CDYV7+KgHfsINhXv4qAd+wg2Fe/ioB37CDYV7+KgHfsINhXv4qAd+wg2Fe/ioB37CDYV7+KgHfsINhXv4qAd+wg2Fe/ioB37CDYV7+KgHfsINhXv4qAd+wg2Fe/ioB37CDYV7+KgHfsINhXv4qAd+wg2Fe/ioB37CDYV7+KgHfsINhXv4qAd+wg2Fe/ioB37CDYV7+KgHfsINhXv4qAd+wg2Fe/ioB37CDYV7+KgHfsI=")
+}]
+custom_aabb = AABB(-0.48116595, -0.4, -0.54859364, 1.011957, 1.9088163, 1.0278288)
+script = ExtResource("flower_clump_script")
+shape = 1
+stems = 2
+min_height = 0.75
+max_height = 1.1
+head_size = 0.055
+seed = 11
+material = SubResource("poppy_mat")
+
+[sub_resource type="Resource" id="spawn_poppies"]
+resource_name = "poppies"
+script = ExtResource("plant_spawn")
+mesh = SubResource("poppy_clump")
+count = 600
+per_hit = 4
+spread = 1.2
+min_scale = 0.9
+max_scale = 1.15
+clusters = 25
+cluster_radius = 5.0
+min_center_distance = 22
+center_falloff = 10
+max_variants = 1
+
+[sub_resource type="ShaderMaterial" id="lupine_mat"]
+render_priority = 0
+shader = ExtResource("grass_shader")
+shader_parameter/base_color = Color(0.13, 0.15, 0.04, 1)
+shader_parameter/tip_color = Color(0.62, 0.68, 0.22, 1)
+shader_parameter/dry_tip_color = Color(0.74, 0.68, 0.38, 1)
+shader_parameter/dry_amount = 0.3
+shader_parameter/dead_amount = 0.12
+shader_parameter/dead_color = Color(0.42, 0.33, 0.18, 1)
+shader_parameter/petal_color = Color(0.42, 0.3, 0.85, 1)
+shader_parameter/center_color = Color(0.9, 0.9, 0.95, 1)
+shader_parameter/snow_color = Color(0.88, 0.9, 0.95, 1)
+shader_parameter/player_position = Vector3(0, -1000, 0)
+shader_parameter/push_radius = 0.8
+shader_parameter/fade_start = 45.0
+shader_parameter/fade_end = 60.0
+shader_parameter/clump_scale = 0.06
+shader_parameter/clump_height_min = 0.7
+shader_parameter/clump_height_max = 1.25
+shader_parameter/clump_dryness = 0.5
+shader_parameter/wind_noise = SubResource("wind_noise_tex")
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/gust_phase = 0.0
+shader_parameter/flutter_phase = 0.0
+shader_parameter/gust_scale = 0.025
+shader_parameter/wind_strength = 0.35
+shader_parameter/rest_bend = 0.45
+shader_parameter/gust_sheen = 0.12
+shader_parameter/edge_thicken = 0.012
+shader_parameter/light_wrap = 0.6
+shader_parameter/translucency = 0.8
+shader_parameter/back_side_light = 0.6
+shader_parameter/translucency_tint = Color(1, 1.1, 0.6, 1)
+shader_parameter/gloss = 0.12
+shader_parameter/shininess = 32.0
+
+[sub_resource type="ArrayMesh" id="lupine_clump"]
+_surfaces = [{
+"aabb": AABB(-0.08910976, 0, -0.16614576, 0.17319864, 1.2970656, 0.3424268),
+"attribute_data": PackedByteArray("qTwA/wAAAD8AAAAAqTwA/wAAAD8AAAAAqTwA/wAAAD+rqqo+qTwA/wAAAD+rqqo+qTwA/wAAAD+rqio/qTwA/wAAAD+rqio/qTwA/wAAAD8AAIA/qTwA/wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/qTz//wAAAD8AAIA/XsYA/wAAAD8AAAAAXsYA/wAAAD8AAAAAXsYA/wAAAD+rqqo+XsYA/wAAAD+rqqo+XsYA/wAAAD+rqio/XsYA/wAAAD+rqio/XsYA/wAAAD8AAIA/XsYA/wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/Xsb//wAAAD8AAIA/atQA/wAAAD8AAAAAatQA/wAAAD8AAAAAatQA/wAAAD+rqqo+atQA/wAAAD+rqqo+atQA/wAAAD+rqio/atQA/wAAAD+rqio/atQA/wAAAD8AAIA/atQA/wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/atT//wAAAD8AAIA/"),
+"format": 34359742495,
+"index_count": 810,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAgADAAQABAADAAUABAAFAAYABgAFAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcAGAAZABoAGAAaABsAHAAdAB4AHAAeAB8AIAAhACIAIAAiACMAJAAlACYAJAAmACcAKAApACoAKAAqACsALAAtAC4ALAAuAC8AMAAxADIAMAAyADMANAA1ADYANAA2ADcAOAA5ADoAOAA6ADsAPAA9AD4APAA+AD8AQABBAEIAQABCAEMARABFAEYARABGAEcASABJAEoASABKAEsATABNAE4ATABOAE8AUABRAFIAUABSAFMAVABVAFYAVABWAFcAWABZAFoAWABaAFsAXABdAF4AXABeAF8AYABhAGIAYABiAGMAZABlAGYAZABmAGcAaABpAGoAaABqAGsAbABtAG4AbABuAG8AcABxAHIAcAByAHMAdAB1AHYAdAB2AHcAeAB5AHoAeAB6AHsAfAB9AH4AfAB+AH8AgACBAIIAgACCAIMAhACFAIYAhACGAIcAiACJAIoAiACKAIsAjACNAI4AjACOAI8AkACRAJIAkACSAJMAlACVAJYAlACWAJcAmACZAJoAmACaAJsAnACdAJ4AnACeAJ8AoAChAKIAoACiAKMApAClAKYApACmAKcAqACpAKoAqACqAKsArACtAK4ArACuAK8AsACxALIAsgCxALMAsgCzALQAtACzALUAtAC1ALYAtgC1ALcAuAC5ALoAuAC6ALsAvAC9AL4AvAC+AL8AwADBAMIAwADCAMMAxADFAMYAxADGAMcAyADJAMoAyADKAMsAzADNAM4AzADOAM8A0ADRANIA0ADSANMA1ADVANYA1ADWANcA2ADZANoA2ADaANsA3ADdAN4A3ADeAN8A4ADhAOIA4ADiAOMA5ADlAOYA5ADmAOcA6ADpAOoA6ADqAOsA7ADtAO4A7ADuAO8A8ADxAPIA8ADyAPMA9AD1APYA9AD2APcA+AD5APoA+AD6APsA/AD9AP4A/AD+AP8AAAEBAQIBAAECAQMBBAEFAQYBBAEGAQcBCAEJAQoBCAEKAQsBDAENAQ4BDAEOAQ8BEAERARIBEAESARMBFAEVARYBFAEWARcBGAEZARoBGAEaARsBHAEdAR4BHAEeAR8BIAEhASIBIAEiASMBJAElASYBJAEmAScBKAEpASoBKAEqASsBLAEtAS4BLAEuAS8BMAExATIBMAEyATMBNAE1ATYBNAE2ATcBOAE5AToBOAE6ATsBPAE9AT4BPAE+AT8BQAFBAUIBQAFCAUMBRAFFAUYBRAFGAUcBSAFJAUoBSAFKAUsBTAFNAU4BTAFOAU8BUAFRAVIBUAFSAVMBVAFVAVYBVAFWAVcBWAFZAVoBWAFaAVsBXAFdAV4BXAFeAV8BYAFhAWIBYgFhAWMBYgFjAWQBZAFjAWUBZAFlAWYBZgFlAWcBaAFpAWoBaAFqAWsBbAFtAW4BbAFuAW8BcAFxAXIBcAFyAXMBdAF1AXYBdAF2AXcBeAF5AXoBeAF6AXsBfAF9AX4BfAF+AX8BgAGBAYIBgAGCAYMBhAGFAYYBhAGGAYcBiAGJAYoBiAGKAYsBjAGNAY4BjAGOAY8BkAGRAZIBkAGSAZMBlAGVAZYBlAGWAZcBmAGZAZoBmAGaAZsBnAGdAZ4BnAGeAZ8BoAGhAaIBoAGiAaMBpAGlAaYBpAGmAacBqAGpAaoBqAGqAasBrAGtAa4BrAGuAa8BsAGxAbIBsAGyAbMBtAG1AbYBtAG2AbcBuAG5AboBuAG6AbsBvAG9Ab4BvAG+Ab8BwAHBAcIBwAHCAcMBxAHFAcYBxAHGAccByAHJAcoByAHKAcsBzAHNAc4BzAHOAc8B0AHRAdIB0AHSAdMB1AHVAdYB1AHWAdcB2AHZAdoB2AHaAdsB3AHdAd4B3AHeAd8B4AHhAeIB4AHiAeMB5AHlAeYB5AHmAecB6AHpAeoB6AHqAesB7AHtAe4B7AHuAe8B8AHxAfIB8AHyAfMB9AH1AfYB9AH2AfcB+AH5AfoB+AH6AfsB/AH9Af4B/AH+Af8BAAIBAgICAAICAgMCBAIFAgYCBAIGAgcCCAIJAgoCCAIKAgsCDAINAg4CDAIOAg8C"),
+"material": SubResource("lupine_mat"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 528,
+"vertex_data": PackedByteArray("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")
+}]
+custom_aabb = AABB(-0.48910975, -0.4, -0.5661458, 0.97319865, 2.0970657, 1.1424268)
+script = ExtResource("flower_clump_script")
+shape = 2
+min_height = 0.85
+max_height = 1.25
+head_size = 0.06
+seed = 17
+material = SubResource("lupine_mat")
+
+[sub_resource type="Resource" id="spawn_lupine"]
+resource_name = "lupine"
+script = ExtResource("plant_spawn")
+mesh = SubResource("lupine_clump")
+per_hit = 4
+spread = 1.0
+min_scale = 0.9
+max_scale = 1.15
+cluster_radius = 4.0
+min_center_distance = 22
+center_falloff = 10
+max_variants = 1
+
+[sub_resource type="Resource" id="spawn_flower_gazania"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_flower_gazania")
+count = 800
+per_hit = 3
+min_scale = 0.9
+max_scale = 1.3
+clusters = 40
+cluster_radius = 2.5
+min_center_distance = 15
+visible_distance = 35
+
+[sub_resource type="Resource" id="spawn_flower_ursinia"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_flower_ursinia")
+count = 400
+per_hit = 2
+cluster_radius = 3
+visible_distance = 25
+
+[sub_resource type="Resource" id="spawn_flower_empodium"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_flower_empodium")
+per_hit = 3
+max_scale = 1.3
+clusters = 25
+cluster_radius = 2
+visible_distance = 25
+
+[sub_resource type="Resource" id="spawn_dandelion_01"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_dandelion_01")
+count = 400
+clusters = 0
+cluster_radius = 0
+min_center_distance = 15
+visible_distance = 25
+
+[sub_resource type="Resource" id="spawn_periwinkle_plant"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_periwinkle_plant")
+count = 120
+clusters = 10
+cluster_radius = 2
+min_center_distance = 12
+visible_distance = 30
+
+[sub_resource type="Resource" id="spawn_crystalline_iceplant"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_crystalline_iceplant")
+count = 2500
+per_hit = 2
+min_scale = 2.0
+max_scale = 3.5
+clusters = 0
+cluster_radius = 0
+min_center_distance = 0
+edge_distance = 5
+visible_distance = 35
+
+[sub_resource type="Resource" id="spawn_nettle_plant"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_nettle_plant")
+count = 150
+per_hit = 2
+clusters = 12
+cluster_radius = 3
+visible_distance = 25
+
+[sub_resource type="Resource" id="spawn_weed_plant_02"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_weed_plant_02")
+count = 400
+per_hit = 2
+max_scale = 1.3
+clusters = 0
+cluster_radius = 0
+min_center_distance = 10
+visible_distance = 25
+
+[sub_resource type="Resource" id="spawn_shrub_sorrel_01"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_shrub_sorrel_01")
+per_hit = 4
+max_scale = 1.3
+cluster_radius = 3
+visible_distance = 30
+
+[sub_resource type="Resource" id="spawn_shrub_03"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_shrub_03")
+count = 300
+per_hit = 2
+cluster_radius = 3
+visible_distance = 30
+
+[sub_resource type="Resource" id="spawn_shrub_02"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_shrub_02")
+count = 40
+max_scale = 1.3
+clusters = 12
+min_center_distance = 15
+edge_distance = 8
+visible_distance = 120
+
+[sub_resource type="Resource" id="spawn_wild_rooibos_bush"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_wild_rooibos_bush")
+count = 35
+max_scale = 1.3
+clusters = 10
+min_center_distance = 15
+visible_distance = 120
+
+[sub_resource type="Resource" id="spawn_fern_02"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_fern_02")
+count = 80
+clusters = 10
+cluster_radius = 4
+visible_distance = 50
+
+[sub_resource type="Resource" id="spawn_flower_stinkkruid"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_flower_stinkkruid")
+count = 250
+per_hit = 3
+spread = 0.6
+min_scale = 1.0
+max_scale = 1.6
+clusters = 25
+cluster_radius = 2.5
+min_center_distance = 8
+max_center_distance = 28
+visible_distance = 30
+max_variants = 2
+
+[sub_resource type="Resource" id="spawn_celandine_01"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_celandine_01")
+count = 400
+per_hit = 3
+spread = 0.6
+min_scale = 1.0
+max_scale = 1.5
+cluster_radius = 2.0
+min_center_distance = 8
+max_center_distance = 28
+visible_distance = 30
+
+[sub_resource type="Resource" id="spawn_flower_heliophila"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_flower_heliophila")
+count = 300
+per_hit = 2
+spread = 0.6
+min_scale = 1.0
+max_scale = 1.4
+clusters = 15
+cluster_radius = 3.0
+min_center_distance = 8
+max_center_distance = 28
+visible_distance = 30
+
+[sub_resource type="Resource" id="spawn_shrub_01"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_shrub_01")
+count = 100
+per_hit = 2
+spread = 0.6
+min_scale = 1.0
+max_scale = 1.3
+clusters = 15
+cluster_radius = 3.0
+min_center_distance = 8
+max_center_distance = 28
+visible_distance = 35
+max_variants = 1
+
+[sub_resource type="Resource" id="spawn_searsia_lucida"]
+script = ExtResource("plant_spawn")
+scene = ExtResource("plant_searsia_lucida")
+count = 70
+min_scale = 1.2
+max_scale = 1.8
+clusters = 12
+min_center_distance = 15
+visible_distance = 100
+max_variants = 5
+
+[sub_resource type="ShaderMaterial" id="magenta_mat"]
+render_priority = 0
+shader = ExtResource("grass_shader")
+shader_parameter/base_color = Color(0.13, 0.15, 0.04, 1)
+shader_parameter/tip_color = Color(0.62, 0.68, 0.22, 1)
+shader_parameter/dry_tip_color = Color(0.74, 0.68, 0.38, 1)
+shader_parameter/dry_amount = 0.3
+shader_parameter/dead_amount = 0.12
+shader_parameter/dead_color = Color(0.42, 0.33, 0.18, 1)
+shader_parameter/petal_color = Color(0.88, 0.15, 0.55, 1)
+shader_parameter/center_color = Color(0.95, 0.8, 0.25, 1)
+shader_parameter/snow_color = Color(0.88, 0.9, 0.95, 1)
+shader_parameter/player_position = Vector3(0, -1000, 0)
+shader_parameter/push_radius = 0.8
+shader_parameter/fade_start = 25.0
+shader_parameter/fade_end = 35.0
+shader_parameter/clump_scale = 0.06
+shader_parameter/clump_height_min = 0.7
+shader_parameter/clump_height_max = 1.25
+shader_parameter/clump_dryness = 0.5
+shader_parameter/wind_noise = SubResource("wind_noise_tex")
+shader_parameter/wind_direction = Vector2(1, 0.35)
+shader_parameter/gust_phase = 0.0
+shader_parameter/flutter_phase = 0.0
+shader_parameter/gust_scale = 0.025
+shader_parameter/wind_strength = 0.35
+shader_parameter/rest_bend = 0.45
+shader_parameter/gust_sheen = 0.12
+shader_parameter/edge_thicken = 0.012
+shader_parameter/light_wrap = 0.6
+shader_parameter/translucency = 0.8
+shader_parameter/back_side_light = 0.6
+shader_parameter/translucency_tint = Color(1, 1.1, 0.6, 1)
+shader_parameter/gloss = 0.12
+shader_parameter/shininess = 32.0
+
+[sub_resource type="ArrayMesh" id="magenta_clump"]
+_surfaces = [{
+"aabb": AABB(-0.16482061, 0, -0.13009161, 0.2965542, 0.28893805, 0.2902088),
+"attribute_data": PackedByteArray("3zsA/wAAAD8AAAAA3zsA/wAAAD8AAAAA3zsA/wAAAD+rqqo+3zsA/wAAAD+rqqo+3zsA/wAAAD+rqio/3zsA/wAAAD+rqio/3zsA/wAAAD8AAIA/3zsA/wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zv//wAAAD8AAIA/3zt//wAAAD8AAIA/3zt//wAAAD8AAIA/3zt//wAAAD8AAIA/3zt//wAAAD8AAIA/3zt//wAAAD8AAIA/3zt//wAAAD8AAIA/3zt//wAAAD8AAIA/+EoA/wAAAD8AAAAA+EoA/wAAAD8AAAAA+EoA/wAAAD+rqqo++EoA/wAAAD+rqqo++EoA/wAAAD+rqio/+EoA/wAAAD+rqio/+EoA/wAAAD8AAIA/+EoA/wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Er//wAAAD8AAIA/+Ep//wAAAD8AAIA/+Ep//wAAAD8AAIA/+Ep//wAAAD8AAIA/+Ep//wAAAD8AAIA/+Ep//wAAAD8AAIA/+Ep//wAAAD8AAIA/+Ep//wAAAD8AAIA/X3oA/wAAAD8AAAAAX3oA/wAAAD8AAAAAX3oA/wAAAD+rqqo+X3oA/wAAAD+rqqo+X3oA/wAAAD+rqio/X3oA/wAAAD+rqio/X3oA/wAAAD8AAIA/X3oA/wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3r//wAAAD8AAIA/X3p//wAAAD8AAIA/X3p//wAAAD8AAIA/X3p//wAAAD8AAIA/X3p//wAAAD8AAIA/X3p//wAAAD8AAIA/X3p//wAAAD8AAIA/X3p//wAAAD8AAIA/l/EA/wAAAD8AAAAAl/EA/wAAAD8AAAAAl/EA/wAAAD+rqqo+l/EA/wAAAD+rqqo+l/EA/wAAAD+rqio/l/EA/wAAAD+rqio/l/EA/wAAAD8AAIA/l/EA/wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/H//wAAAD8AAIA/l/F//wAAAD8AAIA/l/F//wAAAD8AAIA/l/F//wAAAD8AAIA/l/F//wAAAD8AAIA/l/F//wAAAD8AAIA/l/F//wAAAD8AAIA/l/F//wAAAD8AAIA/"),
+"format": 34359742495,
+"index_count": 528,
+"index_data": PackedByteArray("AAABAAIAAgABAAMAAgADAAQABAADAAUABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcASABJAEoASABKAEsASABLAEwASABMAE0ASABNAE4ASABOAEkATwBQAFEAUQBQAFIAUQBSAFMAUwBSAFQAUwBUAFUAVQBUAFYAVwBYAFkAWQBYAFoAWwBcAF0AXQBcAF4AXwBgAGEAYQBgAGIAYwBkAGUAZQBkAGYAZwBoAGkAaQBoAGoAawBsAG0AbQBsAG4AbwBwAHEAcQBwAHIAcwB0AHUAdQB0AHYAdwB4AHkAeQB4AHoAewB8AH0AfQB8AH4AfwCAAIEAgQCAAIIAgwCEAIUAhQCEAIYAhwCIAIkAiQCIAIoAiwCMAI0AjQCMAI4AjwCQAJEAkQCQAJIAkwCUAJUAlQCUAJYAlwCYAJkAlwCZAJoAlwCaAJsAlwCbAJwAlwCcAJ0AlwCdAJgAngCfAKAAoACfAKEAoAChAKIAogChAKMAogCjAKQApACjAKUApgCnAKgAqACnAKkAqgCrAKwArACrAK0ArgCvALAAsACvALEAsgCzALQAtACzALUAtgC3ALgAuAC3ALkAugC7ALwAvAC7AL0AvgC/AMAAwAC/AMEAwgDDAMQAxADDAMUAxgDHAMgAyADHAMkAygDLAMwAzADLAM0AzgDPANAA0ADPANEA0gDTANQA1ADTANUA1gDXANgA2ADXANkA2gDbANwA3ADbAN0A3gDfAOAA4ADfAOEA4gDjAOQA5ADjAOUA5gDnAOgA5gDoAOkA5gDpAOoA5gDqAOsA5gDrAOwA5gDsAOcA7QDuAO8A7wDuAPAA7wDwAPEA8QDwAPIA8QDyAPMA8wDyAPQA9QD2APcA9wD2APgA+QD6APsA+wD6APwA/QD+AP8A/wD+AAABAQECAQMBAwECAQQBBQEGAQcBBwEGAQgBCQEKAQsBCwEKAQwBDQEOAQ8BDwEOARABEQESARMBEwESARQBFQEWARcBFwEWARgBGQEaARsBGwEaARwBHQEeAR8BHwEeASABIQEiASMBIwEiASQBJQEmAScBJwEmASgBKQEqASsBKwEqASwBLQEuAS8BLwEuATABMQEyATMBMwEyATQBNQE2ATcBNQE3ATgBNQE4ATkBNQE5AToBNQE6ATsBNQE7ATYB"),
+"material": SubResource("magenta_mat"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 316,
+"vertex_data": PackedByteArray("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")
+}]
+custom_aabb = AABB(-0.56482065, -0.4, -0.53009164, 1.0965543, 1.088938, 1.0902088)
+script = ExtResource("flower_clump_script")
+stems = 4
+radius = 0.2
+min_height = 0.12
+max_height = 0.3
+petals = 16
+seed = 23
+material = SubResource("magenta_mat")
+
+[sub_resource type="Resource" id="spawn_magenta"]
+resource_name = "magenta_flowers"
+script = ExtResource("plant_spawn")
+mesh = SubResource("magenta_clump")
+count = 400
+per_hit = 3
+spread = 0.6
+min_scale = 0.9
+max_scale = 1.3
+cluster_radius = 2.5
+min_center_distance = 8
+max_center_distance = 28
+visible_distance = 35
+max_variants = 1
+
+[node name="LighthousePoint" type="Node3D" unique_id=429424478]
+
+[node name="Headland" type="CSGPolygon3D" parent="." unique_id=85038022]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -14, 0)
+use_collision = true
+polygon = PackedVector2Array(-18.75, 100, 18.75, 100, 46.438, 96.875, 63.89, 89.787, 72.737, 80.224, 70.711, 68.428, 67.252, 57.518, 64.327, 47.341, 60.968, 37.768, 57.819, 32.034, 53.222, 23.711, 50.681, 19.2, 46.935, 12.252, 44.393, 6.412, 40.86, 2.12, 36.146, -3.042, 33.79, -5.991, 30.984, -11.054, 29.333, -15.681, 26.115, -20.174, 21.693, -23.206, 19.683, -25.674, 15.304, -27.795, 12.138, -30.481, 9.457, -31.022, 4.636, -32.321, 1.81, -32.1, -1.199, -33.509, -4.098, -33.417, -8.947, -30.883, -13.085, -30.026, -16.856, -27.596, -18.615, -25.325, -21.849, -22.947, -25.656, -18.899, -29.183, -15.48, -31.684, -10.183, -35.562, -6.356, -39.742, -1.516, -41.709, 4.183, -44.852, 7.733, -49.649, 14.155, -54.146, 19.533, -57.297, 24.956, -60.934, 33.144, -64.015, 38.894, -66.262, 48.766, -69.507, 57.503, -70.506, 69.67, -71.609, 82.124, -64.844, 90.422, -46.438, 96.875)
+depth = 13.9
+material = SubResource("ground_mat")
+
+[node name="Sky3D" type="WorldEnvironment" parent="." unique_id=853706539]
+environment = SubResource("Environment_0s8yj")
+camera_attributes = SubResource("CameraAttributesPractical_uppaf")
+script = ExtResource("sky")
+editor_time_enabled = false
+current_time = 8.048533333333335
+sky_contribution = 0.7
+ambient_energy = 0.3
+night_sky_contribution = 0.0
+wind_direction = 2.35619451204804
+metadata/_custom_type_script = "uid://deo0gxkmk2ahd"
+
+[node name="SunLight" type="DirectionalLight3D" parent="Sky3D" unique_id=1794674346]
+transform = Transform3D(0.41966596, -0.35805017, 0.8340747, 0, 0.9189097, 0.39446798, -0.90767866, -0.16554478, 0.3856351, 0.8340747, 0.39446798, 0.3856351)
+light_color = Color(0.99577874, 0.89932245, 0.85098875, 1)
+shadow_enabled = true
+
+[node name="MoonLight" type="DirectionalLight3D" parent="Sky3D" unique_id=976469067]
+transform = Transform3D(0, -0.99212855, 0.12522367, -0.6922226, -0.09037192, -0.71600336, 0.72168404, -0.086682655, -0.6867738, 0.12522367, -0.71600336, -0.6867738)
+light_color = Color(0.572549, 0.776471, 0.956863, 1)
+light_energy = 0.0
+
+[node name="SkyDome" type="Node" parent="Sky3D" unique_id=739283117]
+script = ExtResource("37_m62fh")
+sun_azimuth = -2.0038736
+sun_altitude = -1.1653075
+moon_azimuth = -0.18035482
+moon_altitude = -2.3688567
+wind_direction = 2.35619451204804
+
+[node name="TimeOfDay" type="Node" parent="Sky3D" unique_id=100003270]
+script = ExtResource("38_ol86x")
+editor_time_enabled = false
+dome_path = NodePath("../SkyDome")
+current_time = 8.048533333333335
+day = 7
+month = 2
+
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=59540713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11, 0)
+sorting_offset = 999.0
+material_override = ExtResource("ocean_mat")
+cast_shadow = 0
+mesh = ExtResource("ocean_mesh")
+script = ExtResource("ocean_script")
+map_size = 512
+foam_color = Color(0.85, 0.86, 0.86, 1)
+parameters = Array[ExtResource("ocean_cascade")]([SubResource("ocean_cascade_swell"), SubResource("ocean_cascade_chop"), SubResource("ocean_cascade_ripple")])
+
+[node name="SeaSpray" type="GPUParticles3D" parent="Ocean" unique_id=1302775190]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
+material_override = SubResource("ocean_spray_mat")
+cast_shadow = 0
+amount = 16384
+lifetime = 6.0
+process_material = ExtResource("ocean_spray_process")
+draw_pass_1 = SubResource("ocean_spray_quad")
+
+[node name="Fence" type="Node3D" parent="." unique_id=947880047]
+
+[node name="Collision" type="StaticBody3D" parent="Fence" unique_id=736372582]
+
+[node name="Shape0" type="CollisionShape3D" parent="Fence/Collision" unique_id=1549848795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 98.5)
+shape = SubResource("fence_shape0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Fence/Collision" unique_id=1823085274]
+transform = Transform3D(0.99368984, 0, 0.11216269, 0, 1, 0, -0.11216269, 0, 0.99368984, 32.365, 0.5, 96.954)
+shape = SubResource("fence_shape1")
+
+[node name="Shape2" type="CollisionShape3D" parent="Fence/Collision" unique_id=597960749]
+transform = Transform3D(0.92650235, 0, 0.37628895, 0, 1, 0, -0.37628895, 0, 0.92650235, 54.54, 0.5, 91.965)
+shape = SubResource("fence_shape2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Fence/Collision" unique_id=736629286]
+transform = Transform3D(0.67910826, 0, 0.7340381, 0, 1, 0, -0.7340381, 0, 0.67910826, 67.075, 0.5, 84.136)
+shape = SubResource("fence_shape3")
+
+[node name="Shape4" type="CollisionShape3D" parent="Fence/Collision" unique_id=1792530630]
+transform = Transform3D(-0.1692807, 0, 0.98556787, 0, 1, 0, -0.98556787, 0, -0.1692807, 70.192, 0.5, 74.266)
+shape = SubResource("fence_shape4")
+
+[node name="Shape5" type="CollisionShape3D" parent="Fence/Collision" unique_id=1833449468]
+transform = Transform3D(-0.30225343, 0, 0.9532276, 0, 1, 0, -0.9532276, 0, -0.30225343, 67.533, 0.5, 63.367)
+shape = SubResource("fence_shape5")
+
+[node name="Shape6" type="CollisionShape3D" parent="Fence/Collision" unique_id=1471982906]
+transform = Transform3D(-0.27615735, 0, 0.96111244, 0, 1, 0, -0.96111244, 0, -0.27615735, 64.357, 0.5, 52.874)
+shape = SubResource("fence_shape6")
+
+[node name="Shape7" type="CollisionShape3D" parent="Fence/Collision" unique_id=118427153]
+transform = Transform3D(-0.33115664, 0, 0.9435758, 0, 1, 0, -0.9435758, 0, -0.33115664, 61.246, 0.5, 43.089)
+shape = SubResource("fence_shape7")
+
+[node name="Shape8" type="CollisionShape3D" parent="Fence/Collision" unique_id=1936549874]
+transform = Transform3D(-0.48138666, 0, 0.87650836, 0, 1, 0, -0.87650836, 0, -0.48138666, 58.049, 0.5, 35.57)
+shape = SubResource("fence_shape8")
+
+[node name="Shape9" type="CollisionShape3D" parent="Fence/Collision" unique_id=795360903]
+transform = Transform3D(-0.48343518, 0, 0.87538016, 0, 1, 0, -0.87538016, 0, -0.48343518, 54.209, 0.5, 28.6)
+shape = SubResource("fence_shape9")
+
+[node name="Shape10" type="CollisionShape3D" parent="Fence/Collision" unique_id=353055865]
+transform = Transform3D(-0.49079716, 0, 0.8712739, 0, 1, 0, -0.8712739, 0, -0.49079716, 50.64, 0.5, 22.183)
+shape = SubResource("fence_shape10")
+
+[node name="Shape11" type="CollisionShape3D" parent="Fence/Collision" unique_id=1819837657]
+transform = Transform3D(-0.47457993, 0, 0.8802124, 0, 1, 0, -0.8802124, 0, -0.47457993, 47.476, 0.5, 16.416)
+shape = SubResource("fence_shape11")
+
+[node name="Shape12" type="CollisionShape3D" parent="Fence/Collision" unique_id=1837380846]
+transform = Transform3D(-0.39910114, 0, 0.9169069, 0, 1, 0, -0.9169069, 0, -0.39910114, 44.343, 0.5, 10.056)
+shape = SubResource("fence_shape12")
+
+[node name="Shape13" type="CollisionShape3D" parent="Fence/Collision" unique_id=1446846915]
+transform = Transform3D(-0.6355258, 0, 0.7720796, 0, 1, 0, -0.7720796, 0, -0.6355258, 41.414, 0.5, 5.153)
+shape = SubResource("fence_shape13")
+
+[node name="Shape14" type="CollisionShape3D" parent="Fence/Collision" unique_id=2106810336]
+transform = Transform3D(-0.67431533, 0, 0.73844355, 0, 1, 0, -0.73844355, 0, -0.67431533, 37.366, 0.5, 0.518)
+shape = SubResource("fence_shape14")
+
+[node name="Shape15" type="CollisionShape3D" parent="Fence/Collision" unique_id=1404532814]
+transform = Transform3D(-0.6241522, 0, 0.78130275, 0, 1, 0, -0.78130275, 0, -0.6241522, 33.772, 0.5, -3.611)
+shape = SubResource("fence_shape15")
+
+[node name="Shape16" type="CollisionShape3D" parent="Fence/Collision" unique_id=861694199]
+transform = Transform3D(-0.4848402, 0, 0.87460274, 0, 1, 0, -0.87460274, 0, -0.4848402, 31.076, 0.5, -7.794)
+shape = SubResource("fence_shape16")
+
+[node name="Shape17" type="CollisionShape3D" parent="Fence/Collision" unique_id=465416405]
+transform = Transform3D(-0.33594468, 0, 0.9418817, 0, 1, 0, -0.9418817, 0, -0.33594468, 28.802, 0.5, -12.707)
+shape = SubResource("fence_shape17")
+
+[node name="Shape18" type="CollisionShape3D" parent="Fence/Collision" unique_id=1838214015]
+transform = Transform3D(-0.5823783, 0, 0.8129179, 0, 1, 0, -0.8129179, 0, -0.5823783, 26.52, 0.5, -17.033)
+shape = SubResource("fence_shape18")
+
+[node name="Shape19" type="CollisionShape3D" parent="Fence/Collision" unique_id=1443194068]
+transform = Transform3D(-0.82477796, 0, 0.5654567, 0, 1, 0, -0.5654567, 0, -0.82477796, 22.858, 0.5, -20.589)
+shape = SubResource("fence_shape19")
+
+[node name="Shape20" type="CollisionShape3D" parent="Fence/Collision" unique_id=1708147997]
+transform = Transform3D(-0.6314881, 0, 0.77538556, 0, 1, 0, -0.77538556, 0, -0.6314881, 19.698, 0.5, -23.28)
+shape = SubResource("fence_shape20")
+
+[node name="Shape21" type="CollisionShape3D" parent="Fence/Collision" unique_id=647723432]
+transform = Transform3D(-0.8999995, 0, 0.43589097, 0, 1, 0, -0.43589097, 0, -0.8999995, 16.604, 0.5, -25.498)
+shape = SubResource("fence_shape21")
+
+[node name="Shape22" type="CollisionShape3D" parent="Fence/Collision" unique_id=627933440]
+transform = Transform3D(-0.7625893, 0, 0.646883, 0, 1, 0, -0.646883, 0, -0.7625893, 12.97, 0.5, -27.807)
+shape = SubResource("fence_shape22")
+
+[node name="Shape23" type="CollisionShape3D" parent="Fence/Collision" unique_id=817490681]
+transform = Transform3D(-0.9801814, 0, 0.19810215, 0, 1, 0, -0.19810215, 0, -0.9801814, 10.287, 0.5, -29.324)
+shape = SubResource("fence_shape23")
+
+[node name="Shape24" type="CollisionShape3D" parent="Fence/Collision" unique_id=1134595460]
+transform = Transform3D(-0.96555895, 0, 0.2601843, 0, 1, 0, -0.2601843, 0, -0.96555895, 6.804, 0.5, -30.184)
+shape = SubResource("fence_shape24")
+
+[node name="Shape25" type="CollisionShape3D" parent="Fence/Collision" unique_id=1858736549]
+transform = Transform3D(-0.9969351, 0, -0.078233, 0, 1, 0, 0.078233, 0, -0.9969351, 3.014, 0.5, -30.69)
+shape = SubResource("fence_shape25")
+
+[node name="Shape26" type="CollisionShape3D" parent="Fence/Collision" unique_id=1087680880]
+transform = Transform3D(-0.9056428, 0, 0.42404133, 0, 1, 0, -0.42404133, 0, -0.9056428, 0.011, 0.5, -31.286)
+shape = SubResource("fence_shape26")
+
+[node name="Shape27" type="CollisionShape3D" parent="Fence/Collision" unique_id=1296548343]
+transform = Transform3D(-0.9994933, 0, -0.031829614, 0, 1, 0, 0.031829614, 0, -0.9994933, -2.609, 0.5, -31.963)
+shape = SubResource("fence_shape27")
+
+[node name="Shape28" type="CollisionShape3D" parent="Fence/Collision" unique_id=927994655]
+transform = Transform3D(-0.8862925, 0, -0.46312588, 0, 1, 0, 0.46312588, 0, -0.8862925, -6.072, 0.5, -30.692)
+shape = SubResource("fence_shape28")
+
+[node name="Shape29" type="CollisionShape3D" parent="Fence/Collision" unique_id=261107731]
+transform = Transform3D(-0.9792582, 0, -0.2026164, 0, 1, 0, 0.2026164, 0, -0.9792582, -10.473, 0.5, -29.035)
+shape = SubResource("fence_shape29")
+
+[node name="Shape30" type="CollisionShape3D" parent="Fence/Collision" unique_id=1097483541]
+transform = Transform3D(-0.8405476, 0, -0.5417376, 0, 1, 0, 0.5417376, 0, -0.8405476, -14.167, 0.5, -27.544)
+shape = SubResource("fence_shape30")
+
+[node name="Shape31" type="CollisionShape3D" parent="Fence/Collision" unique_id=995701788]
+transform = Transform3D(-0.61228627, 0, -0.7906361, 0, 1, 0, 0.7906361, 0, -0.61228627, -16.692, 0.5, -25.358)
+shape = SubResource("fence_shape31")
+
+[node name="Shape32" type="CollisionShape3D" parent="Fence/Collision" unique_id=1923048620]
+transform = Transform3D(-0.80565953, 0, -0.59237885, 0, 1, 0, 0.59237885, 0, -0.80565953, -19.204, 0.5, -23.03)
+shape = SubResource("fence_shape32")
+
+[node name="Shape33" type="CollisionShape3D" parent="Fence/Collision" unique_id=936653475]
+transform = Transform3D(-0.68508136, 0, -0.7284666, 0, 1, 0, 0.7284666, 0, -0.68508136, -22.719, 0.5, -19.833)
+shape = SubResource("fence_shape33")
+
+[node name="Shape34" type="CollisionShape3D" parent="Fence/Collision" unique_id=212465415]
+transform = Transform3D(-0.71806556, 0, -0.6959754, 0, 1, 0, 0.6959754, 0, -0.71806556, -26.265, 0.5, -16.219)
+shape = SubResource("fence_shape34")
+
+[node name="Shape35" type="CollisionShape3D" parent="Fence/Collision" unique_id=1674546398]
+transform = Transform3D(-0.42691594, 0, -0.90429133, 0, 1, 0, 0.90429133, 0, -0.42691594, -29.192, 0.5, -11.947)
+shape = SubResource("fence_shape35")
+
+[node name="Shape36" type="CollisionShape3D" parent="Fence/Collision" unique_id=1021931690]
+transform = Transform3D(-0.7118054, 0, -0.7023767, 0, 1, 0, 0.7023767, 0, -0.7118054, -32.454, 0.5, -7.316)
+shape = SubResource("fence_shape36")
+
+[node name="Shape37" type="CollisionShape3D" parent="Fence/Collision" unique_id=1128999221]
+transform = Transform3D(-0.65363187, 0, -0.7568127, 0, 1, 0, 0.7568127, 0, -0.65363187, -36.442, 0.5, -3.042)
+shape = SubResource("fence_shape37")
+
+[node name="Shape38" type="CollisionShape3D" parent="Fence/Collision" unique_id=1183650439]
+transform = Transform3D(-0.32629412, 0, -0.9452683, 0, 1, 0, 0.9452683, 0, -0.32629412, -39.403, 0.5, 2.1)
+shape = SubResource("fence_shape38")
+
+[node name="Shape39" type="CollisionShape3D" parent="Fence/Collision" unique_id=61885072]
+transform = Transform3D(-0.6629206, 0, -0.7486897, 0, 1, 0, 0.7486897, 0, -0.6629206, -42.038, 0.5, 6.818)
+shape = SubResource("fence_shape39")
+
+[node name="Shape40" type="CollisionShape3D" parent="Fence/Collision" unique_id=427717916]
+transform = Transform3D(-0.5984364, 0, -0.8011703, 0, 1, 0, 0.8011703, 0, -0.5984364, -46.08, 0.5, 11.883)
+shape = SubResource("fence_shape40")
+
+[node name="Shape41" type="CollisionShape3D" parent="Fence/Collision" unique_id=946873281]
+transform = Transform3D(-0.6414362, 0, -0.7671764, 0, 1, 0, 0.7671764, 0, -0.6414362, -50.693, 0.5, 17.741)
+shape = SubResource("fence_shape41")
+
+[node name="Shape42" type="CollisionShape3D" parent="Fence/Collision" unique_id=1084380690]
+transform = Transform3D(-0.5023712, 0, -0.86465204, 0, 1, 0, 0.86465204, 0, -0.5023712, -54.436, 0.5, 23.018)
+shape = SubResource("fence_shape42")
+
+[node name="Shape43" type="CollisionShape3D" parent="Fence/Collision" unique_id=1242114672]
+transform = Transform3D(-0.40593925, 0, -0.9139001, 0, 1, 0, 0.9139001, 0, -0.40593925, -57.772, 0.5, 29.721)
+shape = SubResource("fence_shape43")
+
+[node name="Shape44" type="CollisionShape3D" parent="Fence/Collision" unique_id=1000771949]
+transform = Transform3D(-0.47227386, 0, -0.8814519, 0, 1, 0, 0.8814519, 0, -0.47227386, -61.091, 0.5, 36.614)
+shape = SubResource("fence_shape44")
+
+[node name="Shape45" type="CollisionShape3D" parent="Fence/Collision" unique_id=713239355]
+transform = Transform3D(-0.22193992, 0, -0.97506034, 0, 1, 0, 0.97506034, 0, -0.22193992, -63.709, 0.5, 44.31)
+shape = SubResource("fence_shape45")
+
+[node name="Shape46" type="CollisionShape3D" parent="Fence/Collision" unique_id=619290043]
+transform = Transform3D(-0.34817943, 0, -0.93742794, 0, 1, 0, 0.93742794, 0, -0.34817943, -66.425, 0.5, 53.514)
+shape = SubResource("fence_shape46")
+
+[node name="Shape47" type="CollisionShape3D" parent="Fence/Collision" unique_id=49756968]
+transform = Transform3D(-0.081886336, 0, -0.9966417, 0, 1, 0, 0.9966417, 0, -0.081886336, -68.52, 0.5, 63.815)
+shape = SubResource("fence_shape47")
+
+[node name="Shape48" type="CollisionShape3D" parent="Fence/Collision" unique_id=229328348]
+transform = Transform3D(-0.08818153, 0, -0.9961044, 0, 1, 0, 0.9961044, 0, -0.08818153, -69.536, 0.5, 75.723)
+shape = SubResource("fence_shape48")
+
+[node name="Shape49" type="CollisionShape3D" parent="Fence/Collision" unique_id=1121074836]
+transform = Transform3D(0.63183993, 0, -0.77509886, 0, 1, 0, 0.77509886, 0, 0.63183993, -67.005, 0.5, 85.397)
+shape = SubResource("fence_shape49")
+
+[node name="Shape50" type="CollisionShape3D" parent="Fence/Collision" unique_id=1449144588]
+transform = Transform3D(0.94368553, 0, -0.3308438, 0, 1, 0, 0.3308438, 0, 0.94368553, -55.025, 0.5, 92.275)
+shape = SubResource("fence_shape50")
+
+[node name="Shape51" type="CollisionShape3D" parent="Fence/Collision" unique_id=1678731579]
+transform = Transform3D(0.99368984, 0, -0.11216269, 0, 1, 0, 0.11216269, 0, 0.99368984, -32.383, 0.5, 96.952)
+shape = SubResource("fence_shape51")
+
+[node name="Rail0_0" type="MeshInstance3D" parent="Fence" unique_id=1881619024]
+transform = Transform3D(37.381, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 98.5)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail0_1" type="MeshInstance3D" parent="Fence" unique_id=1972211177]
+transform = Transform3D(37.381, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 98.5)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail1_0" type="MeshInstance3D" parent="Fence" unique_id=302259590]
+transform = Transform3D(27.448694, 0, 0.11216269, 0, 1, 0, -3.0982697, 0, 0.99368984, 32.365, 0.95, 96.954)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail1_1" type="MeshInstance3D" parent="Fence" unique_id=1823577553]
+transform = Transform3D(27.448694, 0, 0.11216269, 0, 1, 0, -3.0982697, 0, 0.99368984, 32.365, 0.45, 96.954)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail2_0" type="MeshInstance3D" parent="Fence" unique_id=91608159]
+transform = Transform3D(16.997612, 0, 0.37628895, 0, 1, 0, -6.9033976, 0, 0.92650235, 54.54, 0.95, 91.965)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail2_1" type="MeshInstance3D" parent="Fence" unique_id=77822772]
+transform = Transform3D(16.997612, 0, 0.37628895, 0, 1, 0, -6.9033976, 0, 0.92650235, 54.54, 0.45, 91.965)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail3_0" type="MeshInstance3D" parent="Fence" unique_id=638888610]
+transform = Transform3D(8.152016, 0, 0.7340381, 0, 1, 0, -8.811394, 0, 0.67910826, 67.075, 0.95, 84.136)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail3_1" type="MeshInstance3D" parent="Fence" unique_id=1596769613]
+transform = Transform3D(8.152016, 0, 0.7340381, 0, 1, 0, -8.811394, 0, 0.67910826, 67.075, 0.45, 84.136)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail4_0" type="MeshInstance3D" parent="Fence" unique_id=638430183]
+transform = Transform3D(-1.891881, 0, 0.98556787, 0, 1, 0, -11.014707, 0, -0.1692807, 70.192, 0.95, 74.266)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail4_1" type="MeshInstance3D" parent="Fence" unique_id=565005601]
+transform = Transform3D(-1.891881, 0, 0.98556787, 0, 1, 0, -11.014707, 0, -0.1692807, 70.192, 0.45, 74.266)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail5_0" type="MeshInstance3D" parent="Fence" unique_id=227509582]
+transform = Transform3D(-3.4496183, 0, 0.9532276, 0, 1, 0, -10.879187, 0, -0.30225343, 67.533, 0.95, 63.367)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail5_1" type="MeshInstance3D" parent="Fence" unique_id=835147383]
+transform = Transform3D(-3.4496183, 0, 0.9532276, 0, 1, 0, -10.879187, 0, -0.30225343, 67.533, 0.45, 63.367)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail6_0" type="MeshInstance3D" parent="Fence" unique_id=218327975]
+transform = Transform3D(-2.9316864, 0, 0.96111244, 0, 1, 0, -10.20317, 0, -0.27615735, 64.357, 0.95, 52.874)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail6_1" type="MeshInstance3D" parent="Fence" unique_id=429137962]
+transform = Transform3D(-2.9316864, 0, 0.96111244, 0, 1, 0, -10.20317, 0, -0.27615735, 64.357, 0.45, 52.874)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail7_0" type="MeshInstance3D" parent="Fence" unique_id=1330743628]
+transform = Transform3D(-3.3208387, 0, 0.9435758, 0, 1, 0, -9.462178, 0, -0.33115664, 61.246, 0.95, 43.089)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail7_1" type="MeshInstance3D" parent="Fence" unique_id=882008845]
+transform = Transform3D(-3.3208387, 0, 0.9435758, 0, 1, 0, -9.462178, 0, -0.33115664, 61.246, 0.45, 43.089)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail8_0" type="MeshInstance3D" parent="Fence" unique_id=332518714]
+transform = Transform3D(-3.1121647, 0, 0.87650836, 0, 1, 0, -5.6666265, 0, -0.48138666, 58.049, 0.95, 35.57)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail8_1" type="MeshInstance3D" parent="Fence" unique_id=364545895]
+transform = Transform3D(-3.1121647, 0, 0.87650836, 0, 1, 0, -5.6666265, 0, -0.48138666, 58.049, 0.45, 35.57)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail9_0" type="MeshInstance3D" parent="Fence" unique_id=1910759744]
+transform = Transform3D(-4.617289, 0, 0.87538016, 0, 1, 0, -8.360756, 0, -0.48343518, 54.209, 0.95, 28.6)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail9_1" type="MeshInstance3D" parent="Fence" unique_id=370447671]
+transform = Transform3D(-4.617289, 0, 0.87538016, 0, 1, 0, -8.360756, 0, -0.48343518, 54.209, 0.45, 28.6)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail10_0" type="MeshInstance3D" parent="Fence" unique_id=1187719125]
+transform = Transform3D(-2.5693233, 0, 0.8712739, 0, 1, 0, -4.561119, 0, -0.49079716, 50.64, 0.95, 22.183)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail10_1" type="MeshInstance3D" parent="Fence" unique_id=1148298463]
+transform = Transform3D(-2.5693233, 0, 0.8712739, 0, 1, 0, -4.561119, 0, -0.49079716, 50.64, 0.45, 22.183)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail11_0" type="MeshInstance3D" parent="Fence" unique_id=751418733]
+transform = Transform3D(-3.8061314, 0, 0.8802124, 0, 1, 0, -7.059304, 0, -0.47457993, 47.476, 0.95, 16.416)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail11_1" type="MeshInstance3D" parent="Fence" unique_id=1213309439]
+transform = Transform3D(-3.8061314, 0, 0.8802124, 0, 1, 0, -7.059304, 0, -0.47457993, 47.476, 0.45, 16.416)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail12_0" type="MeshInstance3D" parent="Fence" unique_id=246146939]
+transform = Transform3D(-2.5035613, 0, 0.9169069, 0, 1, 0, -5.7517567, 0, -0.39910114, 44.343, 0.95, 10.056)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail12_1" type="MeshInstance3D" parent="Fence" unique_id=1820629266]
+transform = Transform3D(-2.5035613, 0, 0.9169069, 0, 1, 0, -5.7517567, 0, -0.39910114, 44.343, 0.45, 10.056)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail13_0" type="MeshInstance3D" parent="Fence" unique_id=1751298813]
+transform = Transform3D(-3.4064186, 0, 0.7720796, 0, 1, 0, -4.1383467, 0, -0.6355258, 41.414, 0.95, 5.153)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail13_1" type="MeshInstance3D" parent="Fence" unique_id=1461746194]
+transform = Transform3D(-3.4064186, 0, 0.7720796, 0, 1, 0, -4.1383467, 0, -0.6355258, 41.414, 0.45, 5.153)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail14_0" type="MeshInstance3D" parent="Fence" unique_id=180440120]
+transform = Transform3D(-4.755272, 0, 0.73844355, 0, 1, 0, -5.207504, 0, -0.67431533, 37.366, 0.95, 0.518)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail14_1" type="MeshInstance3D" parent="Fence" unique_id=185261213]
+transform = Transform3D(-4.755272, 0, 0.73844355, 0, 1, 0, -5.207504, 0, -0.67431533, 37.366, 0.45, 0.518)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail15_0" type="MeshInstance3D" parent="Fence" unique_id=78159207]
+transform = Transform3D(-2.4966087, 0, 0.78130275, 0, 1, 0, -3.125211, 0, -0.6241522, 33.772, 0.95, -3.611)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail15_1" type="MeshInstance3D" parent="Fence" unique_id=164779199]
+transform = Transform3D(-2.4966087, 0, 0.78130275, 0, 1, 0, -3.125211, 0, -0.6241522, 33.772, 0.45, -3.611)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail16_0" type="MeshInstance3D" parent="Fence" unique_id=131897879]
+transform = Transform3D(-2.9517071, 0, 0.87460274, 0, 1, 0, -5.324581, 0, -0.4848402, 31.076, 0.95, -7.794)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail16_1" type="MeshInstance3D" parent="Fence" unique_id=535997554]
+transform = Transform3D(-2.9517071, 0, 0.87460274, 0, 1, 0, -5.324581, 0, -0.4848402, 31.076, 0.45, -7.794)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail17_0" type="MeshInstance3D" parent="Fence" unique_id=1351997606]
+transform = Transform3D(-1.6377304, 0, 0.9418817, 0, 1, 0, -4.5916734, 0, -0.33594468, 28.802, 0.95, -12.707)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail17_1" type="MeshInstance3D" parent="Fence" unique_id=1375722658]
+transform = Transform3D(-1.6377304, 0, 0.9418817, 0, 1, 0, -4.5916734, 0, -0.33594468, 28.802, 0.45, -12.707)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail18_0" type="MeshInstance3D" parent="Fence" unique_id=30730961]
+transform = Transform3D(-2.9718766, 0, 0.8129179, 0, 1, 0, -4.14832, 0, -0.5823783, 26.52, 0.95, -17.033)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail18_1" type="MeshInstance3D" parent="Fence" unique_id=705526256]
+transform = Transform3D(-2.9718766, 0, 0.8129179, 0, 1, 0, -4.14832, 0, -0.5823783, 26.52, 0.45, -17.033)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail19_0" type="MeshInstance3D" parent="Fence" unique_id=100050170]
+transform = Transform3D(-4.423284, 0, 0.5654567, 0, 1, 0, -3.0325441, 0, -0.82477796, 22.858, 0.95, -20.589)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail19_1" type="MeshInstance3D" parent="Fence" unique_id=330393816]
+transform = Transform3D(-4.423284, 0, 0.5654567, 0, 1, 0, -3.0325441, 0, -0.82477796, 22.858, 0.45, -20.589)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail20_0" type="MeshInstance3D" parent="Fence" unique_id=1599156175]
+transform = Transform3D(-1.9683484, 0, 0.77538556, 0, 1, 0, -2.4168768, 0, -0.6314881, 19.698, 0.95, -23.28)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail20_1" type="MeshInstance3D" parent="Fence" unique_id=2031969742]
+transform = Transform3D(-1.9683484, 0, 0.77538556, 0, 1, 0, -2.4168768, 0, -0.6314881, 19.698, 0.45, -23.28)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail21_0" type="MeshInstance3D" parent="Fence" unique_id=83261902]
+transform = Transform3D(-4.295697, 0, 0.43589097, 0, 1, 0, -2.0805075, 0, -0.8999995, 16.604, 0.95, -25.498)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail21_1" type="MeshInstance3D" parent="Fence" unique_id=285520143]
+transform = Transform3D(-4.295697, 0, 0.43589097, 0, 1, 0, -2.0805075, 0, -0.8999995, 16.604, 0.45, -25.498)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail22_0" type="MeshInstance3D" parent="Fence" unique_id=1783594178]
+transform = Transform3D(-3.0549326, 0, 0.646883, 0, 1, 0, -2.5914133, 0, -0.7625893, 12.97, 0.95, -27.807)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail22_1" type="MeshInstance3D" parent="Fence" unique_id=1619542202]
+transform = Transform3D(-3.0549326, 0, 0.646883, 0, 1, 0, -2.5914133, 0, -0.7625893, 12.97, 0.45, -27.807)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail23_0" type="MeshInstance3D" parent="Fence" unique_id=1159191500]
+transform = Transform3D(-2.398504, 0, 0.19810215, 0, 1, 0, -0.48475596, 0, -0.9801814, 10.287, 0.95, -29.324)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail23_1" type="MeshInstance3D" parent="Fence" unique_id=1968924868]
+transform = Transform3D(-2.398504, 0, 0.19810215, 0, 1, 0, -0.48475596, 0, -0.9801814, 10.287, 0.45, -29.324)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail24_0" type="MeshInstance3D" parent="Fence" unique_id=1349709115]
+transform = Transform3D(-4.6655807, 0, 0.2601843, 0, 1, 0, -1.2572104, 0, -0.96555895, 6.804, 0.95, -30.184)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail24_1" type="MeshInstance3D" parent="Fence" unique_id=943494579]
+transform = Transform3D(-4.6655807, 0, 0.2601843, 0, 1, 0, -1.2572104, 0, -0.96555895, 6.804, 0.45, -30.184)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail25_0" type="MeshInstance3D" parent="Fence" unique_id=1582097222]
+transform = Transform3D(-3.011741, 0, -0.078233, 0, 1, 0, 0.2363419, 0, -0.9969351, 3.014, 0.95, -30.69)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail25_1" type="MeshInstance3D" parent="Fence" unique_id=944078231]
+transform = Transform3D(-3.011741, 0, -0.078233, 0, 1, 0, 0.2363419, 0, -0.9969351, 3.014, 0.45, -30.69)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail26_0" type="MeshInstance3D" parent="Fence" unique_id=1845154871]
+transform = Transform3D(-3.088242, 0, 0.42404133, 0, 1, 0, -1.445981, 0, -0.9056428, 0.011, 0.95, -31.286)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail26_1" type="MeshInstance3D" parent="Fence" unique_id=207097443]
+transform = Transform3D(-3.088242, 0, 0.42404133, 0, 1, 0, -1.445981, 0, -0.9056428, 0.011, 0.45, -31.286)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail27_0" type="MeshInstance3D" parent="Fence" unique_id=1483503099]
+transform = Transform3D(-2.2468607, 0, -0.031829614, 0, 1, 0, 0.07155297, 0, -0.9994933, -2.609, 0.95, -31.963)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail27_1" type="MeshInstance3D" parent="Fence" unique_id=2016225586]
+transform = Transform3D(-2.2468607, 0, -0.031829614, 0, 1, 0, 0.07155297, 0, -0.9994933, -2.609, 0.45, -31.963)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail28_0" type="MeshInstance3D" parent="Fence" unique_id=65625666]
+transform = Transform3D(-4.774458, 0, -0.46312588, 0, 1, 0, 2.4948592, 0, -0.8862925, -6.072, 0.95, -30.692)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail28_1" type="MeshInstance3D" parent="Fence" unique_id=547986693]
+transform = Transform3D(-4.774458, 0, -0.46312588, 0, 1, 0, 2.4948592, 0, -0.8862925, -6.072, 0.45, -30.692)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail29_0" type="MeshInstance3D" parent="Fence" unique_id=320372874]
+transform = Transform3D(-4.1187596, 0, -0.2026164, 0, 1, 0, 0.8522045, 0, -0.9792582, -10.473, 0.95, -29.035)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail29_1" type="MeshInstance3D" parent="Fence" unique_id=1069311971]
+transform = Transform3D(-4.1187596, 0, -0.2026164, 0, 1, 0, 0.8522045, 0, -0.9792582, -10.473, 0.45, -29.035)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail30_0" type="MeshInstance3D" parent="Fence" unique_id=208829358]
+transform = Transform3D(-3.36135, 0, -0.5417376, 0, 1, 0, 2.1664088, 0, -0.8405476, -14.167, 0.95, -27.544)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail30_1" type="MeshInstance3D" parent="Fence" unique_id=1578741299]
+transform = Transform3D(-3.36135, 0, -0.5417376, 0, 1, 0, 2.1664088, 0, -0.8405476, -14.167, 0.45, -27.544)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail31_0" type="MeshInstance3D" parent="Fence" unique_id=310917158]
+transform = Transform3D(-1.7609353, 0, -0.7906361, 0, 1, 0, 2.2738695, 0, -0.61228627, -16.692, 0.95, -25.358)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail31_1" type="MeshInstance3D" parent="Fence" unique_id=1524482247]
+transform = Transform3D(-1.7609353, 0, -0.7906361, 0, 1, 0, 2.2738695, 0, -0.61228627, -16.692, 0.45, -25.358)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail32_0" type="MeshInstance3D" parent="Fence" unique_id=2073907368]
+transform = Transform3D(-3.3330135, 0, -0.59237885, 0, 1, 0, 2.4506714, 0, -0.80565953, -19.204, 0.95, -23.03)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail32_1" type="MeshInstance3D" parent="Fence" unique_id=1433703564]
+transform = Transform3D(-3.3330135, 0, -0.59237885, 0, 1, 0, 2.4506714, 0, -0.80565953, -19.204, 0.45, -23.03)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail33_0" type="MeshInstance3D" parent="Fence" unique_id=247505766]
+transform = Transform3D(-3.771373, 0, -0.7284666, 0, 1, 0, 4.0102086, 0, -0.68508136, -22.719, 0.95, -19.833)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail33_1" type="MeshInstance3D" parent="Fence" unique_id=1909984784]
+transform = Transform3D(-3.771373, 0, -0.7284666, 0, 1, 0, 4.0102086, 0, -0.68508136, -22.719, 0.45, -19.833)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail34_0" type="MeshInstance3D" parent="Fence" unique_id=1502965746]
+transform = Transform3D(-3.3921416, 0, -0.6959754, 0, 1, 0, 3.287788, 0, -0.71806556, -26.265, 0.95, -16.219)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail34_1" type="MeshInstance3D" parent="Fence" unique_id=1764580902]
+transform = Transform3D(-3.3921416, 0, -0.6959754, 0, 1, 0, 3.287788, 0, -0.71806556, -26.265, 0.45, -16.219)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail35_0" type="MeshInstance3D" parent="Fence" unique_id=309988864]
+transform = Transform3D(-2.519231, 0, -0.90429133, 0, 1, 0, 5.336223, 0, -0.42691594, -29.192, 0.95, -11.947)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail35_1" type="MeshInstance3D" parent="Fence" unique_id=1695735413]
+transform = Transform3D(-2.519231, 0, -0.90429133, 0, 1, 0, 5.336223, 0, -0.42691594, -29.192, 0.45, -11.947)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail36_0" type="MeshInstance3D" parent="Fence" unique_id=639682089]
+transform = Transform3D(-4.060138, 0, -0.7023767, 0, 1, 0, 4.0063567, 0, -0.7118054, -32.454, 0.95, -7.316)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail36_1" type="MeshInstance3D" parent="Fence" unique_id=1438179102]
+transform = Transform3D(-4.060138, 0, -0.7023767, 0, 1, 0, 4.0063567, 0, -0.7118054, -32.454, 0.45, -7.316)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail37_0" type="MeshInstance3D" parent="Fence" unique_id=519179705]
+transform = Transform3D(-3.98454, 0, -0.7568127, 0, 1, 0, 4.61353, 0, -0.65363187, -36.442, 0.95, -3.042)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail37_1" type="MeshInstance3D" parent="Fence" unique_id=104595054]
+transform = Transform3D(-3.98454, 0, -0.7568127, 0, 1, 0, 4.61353, 0, -0.65363187, -36.442, 0.45, -3.042)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail38_0" type="MeshInstance3D" parent="Fence" unique_id=54499700]
+transform = Transform3D(-1.986805, 0, -0.9452683, 0, 1, 0, 5.7557387, 0, -0.32629412, -39.403, 0.95, 2.1)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail38_1" type="MeshInstance3D" parent="Fence" unique_id=1504914911]
+transform = Transform3D(-1.986805, 0, -0.9452683, 0, 1, 0, 5.7557387, 0, -0.32629412, -39.403, 0.45, 2.1)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail39_0" type="MeshInstance3D" parent="Fence" unique_id=350463799]
+transform = Transform3D(-3.332502, 0, -0.7486897, 0, 1, 0, 3.763663, 0, -0.6629206, -42.038, 0.95, 6.818)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail39_1" type="MeshInstance3D" parent="Fence" unique_id=598891112]
+transform = Transform3D(-3.332502, 0, -0.7486897, 0, 1, 0, 3.763663, 0, -0.6629206, -42.038, 0.45, 6.818)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail40_0" type="MeshInstance3D" parent="Fence" unique_id=1560278314]
+transform = Transform3D(-4.8138223, 0, -0.8011703, 0, 1, 0, 6.4446135, 0, -0.5984364, -46.08, 0.95, 11.883)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail40_1" type="MeshInstance3D" parent="Fence" unique_id=1860719390]
+transform = Transform3D(-4.8138223, 0, -0.8011703, 0, 1, 0, 6.4446135, 0, -0.5984364, -46.08, 0.45, 11.883)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail41_0" type="MeshInstance3D" parent="Fence" unique_id=1996981937]
+transform = Transform3D(-4.4733763, 0, -0.7671764, 0, 1, 0, 5.350288, 0, -0.6414362, -50.693, 0.95, 17.741)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail41_1" type="MeshInstance3D" parent="Fence" unique_id=28950678]
+transform = Transform3D(-4.4733763, 0, -0.7671764, 0, 1, 0, 5.350288, 0, -0.6414362, -50.693, 0.45, 17.741)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail42_0" type="MeshInstance3D" parent="Fence" unique_id=1006277420]
+transform = Transform3D(-3.070995, 0, -0.86465204, 0, 1, 0, 5.285618, 0, -0.5023712, -54.436, 0.95, 23.018)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail42_1" type="MeshInstance3D" parent="Fence" unique_id=51272631]
+transform = Transform3D(-3.070995, 0, -0.86465204, 0, 1, 0, 5.285618, 0, -0.5023712, -54.436, 0.45, 23.018)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail43_0" type="MeshInstance3D" parent="Fence" unique_id=545154287]
+transform = Transform3D(-3.6465523, 0, -0.9139001, 0, 1, 0, 8.209564, 0, -0.40593925, -57.772, 0.95, 29.721)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail43_1" type="MeshInstance3D" parent="Fence" unique_id=2027513725]
+transform = Transform3D(-3.6465523, 0, -0.9139001, 0, 1, 0, 8.209564, 0, -0.40593925, -57.772, 0.45, 29.721)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail44_0" type="MeshInstance3D" parent="Fence" unique_id=1364073625]
+transform = Transform3D(-3.035304, 0, -0.8814519, 0, 1, 0, 5.6650915, 0, -0.47227386, -61.091, 0.95, 36.614)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail44_1" type="MeshInstance3D" parent="Fence" unique_id=1573092180]
+transform = Transform3D(-3.035304, 0, -0.8814519, 0, 1, 0, 5.6650915, 0, -0.47227386, -61.091, 0.45, 36.614)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail45_0" type="MeshInstance3D" parent="Fence" unique_id=223964970]
+transform = Transform3D(-2.235157, 0, -0.97506034, 0, 1, 0, 9.819833, 0, -0.22193992, -63.709, 0.95, 44.31)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail45_1" type="MeshInstance3D" parent="Fence" unique_id=117064621]
+transform = Transform3D(-2.235157, 0, -0.97506034, 0, 1, 0, 9.819833, 0, -0.22193992, -63.709, 0.45, 44.31)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail46_0" type="MeshInstance3D" parent="Fence" unique_id=517616246]
+transform = Transform3D(-3.224838, 0, -0.93742794, 0, 1, 0, 8.682458, 0, -0.34817943, -66.425, 0.95, 53.514)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail46_1" type="MeshInstance3D" parent="Fence" unique_id=226198403]
+transform = Transform3D(-3.224838, 0, -0.93742794, 0, 1, 0, 8.682458, 0, -0.34817943, -66.425, 0.45, 53.514)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail47_0" type="MeshInstance3D" parent="Fence" unique_id=906215473]
+transform = Transform3D(-0.98722166, 0, -0.9966417, 0, 1, 0, 12.015512, 0, -0.081886336, -68.52, 0.95, 63.815)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail47_1" type="MeshInstance3D" parent="Fence" unique_id=1010388616]
+transform = Transform3D(-0.98722166, 0, -0.9966417, 0, 1, 0, 12.015512, 0, -0.081886336, -68.52, 0.45, 63.815)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail48_0" type="MeshInstance3D" parent="Fence" unique_id=75573585]
+transform = Transform3D(-1.0535047, 0, -0.9961044, 0, 1, 0, 11.900459, 0, -0.08818153, -69.536, 0.95, 75.723)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail48_1" type="MeshInstance3D" parent="Fence" unique_id=1784388448]
+transform = Transform3D(-1.0535047, 0, -0.9961044, 0, 1, 0, 11.900459, 0, -0.08818153, -69.536, 0.45, 75.723)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail49_0" type="MeshInstance3D" parent="Fence" unique_id=1478566319]
+transform = Transform3D(6.143379, 0, -0.77509886, 0, 1, 0, 7.536286, 0, 0.63183993, -67.005, 0.95, 85.397)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail49_1" type="MeshInstance3D" parent="Fence" unique_id=1191380425]
+transform = Transform3D(6.143379, 0, -0.77509886, 0, 1, 0, 7.536286, 0, 0.63183993, -67.005, 0.45, 85.397)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail50_0" type="MeshInstance3D" parent="Fence" unique_id=847516677]
+transform = Transform3D(17.895107, 0, -0.3308438, 0, 1, 0, 6.273791, 0, 0.94368553, -55.025, 0.95, 92.275)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail50_1" type="MeshInstance3D" parent="Fence" unique_id=60318767]
+transform = Transform3D(17.895107, 0, -0.3308438, 0, 1, 0, 6.273791, 0, 0.94368553, -55.025, 0.45, 92.275)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail51_0" type="MeshInstance3D" parent="Fence" unique_id=2116723940]
+transform = Transform3D(27.48546, 0, -0.11216269, 0, 1, 0, 3.1024199, 0, 0.99368984, -32.383, 0.95, 96.952)
+mesh = SubResource("rail_mesh")
+
+[node name="Rail51_1" type="MeshInstance3D" parent="Fence" unique_id=1541235444]
+transform = Transform3D(27.48546, 0, -0.11216269, 0, 1, 0, 3.1024199, 0, 0.99368984, -32.383, 0.45, 96.952)
+mesh = SubResource("rail_mesh")
+
+[node name="Posts" type="MultiMeshInstance3D" parent="Fence" unique_id=1414473135]
+multimesh = SubResource("post_multimesh")
+
+[node name="Paving" type="CSGCombiner3D" parent="." unique_id=2120110128]
+use_collision = true
+
+[node name="Path0" type="CSGBox3D" parent="Paving" unique_id=2010670859]
+transform = Transform3D(0.67910826, 0, 0.7340381, 0, 1, 0, -0.7340381, 0, 0.67910826, 63.358, -0.16, 81.527)
+size = Vector3(11.231, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path1" type="CSGBox3D" parent="Paving" unique_id=1932923725]
+transform = Transform3D(-0.1692807, 0, 0.98556787, 0, 1, 0, -0.98556787, 0, -0.1692807, 65.595, -0.16, 74.086)
+size = Vector3(11.097, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path2" type="CSGBox3D" parent="Paving" unique_id=514793316]
+transform = Transform3D(-0.30225343, 0, 0.9532276, 0, 1, 0, -0.9532276, 0, -0.30225343, 63.187, -0.16, 64.551)
+size = Vector3(13.615, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path3" type="CSGBox3D" parent="Paving" unique_id=1213286021]
+transform = Transform3D(-0.27615735, 0, 0.96111244, 0, 1, 0, -0.96111244, 0, -0.27615735, 60.058, -0.16, 54.209)
+size = Vector3(12.997, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path4" type="CSGBox3D" parent="Paving" unique_id=275066474]
+transform = Transform3D(-0.33115664, 0, 0.9435758, 0, 1, 0, -0.9435758, 0, -0.33115664, 57.039, -0.16, 44.693)
+size = Vector3(11.977, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path5" type="CSGBox3D" parent="Paving" unique_id=695295419]
+transform = Transform3D(-0.48138666, 0, 0.87650836, 0, 1, 0, -0.87650836, 0, -0.48138666, 54.017, -0.16, 37.575)
+size = Vector3(8.539, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path6" type="CSGBox3D" parent="Paving" unique_id=773762546]
+transform = Transform3D(-0.48343518, 0, 0.87538016, 0, 1, 0, -0.87538016, 0, -0.48343518, 50.273, -0.16, 30.781)
+size = Vector3(11.976, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path7" type="CSGBox3D" parent="Paving" unique_id=976422966]
+transform = Transform3D(-0.49079716, 0, 0.8712739, 0, 1, 0, -0.8712739, 0, -0.49079716, 46.704, -0.16, 24.365)
+size = Vector3(7.708, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path8" type="CSGBox3D" parent="Paving" unique_id=1152388973]
+transform = Transform3D(-0.47457993, 0, 0.8802124, 0, 1, 0, -0.8802124, 0, -0.47457993, 43.48, -0.16, 18.487)
+size = Vector3(10.701, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path9" type="CSGBox3D" parent="Paving" unique_id=1815158329]
+transform = Transform3D(-0.39910114, 0, 0.9169069, 0, 1, 0, -0.9169069, 0, -0.39910114, 40.38, -0.16, 12.227)
+size = Vector3(8.282, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path10" type="CSGBox3D" parent="Paving" unique_id=1177728139]
+transform = Transform3D(-0.6355258, 0, 0.7720796, 0, 1, 0, -0.7720796, 0, -0.6355258, 37.776, -0.16, 7.814)
+size = Vector3(7.065, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path11" type="CSGBox3D" parent="Paving" unique_id=2057681486]
+transform = Transform3D(-0.67431533, 0, 0.73844355, 0, 1, 0, -0.73844355, 0, -0.67431533, 33.954, -0.16, 3.455)
+size = Vector3(9.535, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path12" type="CSGBox3D" parent="Paving" unique_id=306506800]
+transform = Transform3D(-0.6241522, 0, 0.78130275, 0, 1, 0, -0.78130275, 0, -0.6241522, 30.185, -0.16, -0.892)
+size = Vector3(6.977, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path13" type="CSGBox3D" parent="Paving" unique_id=260584149]
+transform = Transform3D(-0.4848402, 0, 0.87460274, 0, 1, 0, -0.87460274, 0, -0.4848402, 27.143, -0.16, -5.608)
+size = Vector3(9.285, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path14" type="CSGBox3D" parent="Paving" unique_id=1175626842]
+transform = Transform3D(-0.33594468, 0, 0.9418817, 0, 1, 0, -0.9418817, 0, -0.33594468, 24.731, -0.16, -10.724)
+size = Vector3(7.062, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path15" type="CSGBox3D" parent="Paving" unique_id=7381301]
+transform = Transform3D(-0.5823783, 0, 0.8129179, 0, 1, 0, -0.8129179, 0, -0.5823783, 22.908, -0.16, -14.347)
+size = Vector3(6.129, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path16" type="CSGBox3D" parent="Paving" unique_id=1818372593]
+transform = Transform3D(-0.82477796, 0, 0.5654567, 0, 1, 0, -0.5654567, 0, -0.82477796, 19.719, -0.16, -17.284)
+size = Vector3(7.671, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path17" type="CSGBox3D" parent="Paving" unique_id=1289178343]
+transform = Transform3D(-0.6314881, 0, 0.77538556, 0, 1, 0, -0.77538556, 0, -0.6314881, 16.729, -0.16, -19.8)
+size = Vector3(5.218, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path18" type="CSGBox3D" parent="Paving" unique_id=1133877113]
+transform = Transform3D(-0.8999995, 0, 0.43589097, 0, 1, 0, -0.43589097, 0, -0.8999995, 13.937, -0.16, -21.79)
+size = Vector3(6.797, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path19" type="CSGBox3D" parent="Paving" unique_id=835718942]
+transform = Transform3D(-0.7625893, 0, 0.646883, 0, 1, 0, -0.646883, 0, -0.7625893, 10.719, -0.16, -23.816)
+size = Vector3(5.868, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path20" type="CSGBox3D" parent="Paving" unique_id=184692526]
+transform = Transform3D(-0.9801814, 0, 0.19810215, 0, 1, 0, -0.19810215, 0, -0.9801814, 8.757, -0.16, -25.042)
+size = Vector3(3.882, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path21" type="CSGBox3D" parent="Paving" unique_id=1913600480]
+transform = Transform3D(-0.96555895, 0, 0.2601843, 0, 1, 0, -0.2601843, 0, -0.96555895, 6.077, -0.16, -25.719)
+size = Vector3(6.649, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path22" type="CSGBox3D" parent="Paving" unique_id=679910888]
+transform = Transform3D(-0.9969351, 0, -0.078233, 0, 1, 0, 0.078233, 0, -0.9969351, 2.387, -0.16, -26.126)
+size = Vector3(5.883, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path23" type="CSGBox3D" parent="Paving" unique_id=272389376]
+transform = Transform3D(-0.9056428, 0, 0.42404133, 0, 1, 0, -0.42404133, 0, -0.9056428, -0.871, -0.16, -26.73)
+size = Vector3(5.972, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path24" type="CSGBox3D" parent="Paving" unique_id=952830158]
+transform = Transform3D(-0.9994933, 0, -0.031829614, 0, 1, 0, 0.031829614, 0, -0.9994933, -2.489, -0.16, -27.465)
+size = Vector3(2.592, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path25" type="CSGBox3D" parent="Paving" unique_id=1300693117]
+transform = Transform3D(-0.8862925, 0, -0.46312588, 0, 1, 0, 0.46312588, 0, -0.8862925, -4.723, -0.16, -26.32)
+size = Vector3(7.437, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path26" type="CSGBox3D" parent="Paving" unique_id=198525992]
+transform = Transform3D(-0.9792582, 0, -0.2026164, 0, 1, 0, 0.2026164, 0, -0.9792582, -8.842, -0.16, -24.777)
+size = Vector3(6.446, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path27" type="CSGBox3D" parent="Paving" unique_id=1411693289]
+transform = Transform3D(-0.8405476, 0, -0.5417376, 0, 1, 0, 0.5417376, 0, -0.8405476, -11.758, -0.16, -23.744)
+size = Vector3(4.84, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path28" type="CSGBox3D" parent="Paving" unique_id=482968222]
+transform = Transform3D(-0.61228627, 0, -0.7906361, 0, 1, 0, 0.7906361, 0, -0.61228627, -13.563, -0.16, -22.049)
+size = Vector3(5.184, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path29" type="CSGBox3D" parent="Paving" unique_id=520392659]
+transform = Transform3D(-0.80565953, 0, -0.59237885, 0, 1, 0, 0.59237885, 0, -0.80565953, -16.119, -0.16, -19.713)
+size = Vector3(6.805, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path30" type="CSGBox3D" parent="Paving" unique_id=82425162]
+transform = Transform3D(-0.68508136, 0, -0.7284666, 0, 1, 0, 0.7284666, 0, -0.68508136, -19.617, -0.16, -16.562)
+size = Vector3(7.649, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path31" type="CSGBox3D" parent="Paving" unique_id=928374241]
+transform = Transform3D(-0.71806556, 0, -0.6959754, 0, 1, 0, 0.6959754, 0, -0.71806556, -22.802, -0.16, -13.309)
+size = Vector3(6.459, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path32" type="CSGBox3D" parent="Paving" unique_id=426328311]
+transform = Transform3D(-0.42691594, 0, -0.90429133, 0, 1, 0, 0.90429133, 0, -0.42691594, -25.468, -0.16, -9.295)
+size = Vector3(8.33, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path33" type="CSGBox3D" parent="Paving" unique_id=1400793609]
+transform = Transform3D(-0.7118054, 0, -0.7023767, 0, 1, 0, 0.7023767, 0, -0.7118054, -28.945, -0.16, -4.456)
+size = Vector3(8.773, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path34" type="CSGBox3D" parent="Paving" unique_id=1822695022]
+transform = Transform3D(-0.65363187, 0, -0.7568127, 0, 1, 0, 0.7568127, 0, -0.65363187, -32.812, -0.16, -0.361)
+size = Vector3(7.502, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path35" type="CSGBox3D" parent="Paving" unique_id=2036637873]
+transform = Transform3D(-0.32629412, 0, -0.9452683, 0, 1, 0, 0.9452683, 0, -0.32629412, -35.437, -0.16, 4.4)
+size = Vector3(8.568, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path36" type="CSGBox3D" parent="Paving" unique_id=1592717219]
+transform = Transform3D(-0.6629206, 0, -0.7486897, 0, 1, 0, 0.7486897, 0, -0.6629206, -38.311, -0.16, 9.396)
+size = Vector3(8.184, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path37" type="CSGBox3D" parent="Paving" unique_id=1697888334]
+transform = Transform3D(-0.5984364, 0, -0.8011703, 0, 1, 0, 0.8011703, 0, -0.5984364, -42.568, -0.16, 14.7)
+size = Vector3(10.43, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path38" type="CSGBox3D" parent="Paving" unique_id=1051918359]
+transform = Transform3D(-0.6414362, 0, -0.7671764, 0, 1, 0, 0.7671764, 0, -0.6414362, -47.078, -0.16, 20.433)
+size = Vector3(9.164, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path39" type="CSGBox3D" parent="Paving" unique_id=1125203668]
+transform = Transform3D(-0.5023712, 0, -0.86465204, 0, 1, 0, 0.86465204, 0, -0.5023712, -50.58, -0.16, 25.339)
+size = Vector3(7.935, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path40" type="CSGBox3D" parent="Paving" unique_id=387016578]
+transform = Transform3D(-0.40593925, 0, -0.9139001, 0, 1, 0, 0.9139001, 0, -0.40593925, -53.743, -0.16, 31.735)
+size = Vector3(11.355, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path41" type="CSGBox3D" parent="Paving" unique_id=1421111367]
+transform = Transform3D(-0.47227386, 0, -0.8814519, 0, 1, 0, 0.8814519, 0, -0.47227386, -56.942, -0.16, 38.398)
+size = Vector3(8.437, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path42" type="CSGBox3D" parent="Paving" unique_id=1697529317]
+transform = Transform3D(-0.22193992, 0, -0.97506034, 0, 1, 0, 0.97506034, 0, -0.22193992, -59.422, -0.16, 45.75)
+size = Vector3(12.212, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path43" type="CSGBox3D" parent="Paving" unique_id=1822612456]
+transform = Transform3D(-0.34817943, 0, -0.93742794, 0, 1, 0, 0.93742794, 0, -0.34817943, -62.047, -0.16, 54.651)
+size = Vector3(11.39, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path44" type="CSGBox3D" parent="Paving" unique_id=1346402490]
+transform = Transform3D(-0.081886336, 0, -0.9966417, 0, 1, 0, 0.9966417, 0, -0.081886336, -64.061, -0.16, 64.499)
+size = Vector3(13.901, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path45" type="CSGBox3D" parent="Paving" unique_id=1428652031]
+transform = Transform3D(-0.08818153, 0, -0.9961044, 0, 1, 0, 0.9961044, 0, -0.08818153, -64.973, -0.16, 75.202)
+size = Vector3(12.582, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path47" type="CSGBox3D" parent="Paving" unique_id=1084225134]
+transform = Transform3D(-0.8502695, 0, -0.52634764, 0, 1, 0, 0.52634764, 0, -0.8502695, -11.5, -0.16, 23.5)
+size = Vector3(27.198, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Path48" type="CSGBox3D" parent="Paving" unique_id=1015146463]
+transform = Transform3D(-0.99315023, 0, -0.11684432, 0, 1, 0, 0.11684432, 0, -0.99315023, -39, -0.16, 32)
+size = Vector3(36.734, 0.2, 2.5)
+material = SubResource("asphalt_mat")
+
+[node name="Trees" type="Node3D" parent="." unique_id=1972589033]
+
+[node name="Tree0" parent="Trees" unique_id=1575405936 instance=ExtResource("tree_01")]
+transform = Transform3D(-4.8082526e-08, 0, 1.1, 0, 1.1, 0, -1.1, 0, -4.8082526e-08, -7.5, -0.1, -1)
+
+[node name="Tree1" parent="Trees" unique_id=168704835 instance=ExtResource("tree_02")]
+transform = Transform3D(0.84572333, 0, 0.3078181, 0, 0.9, 0, -0.3078181, 0, 0.84572333, -8.5, -0.1, 9)
+
+[node name="Tree2" parent="Trees" unique_id=1635118725 instance=ExtResource("tree_01")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, -30, -0.1, 45)
+
+[node name="Tree3" parent="Trees" unique_id=1225287360 instance=ExtResource("tree_02")]
+transform = Transform3D(1.5454813, 0, 0.41411048, 0, 1.6, 0, -0.41411048, 0, 1.5454813, -45, -0.1, 62)
+
+[node name="Tree4" parent="Trees" unique_id=917960335 instance=ExtResource("tree_01")]
+transform = Transform3D(1.28025, 0, -0.22574262, 0, 1.3, 0, 0.22574262, 0, 1.28025, -20, -0.1, 70)
+
+[node name="Tree5" parent="Trees" unique_id=100024391 instance=ExtResource("tree_02")]
+transform = Transform3D(1.2950531, 0, 0.113302454, 0, 1.3, 0, -0.113302454, 0, 1.2950531, 48, -0.1, 30)
+
+[node name="Tree6" parent="Trees" unique_id=876940792 instance=ExtResource("tree_01")]
+transform = Transform3D(1.4488888, 0, -0.38822857, 0, 1.5, 0, 0.38822857, 0, 1.4488888, 46, -0.1, 50)
+
+[node name="Tree7" parent="Trees" unique_id=561515555 instance=ExtResource("tree_02")]
+transform = Transform3D(1.3787308, 0, 0.24310745, 0, 1.4, 0, -0.24310745, 0, 1.3787308, 35, -0.1, 68)
+
+[node name="Tree8" parent="Trees" unique_id=1731450251 instance=ExtResource("tree_01")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 55, -0.1, 70)
+
+[node name="Tree9" parent="Trees" unique_id=2040570128 instance=ExtResource("tree_02")]
+transform = Transform3D(1.0958142, 0, -0.095871314, 0, 1.1, 0, 0.095871314, 0, 1.0958142, -50, -0.1, 40)
+
+[node name="Tree10" parent="Trees" unique_id=1068499060 instance=ExtResource("tree_01")]
+transform = Transform3D(1.8071275, 0, 0.056159846, 0, 1.808, 0, -0.056159846, 0, 1.8071275, -60.516, -0.1, 93.759)
+
+[node name="Tree11" parent="Trees" unique_id=506899599 instance=ExtResource("tree_02")]
+transform = Transform3D(1.6185358, 0, -0.2644653, 0, 1.64, 0, 0.2644653, 0, 1.6185358, -54.229, -0.1, 91.408)
+
+[node name="Tree12" parent="Trees" unique_id=37478337 instance=ExtResource("tree_01")]
+transform = Transform3D(1.7219856, 0, -0.36382106, 0, 1.76, 0, 0.36382106, 0, 1.7219856, -44.089, -0.1, 89.55)
+
+[node name="Tree13" parent="Trees" unique_id=489305236 instance=ExtResource("tree_02")]
+transform = Transform3D(1.7234467, 0, -0.39440542, 0, 1.768, 0, 0.39440542, 0, 1.7234467, -35.005, -0.1, 93.745)
+
+[node name="Tree14" parent="Trees" unique_id=1016296382 instance=ExtResource("tree_01")]
+transform = Transform3D(1.9701685, 0, 0.10566594, 0, 1.973, 0, -0.10566594, 0, 1.9701685, -28.023, -0.1, 92.172)
+
+[node name="Tree15" parent="Trees" unique_id=353836234 instance=ExtResource("tree_02")]
+transform = Transform3D(1.9868947, 0, -0.020460656, 0, 1.987, 0, 0.020460656, 0, 1.9868947, -20.644, -0.1, 91.44)
+
+[node name="Tree16" parent="Trees" unique_id=1517663833 instance=ExtResource("tree_01")]
+transform = Transform3D(1.843885, 0, -0.02059725, 0, 1.844, 0, 0.02059725, 0, 1.843885, -12.593, -0.1, 92.748)
+
+[node name="Tree17" parent="Trees" unique_id=1486985860 instance=ExtResource("tree_02")]
+transform = Transform3D(1.965832, 0, -0.14263703, 0, 1.971, 0, 0.14263703, 0, 1.965832, -2.028, -0.1, 90.026)
+
+[node name="Tree18" parent="Trees" unique_id=1766826085 instance=ExtResource("tree_01")]
+transform = Transform3D(1.574576, 0, 0.1181166, 0, 1.579, 0, -0.1181166, 0, 1.574576, 8.633, -0.1, 92.791)
+
+[node name="Tree19" parent="Trees" unique_id=1603757645 instance=ExtResource("tree_02")]
+transform = Transform3D(1.9394485, 0, -0.14684914, 0, 1.945, 0, 0.14684914, 0, 1.9394485, 15.632, -0.1, 91.592)
+
+[node name="Tree20" parent="Trees" unique_id=2019973190 instance=ExtResource("tree_01")]
+transform = Transform3D(1.7788633, 0, 0.10568396, 0, 1.782, 0, -0.10568396, 0, 1.7788633, 22.084, -0.1, 91.513)
+
+[node name="Tree21" parent="Trees" unique_id=910002232 instance=ExtResource("tree_02")]
+transform = Transform3D(1.5419122, 0, -0.080268495, 0, 1.544, 0, 0.080268495, 0, 1.5419122, 32.317, -0.1, 89.976)
+
+[node name="Tree22" parent="Trees" unique_id=1279664867 instance=ExtResource("tree_01")]
+transform = Transform3D(1.7788868, 0, 0.46635035, 0, 1.839, 0, -0.46635035, 0, 1.7788868, 39.493, -0.1, 91.464)
+
+[node name="Tree23" parent="Trees" unique_id=1945902036 instance=ExtResource("tree_02")]
+transform = Transform3D(1.7571471, 0, -0.14353757, 0, 1.763, 0, 0.14353757, 0, 1.7571471, 49.953, -0.1, 89.968)
+
+[node name="Tree24" parent="Trees" unique_id=2126850038 instance=ExtResource("tree_01")]
+transform = Transform3D(1.9373459, 0, -0.43233806, 0, 1.985, 0, 0.43233806, 0, 1.9373459, 60.382, -0.1, 90.748)
+
+[node name="Tree25" parent="Trees" unique_id=71919960 instance=ExtResource("tree_03")]
+transform = Transform3D(0.42668217, 0, -1.5596895, 0, 1.617, 0, 1.5596895, 0, 0.42668217, 4.598, -0.1, 43.175)
+
+[node name="Tree26" parent="Trees" unique_id=48077483 instance=ExtResource("tree_04")]
+transform = Transform3D(-1.0468426, 0, 1.0992929, 0, 1.518, 0, -1.0992929, 0, -1.0468426, 40.021, -0.1, 32.908)
+
+[node name="Tree27" parent="Trees" unique_id=961060529 instance=ExtResource("tree_05")]
+transform = Transform3D(-1.3308448, 0, 0.12814587, 0, 1.337, 0, -0.12814587, 0, -1.3308448, -48.766, -0.1, 79.858)
+
+[node name="Tree28" parent="Trees" unique_id=486723323 instance=ExtResource("tree_03")]
+transform = Transform3D(0.44561115, 0, 1.6747297, 0, 1.733, 0, -1.6747297, 0, 0.44561115, 5.476, -0.1, 28.817)
+
+[node name="Tree29" parent="Trees" unique_id=764316967 instance=ExtResource("tree_04")]
+transform = Transform3D(-0.22630195, 0, -1.766564, 0, 1.781, 0, 1.766564, 0, -0.22630195, 60.94, -0.1, 76.018)
+
+[node name="Tree30" parent="Trees" unique_id=129766255 instance=ExtResource("tree_05")]
+transform = Transform3D(1.1930768, 0, -1.0189842, 0, 1.569, 0, 1.0189842, 0, 1.1930768, -49.078, -0.1, 28.825)
+
+[node name="Tree31" parent="Trees" unique_id=2084707058 instance=ExtResource("tree_03")]
+transform = Transform3D(-1.1551744, 0, 0.99711996, 0, 1.526, 0, -0.99711996, 0, -1.1551744, 14.384, -0.1, 36.035)
+
+[node name="Tree32" parent="Trees" unique_id=1054202265 instance=ExtResource("tree_04")]
+transform = Transform3D(-1.223687, 0, -1.1858356, 0, 1.704, 0, 1.1858356, 0, -1.223687, 6.556, -0.1, 59.544)
+
+[node name="Tree33" parent="Trees" unique_id=357901637 instance=ExtResource("tree_05")]
+transform = Transform3D(1.053809, 0, 0.7998846, 0, 1.323, 0, -0.7998846, 0, 1.053809, -19.733, -0.1, 79.759)
+
+[node name="Tree34" parent="Trees" unique_id=1464663447 instance=ExtResource("tree_03")]
+transform = Transform3D(1.58605, 0, -0.42498124, 0, 1.642, 0, 0.42498124, 0, 1.58605, 29.081, -0.1, 36.247)
+
+[node name="Tree35" parent="Trees" unique_id=654120713 instance=ExtResource("tree_04")]
+transform = Transform3D(1.5543981, 0, 0.5291602, 0, 1.642, 0, -0.5291602, 0, 1.5543981, -55.986, -0.1, 65.997)
+
+[node name="Tree36" parent="Trees" unique_id=14474468 instance=ExtResource("tree_05")]
+transform = Transform3D(-0.6452791, 0, 1.0447961, 0, 1.228, 0, -1.0447961, 0, -0.6452791, -31.463, -0.1, 7.756)
+
+[node name="Tree37" parent="Trees" unique_id=253669213 instance=ExtResource("tree_03")]
+transform = Transform3D(1.6174955, 0, -0.42736074, 0, 1.673, 0, 0.42736074, 0, 1.6174955, 33.966, -0.1, 49.636)
+
+[node name="Tree38" parent="Trees" unique_id=2018736957 instance=ExtResource("tree_04")]
+transform = Transform3D(-1.4848405, 0, -0.82984906, 0, 1.701, 0, 0.82984906, 0, -1.4848405, 43.974, -0.1, 64.86)
+
+[node name="Tree39" parent="Trees" unique_id=2013148054 instance=ExtResource("tree_05")]
+transform = Transform3D(0.86929595, 0, -1.1705078, 0, 1.458, 0, 1.1705078, 0, 0.86929595, 24.089, -0.1, 82.799)
+
+[node name="Tree40" parent="Trees" unique_id=380616188 instance=ExtResource("tree_03")]
+transform = Transform3D(1.0037524, 0, 1.1187003, 0, 1.503, 0, -1.1187003, 0, 1.0037524, 21.374, -0.1, 33.658)
+
+[node name="Tree41" parent="Trees" unique_id=1996743411 instance=ExtResource("tree_04")]
+transform = Transform3D(-0.65735364, 0, 1.3070024, 0, 1.463, 0, -1.3070024, 0, -0.65735364, -46.693, -0.1, 73.009)
+
+[node name="Tree42" parent="Trees" unique_id=1324932145 instance=ExtResource("tree_05")]
+transform = Transform3D(1.0419954, 0, -1.0566463, 0, 1.484, 0, 1.0566463, 0, 1.0419954, -15.885, -0.1, 55.227)
+
+[node name="Flagpole" parent="." unique_id=454627066 instance=ExtResource("flagpole")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.1, 0.5)
+
+[node name="PicnicArea" type="Node3D" parent="." unique_id=1937945753]
+
+[node name="PicnicTable0" parent="PicnicArea" unique_id=1179265443 instance=ExtResource("picnic_table")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 10, -0.1, -10)
+
+[node name="PicnicTable1" parent="PicnicArea" unique_id=240029025 instance=ExtResource("picnic_table")]
+transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, 14, -0.1, -4)
+
+[node name="PicnicTable2" parent="PicnicArea" unique_id=315504112 instance=ExtResource("picnic_table")]
+transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, -12, -0.1, -12)
+
+[node name="PicnicTable3" parent="PicnicArea" unique_id=539192096 instance=ExtResource("picnic_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, -0.1, -6)
+
+[node name="Benches" type="Node3D" parent="." unique_id=1056309799]
+
+[node name="Bench0" parent="Benches" unique_id=2057194195 instance=ExtResource("bench")]
+transform = Transform3D(-0.48144767, 0, 0.87647486, 0, 1, 0, -0.87647486, 0, -0.48144767, 56.167, -0.1, 36.506)
+
+[node name="Bench1" parent="Benches" unique_id=945685260 instance=ExtResource("bench")]
+transform = Transform3D(-0.39906913, 0, 0.91692084, 0, 1, 0, -0.91692084, 0, -0.39906913, 42.494, -0.1, 11.069)
+
+[node name="Bench2" parent="Benches" unique_id=1698670033 instance=ExtResource("bench")]
+transform = Transform3D(-0.48480955, 0, 0.8746197, 0, 1, 0, -0.8746197, 0, -0.48480955, 29.24, -0.1, -6.774)
+
+[node name="Bench3" parent="Benches" unique_id=567266897 instance=ExtResource("bench")]
+transform = Transform3D(-0.6314881, 0, 0.77538556, 0, 1, 0, -0.77538556, 0, -0.6314881, 18.312, -0.1, -21.656)
+
+[node name="Bench4" parent="Benches" unique_id=1417906999 instance=ExtResource("bench")]
+transform = Transform3D(-0.9655635, 0, 0.26016748, 0, 1, 0, -0.26016748, 0, -0.9655635, 6.465, -0.1, -28.1)
+
+[node name="Bench5" parent="Benches" unique_id=1316179858 instance=ExtResource("bench")]
+transform = Transform3D(-0.8862845, 0, -0.46314132, 0, 1, 0, 0.46314132, 0, -0.8862845, -5.442, -0.1, -28.652)
+
+[node name="Bench6" parent="Benches" unique_id=358524834 instance=ExtResource("bench")]
+transform = Transform3D(-0.80561817, 0, -0.5924351, 0, 1, 0, 0.5924351, 0, -0.80561817, -17.764, -0.1, -21.482)
+
+[node name="Bench7" parent="Benches" unique_id=931200983 instance=ExtResource("bench")]
+transform = Transform3D(-0.71178097, 0, -0.7024015, 0, 1, 0, 0.7024015, 0, -0.71178097, -30.816, -0.1, -5.981)
+
+[node name="Bench8" parent="Benches" unique_id=1997883956 instance=ExtResource("bench")]
+transform = Transform3D(-0.5984645, 0, -0.8011493, 0, 1, 0, 0.8011493, 0, -0.5984645, -44.441, -0.1, 13.198)
+
+[node name="Signs" type="Node3D" parent="." unique_id=69951520]
+
+[node name="Sign0" parent="Signs" unique_id=23007075 instance=ExtResource("info_sign")]
+transform = Transform3D(0.4907517, 0, -0.87129945, 0, 1, 0, 0.87129945, 0, 0.4907517, 44.78, -0.1, 25.432)
+
+[node name="Sign1" parent="Signs" unique_id=278719828 instance=ExtResource("info_sign")]
+transform = Transform3D(0.3359447, 0, -0.9418817, 0, 1, 0, 0.9418817, 0, 0.3359447, 22.741, -0.1, -9.754)
+
+[node name="Sign2" parent="Signs" unique_id=170767347 instance=ExtResource("info_sign")]
+transform = Transform3D(0.96556354, 0, -0.26016745, 0, 1, 0, 0.26016745, 0, 0.96556354, 5.722, -0.1, -23.536)
+
+[node name="Sign3" parent="Signs" unique_id=48129579 instance=ExtResource("info_sign")]
+transform = Transform3D(0.61221725, 0, 0.7906896, 0, 1, 0, -0.7906896, 0, 0.61221725, -12.033, -0.1, -20.431)
+
+[node name="Sign4" parent="Signs" unique_id=60477555 instance=ExtResource("info_sign")]
+transform = Transform3D(0.32622823, 0, 0.94529104, 0, 1, 0, -0.94529104, 0, 0.32622823, -33.498, -0.1, 5.525)
+
+[node name="Rocks" type="Node3D" parent="." unique_id=704348247]
+
+[node name="Rock0" parent="Rocks" unique_id=1697374275 instance=ExtResource("rock_boulder_01")]
+transform = Transform3D(-2.6042483, 0, -3.5713148, 0, 4.025, 0, 3.5713148, 0, -2.6042483, -27.463, -11.313, -19.01)
+
+[node name="Rock1" parent="Rocks" unique_id=483156627 instance=ExtResource("rock_rock_07")]
+transform = Transform3D(1.3954055, 0, 5.596666, 0, 4.618, 0, -5.596666, 0, 1.3954055, 34.909, -12.085, -6.177)
+
+[node name="Rock2" parent="Rocks" unique_id=166402964 instance=ExtResource("rock_rock_09")]
+transform = Transform3D(-3.0770504, 0, 1.7197051, 0, 2.653, 0, -1.7197051, 0, -3.0770504, 4.257, -11.828, -34.318)
+
+[node name="Rock3" parent="Rocks" unique_id=85928387 instance=ExtResource("rock_namaqualand_boulder_02")]
+transform = Transform3D(4.685157, 0, -3.2200205, 0, 4.936, 0, 3.2200205, 0, 4.685157, 32.063, -11.712, -11.507)
+
+[node name="Rock4" parent="Rocks" unique_id=603796832 instance=ExtResource("rock_boulder_01")]
+transform = Transform3D(5.672991, 0, 0.6664232, 0, 5.004, 0, -0.6664232, 0, 5.672991, -73.153, -11.779, 82.646)
+
+[node name="Rock5" parent="Rocks" unique_id=916639340 instance=ExtResource("rock_rock_07")]
+transform = Transform3D(-3.0979233, 0, 0.5184143, 0, 3.11, 0, -0.5184143, 0, -3.0979233, -59.627, -12.019, 23.617)
+
+[node name="Rock6" parent="Rocks" unique_id=226386053 instance=ExtResource("rock_rock_09")]
+transform = Transform3D(0.9475589, 0, -4.3458986, 0, 3.302, 0, 4.3458986, 0, 0.9475589, -62.63, -11.767, 32.595)
+
+[node name="Rock7" parent="Rocks" unique_id=1262020829 instance=ExtResource("rock_namaqualand_boulder_02")]
+transform = Transform3D(-4.455674, 0, -0.21791883, 0, 4.125, 0, 0.21791883, 0, -4.455674, 73.838, -11.549, 81.244)
+
+[node name="Rock8" parent="Rocks" unique_id=564927858 instance=ExtResource("rock_boulder_01")]
+transform = Transform3D(-5.1568565, 0, -0.18008083, 0, 4.669, 0, 0.18008083, 0, -5.1568565, -64.607, -11.699, 38.589)
+
+[node name="Rock9" parent="Rocks" unique_id=1897212323 instance=ExtResource("rock_rock_07")]
+transform = Transform3D(4.594796, 0, -1.7729844, 0, 4.825, 0, 1.7729844, 0, 4.594796, 1.993, -11.78, -33.67)
+
+[node name="Rock10" parent="Rocks" unique_id=152262343 instance=ExtResource("rock_rock_09")]
+transform = Transform3D(5.2187862, 0, -1.9408481, 0, 5.768, 0, 1.9408481, 0, 5.2187862, 60.017, -11.534, 31.43)
+
+[node name="Rock11" parent="Rocks" unique_id=1197884722 instance=ExtResource("rock_namaqualand_boulder_02")]
+transform = Transform3D(0.17673321, 0, 2.9747546, 0, 2.173, 0, -2.9747546, 0, 0.17673321, 51.238, -11.698, 17.62)
+
+[node name="Rock12" parent="Rocks" unique_id=1681835428 instance=ExtResource("rock_boulder_01")]
+transform = Transform3D(-1.0234461, 0, -4.7336254, 0, 4.669, 0, 4.7336254, 0, -1.0234461, -3.92, -12.107, -35.596)
+
+[node name="Rock13" parent="Rocks" unique_id=970330383 instance=ExtResource("rock_rock_07")]
+transform = Transform3D(2.8673792, 0, -0.8821208, 0, 2.578, 0, 0.8821208, 0, 2.8673792, -71.235, -12.171, 68.982)
+
+[node name="Rock14" parent="Rocks" unique_id=710774396 instance=ExtResource("rock_rock_09")]
+transform = Transform3D(-3.820277, 0, 1.7571306, 0, 3.811, 0, -1.7571306, 0, -3.820277, -49.847, -12.049, 12.547)
+
+[node name="Rock15" parent="Rocks" unique_id=377341883 instance=ExtResource("rock_namaqualand_boulder_02")]
+transform = Transform3D(3.6595178, 0, 0.4493323, 0, 3.398, 0, -0.4493323, 0, 3.6595178, -20.281, -11.587, -25.965)
+
+[node name="Rock16" parent="Rocks" unique_id=400913152 instance=ExtResource("rock_boulder_01")]
+transform = Transform3D(-4.030087, 0, -0.31009826, 0, 2.933, 0, 0.31009826, 0, -4.030087, -43.994, -11.598, 3.66)
+
+[node name="Rock17" parent="Rocks" unique_id=1044742139 instance=ExtResource("rock_rock_07")]
+transform = Transform3D(-0.58042306, 0, 5.9196124, 0, 4.258, 0, -5.9196124, 0, -0.58042306, -67.126, -12.175, 47.547)
+
+[node name="Rock18" parent="Rocks" unique_id=414281508 instance=ExtResource("rock_rock_09")]
+transform = Transform3D(4.4367256, 0, -2.7616193, 0, 5.371, 0, 2.7616193, 0, 4.4367256, -9.915, -11.417, -32.465)
+
+[node name="Rock19" parent="Rocks" unique_id=1974386777 instance=ExtResource("rock_namaqualand_boulder_02")]
+transform = Transform3D(-1.0408921, 0, -3.2420006, 0, 2.505, 0, 3.2420006, 0, -1.0408921, 9.099, -12.127, -32.342)
+
+[node name="Rock20" parent="Rocks" unique_id=1329126671 instance=ExtResource("rock_boulder_01")]
+transform = Transform3D(2.500776, 0, -1.0205487, 0, 2.576, 0, 1.0205487, 0, 2.500776, 42.37, -11.683, 0.282)
+
+[node name="Rock21" parent="Rocks" unique_id=245665460 instance=ExtResource("rock_rock_07")]
+transform = Transform3D(3.453009, 0, -4.028693, 0, 4.677, 0, 4.028693, 0, 3.453009, 67.855, -12.071, 56.217)
+
+[node name="Rock22" parent="Rocks" unique_id=1388078546 instance=ExtResource("rock_rock_09")]
+transform = Transform3D(2.5379634, 0, 2.6744552, 0, 3.358, 0, -2.6744552, 0, 2.5379634, -0.782, -12.134, -35.484)
+
+[node name="Rock23" parent="Rocks" unique_id=1847570468 instance=ExtResource("rock_namaqualand_boulder_02")]
+transform = Transform3D(0.99730104, 0, 3.1823914, 0, 2.75, 0, -3.1823914, 0, 0.99730104, -33.708, -11.445, -11.963)
+
+[node name="Rock24" parent="Rocks" unique_id=1150738017 instance=ExtResource("rock_boulder_01")]
+transform = Transform3D(1.5641083, 0, 3.2068973, 0, 2.992, 0, -3.2068973, 0, 1.5641083, 31.194, -11.561, -16.383)
+
+[node name="Rock25" parent="Rocks" unique_id=402241032 instance=ExtResource("rock_rock_07")]
+transform = Transform3D(-2.432918, 0, -0.8093236, 0, 1.989, 0, 0.8093236, 0, -2.432918, -46.516, -11.314, 7.252)
+
+[node name="Rock26" parent="Rocks" unique_id=100759353 instance=ExtResource("rock_rock_09")]
+transform = Transform3D(-3.7902658, 0, 1.7193407, 0, 3.737, 0, -1.7193407, 0, -3.7902658, -35.789, -11.396, -6.744)
+
+[node name="Rock27" parent="Rocks" unique_id=1037789867 instance=ExtResource("rock_namaqualand_boulder_02")]
+transform = Transform3D(5.3882623, 0, -0.594869, 0, 4.538, 0, 0.594869, 0, 5.3882623, -23.062, -11.756, -23.699)
+
+[node name="Rock28" parent="Rocks" unique_id=240019184 instance=ExtResource("rock_boulder_01")]
+transform = Transform3D(-3.112503, 0, 4.4286447, 0, 3.907, 0, -4.4286447, 0, -3.112503, 16.543, -11.872, -29.252)
+
+[node name="Rock29" parent="Rocks" unique_id=1578424418 instance=ExtResource("rock_rock_07")]
+transform = Transform3D(1.5302517, 0, 2.526746, 0, 2.168, 0, -2.526746, 0, 1.5302517, 61.483, -11.967, 36.665)
+
+[node name="Rock30" parent="Rocks" unique_id=78614491 instance=ExtResource("rock_rock_09")]
+transform = Transform3D(0.26593873, 0, 5.4375005, 0, 4.449, 0, -5.4375005, 0, 0.26593873, -54.638, -11.903, 18.233)
+
+[node name="Rock31" parent="Rocks" unique_id=1734152747 instance=ExtResource("rock_namaqualand_boulder_02")]
+transform = Transform3D(3.9894197, 0, -0.97989386, 0, 4.474, 0, 0.97989386, 0, 3.9894197, 12.128, -11.701, -32.348)
+
+[node name="Rock32" parent="Rocks" unique_id=1773592719 instance=ExtResource("rock_boulder_01")]
+transform = Transform3D(-2.7423668, 0, 3.460007, 0, 3.092, 0, -3.460007, 0, -2.7423668, 45.173, -12.169, 5.24)
+
+[node name="Rock33" parent="Rocks" unique_id=1341882937 instance=ExtResource("rock_rock_07")]
+transform = Transform3D(-3.8343117, 0, -0.11379959, 0, 2.693, 0, 0.11379959, 0, -3.8343117, -41.116, -11.752, -2.877)
+
+[node name="Rock34" parent="Rocks" unique_id=1365240108 instance=ExtResource("rock_rock_09")]
+transform = Transform3D(3.390831, 0, 0.48258674, 0, 2.814, 0, -0.48258674, 0, 3.390831, -18.705, -11.66, -29.635)
+
+[node name="Rock35" parent="Rocks" unique_id=776989568 instance=ExtResource("rock_namaqualand_boulder_02")]
+transform = Transform3D(-1.8200114, 0, -2.7707012, 0, 3.27, 0, 2.7707012, 0, -1.8200114, -70.813, -11.776, 57.675)
+
+[node name="Rock36" parent="Rocks" unique_id=545944571 instance=ExtResource("rock_boulder_01")]
+transform = Transform3D(3.293808, 0, 4.5004177, 0, 5.519, 0, -4.5004177, 0, 3.293808, -30.644, -11.594, -15.398)
+
+[node name="Rock37" parent="Rocks" unique_id=1976060666 instance=ExtResource("rock_rock_07")]
+transform = Transform3D(-3.3122313, 0, -3.4060426, 0, 4.721, 0, 3.4060426, 0, -3.3122313, -14.575, -12.052, -30.655)
+
+[node name="Rock38" parent="Rocks" unique_id=372724947 instance=ExtResource("rock_rock_09")]
+transform = Transform3D(2.7198093, 0, -4.598944, 0, 5.46, 0, 4.598944, 0, 2.7198093, 19.915, -11.771, -26.87)
+
+[node name="Rock39" parent="Rocks" unique_id=1323606354 instance=ExtResource("rock_namaqualand_boulder_02")]
+transform = Transform3D(-1.8795004, 0, -5.053825, 0, 4.271, 0, 5.053825, 0, -1.8795004, 72.34, -12.104, 68.438)
+
+[node name="Vegetation" type="Node3D" parent="." unique_id=27790378 node_paths=PackedStringArray("ground", "player")]
+script = ExtResource("vegetation")
+ground = NodePath("../Headland")
+plants = Array[ExtResource("plant_spawn")]([SubResource("spawn_grass"), SubResource("spawn_grass_far"), SubResource("spawn_flowers"), SubResource("spawn_poppies"), SubResource("spawn_lupine"), SubResource("spawn_flower_gazania"), SubResource("spawn_flower_ursinia"), SubResource("spawn_flower_empodium"), SubResource("spawn_dandelion_01"), SubResource("spawn_periwinkle_plant"), SubResource("spawn_crystalline_iceplant"), SubResource("spawn_nettle_plant"), SubResource("spawn_weed_plant_02"), SubResource("spawn_shrub_sorrel_01"), SubResource("spawn_shrub_03"), SubResource("spawn_shrub_02"), SubResource("spawn_wild_rooibos_bush"), SubResource("spawn_fern_02"), SubResource("spawn_flower_stinkkruid"), SubResource("spawn_celandine_01"), SubResource("spawn_flower_heliophila"), SubResource("spawn_shrub_01"), SubResource("spawn_searsia_lucida"), SubResource("spawn_magenta")])
+chunk_size = 16.0
+player = NodePath("../Player")
+wind_materials = Array[ShaderMaterial]([SubResource("grass_mat"), SubResource("grass_far_mat"), SubResource("flower_mat"), SubResource("poppy_mat"), SubResource("lupine_mat"), SubResource("magenta_mat")])
+
+[node name="Player" parent="." unique_id=720150884 instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.3, 21)
+
+[node name="WeatherManager" type="Node3D" parent="." unique_id=2070759664 node_paths=PackedStringArray("sky3d", "vegetation")]
+script = ExtResource("weather")
+sky3d = NodePath("../Sky3D")
+vegetation = NodePath("../Vegetation")
+
+[node name="TimeOfDayUI" type="CanvasLayer" parent="." unique_id=239963227 node_paths=PackedStringArray("sky", "weather")]
+script = ExtResource("todui")
+sky = NodePath("../Sky3D")
+weather = NodePath("../WeatherManager")
+
+[node name="AmbientAudio" type="Node" parent="." unique_id=1741937620 node_paths=PackedStringArray("sky", "weather", "coast")]
+script = ExtResource("ambient_audio")
+sky = NodePath("../Sky3D")
+weather = NodePath("../WeatherManager")
+coast = NodePath("../Headland")
+
+[node name="SnowCover" type="Node3D" parent="." unique_id=986149681 node_paths=PackedStringArray("weather", "player")]
+script = ExtResource("snow_cover")
+weather = NodePath("../WeatherManager")
+player = NodePath("../Player")
+
+[node name="NatureMaterials" type="Node" parent="." unique_id=1839340538 node_paths=PackedStringArray("trees", "rocks", "roofs", "vegetation")]
+script = ExtResource("nature_materials")
+trees = NodePath("../Trees")
+rocks = NodePath("../Rocks")
+roofs = [NodePath("../Lighthouse_Tower_Withtexture/LH_Roof"), NodePath("../Lighthouse_Tower_Withtexture/LH_Lantern_Roof")]
+vegetation = NodePath("../Vegetation")
+
+[node name="Lighthouse_Tower_Withtexture" parent="." unique_id=777012099 instance=ExtResource("65_tg7tt")]
+transform = Transform3D(-0.08813499, 0, 0.99610853, 0, 1, 0, -0.99610853, 0, -0.08813499, 0, -0.089436054, 0)
