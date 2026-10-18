@@ -78,6 +78,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/tree_05.tscn" id="tree_05"]
 [ext_resource type="Script" uid="uid://dfw8724jxbn8" path="res://Scripts/vegetation_scatter.gd" id="vegetation"]
 [ext_resource type="Script" uid="uid://c78nh6prur0to" path="res://Scripts/weather_manager.gd" id="weather"]
+[ext_resource type="Script" path="res://Scripts/lighthouse_narration.gd" id="narration"]
 
 [sub_resource type="FastNoiseLite" id="noise_gen"]
 frequency = 0.02
@@ -1096,6 +1097,9 @@ min_center_distance = 8
 max_center_distance = 28
 visible_distance = 35
 max_variants = 1
+
+[sub_resource type="SphereShape3D" id="narration_zone"]
+radius = 3.5
 
 [node name="LighthousePoint" type="Node3D" unique_id=429424478]
 
@@ -2395,3 +2399,10 @@ vegetation = NodePath("../Vegetation")
 
 [node name="Lighthouse_Tower_Withtexture" parent="." unique_id=777012099 instance=ExtResource("65_tg7tt")]
 transform = Transform3D(-0.08813499, 0, 0.99610853, 0, 1, 0, -0.99610853, 0, -0.08813499, 0, -0.089436054, 0)
+
+[node name="LighthouseNarration" type="Area3D" parent="." unique_id=1563820417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 0.36)
+script = ExtResource("narration")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LighthouseNarration" unique_id=1563820418]
+shape = SubResource("narration_zone")
