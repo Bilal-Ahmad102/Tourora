@@ -12,6 +12,7 @@ const ITEMS = [
 	["storm", "Storm", preload("res://Assets/UI/weather/thunderstorms-rain.svg")],
 	["snow", "Snow", preload("res://Assets/UI/weather/snow.svg")],
 	["windy", "Windy", preload("res://Assets/UI/weather/wind.svg")],
+	["live", "Live", preload("res://Assets/UI/weather/thermometer.svg")],
 ]
 const OUTER = 230.0
 const INNER = 95.0

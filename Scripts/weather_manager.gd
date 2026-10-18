@@ -19,12 +19,20 @@ const PRESETS = {
 	"snow": {"cumulus": 0.85, "cirrus": 0.7, "fog": 0.003, "sun": 0.35, "wind": 2.0, "sky": 0.6, "clouds": 0.5, "disk": 0.0, "glow": 0.2, "rain": 0.0, "snow": 1.0, "leaves": 0.0, "grass_bend": 0.25, "gust_speed": 0.04, "flutter": 1.8},
 }
 
+## Seconds between live weather updates
+const LIVE_REFRESH = 600.0
+## Wind in m/s from which clear or cloudy live weather shows as windy
+const WINDY_SPEED = 10.0
+
 ## Emitted on each lightning flash, so thunder can follow it
 signal lightning_flashed
 
 @export var sky3d: Sky3D
 ## Optional VegetationScatter whose grass wind follows the weather
 @export var vegetation: Node
+## Where live weather is read from. Defaults to the real Lighthouse Point in Santa Cruz.
+@export var latitude := 36.9515
+@export var longitude := -122.0268
 
 var rain: GPUParticles3D
 var snow: GPUParticles3D
@@ -34,6 +42,10 @@ var lightning_timer := Timer.new()
 var blend_tween: Tween
 var flash_tween: Tween
 var current := ""
+## True while the weather follows the real weather at latitude/longitude
+var live := false
+var live_timer := Timer.new()
+var live_request := HTTPRequest.new()
 
 
 func _ready() -> void:
@@ -65,7 +77,13 @@ func _ready() -> void:
 	# comes from, as a compass bearing with north at -Z.
 	sky3d.wind_direction = atan2(-LEAF_WIND.x, LEAF_WIND.z)
 
-	set_weather("sunny", 0.0)
+	live_timer.timeout.connect(_fetch_live)
+	add_child(live_timer)
+	live_request.request_completed.connect(_on_live_weather)
+	add_child(live_request)
+
+	_apply_weather("sunny", 0.0)
+	set_weather("live")
 
 
 func _process(_delta: float) -> void:
@@ -74,7 +92,51 @@ func _process(_delta: float) -> void:
 		global_position = camera.global_position + Vector3(0, 10, 0)
 
 
+## Picks a preset, or "live" to follow the real weather until another preset is picked
 func set_weather(weather: String, duration: float = BLEND_TIME) -> void:
+	live = weather == "live"
+	if live:
+		live_timer.start(LIVE_REFRESH)
+		_fetch_live()
+	else:
+		live_timer.stop()
+		_apply_weather(weather, duration)
+
+
+func _fetch_live() -> void:
+	if not AuthManager.is_logged_in():
+		push_warning("Live weather needs a logged in session")
+		return
+	live_request.cancel_request()
+	var url := "%s/weather?lat=%s&lon=%s" % [AuthManager.BASE_URL, latitude, longitude]
+	live_request.request(url, ["Authorization: Bearer " + AuthManager.get_access_token()])
+
+
+func _on_live_weather(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if result != HTTPRequest.RESULT_SUCCESS or code != 200:
+		push_warning("Live weather request failed (result %d, HTTP %d): %s" % [result, code, body.get_string_from_utf8()])
+		return
+	var data = JSON.parse_string(body.get_string_from_utf8())
+	if live and data is Dictionary:
+		_apply_weather(preset_for(int(data.conditionId), float(data.windSpeed)))
+
+
+## Matches an OpenWeatherMap condition code (openweathermap.org/weather-conditions) to a preset
+static func preset_for(condition_id: int, wind_speed: float) -> String:
+	if condition_id < 300:
+		return "storm"
+	if condition_id < 600:
+		return "rain"
+	if condition_id < 700:
+		return "snow"
+	if wind_speed >= WINDY_SPEED:
+		return "windy"
+	if condition_id < 800 or condition_id >= 803:
+		return "cloudy"
+	return "sunny"
+
+
+func _apply_weather(weather: String, duration: float = BLEND_TIME) -> void:
 	if not PRESETS.has(weather):
 		return
 	current = weather

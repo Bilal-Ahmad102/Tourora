@@ -13,7 +13,7 @@ func _ready() -> void:
 	var dial := TimeDial.new()
 	dial.sky = sky
 	add_child(dial)
-	wheel.current = weather.current
+	wheel.current = "live" if weather.live else weather.current
 	wheel.picked.connect(weather.set_weather)
 	add_child(wheel)
 
