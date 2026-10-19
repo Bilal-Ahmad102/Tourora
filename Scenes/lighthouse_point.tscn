@@ -29,14 +29,15 @@
 [ext_resource type="Shader" uid="uid://b0cbsxeg55tni" path="res://Materials/grass.gdshader" id="grass_shader"]
 [ext_resource type="Shader" uid="uid://kgg2qn7g46rp" path="res://Materials/headland_ground.gdshader" id="ground_shader"]
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/info_sign.tscn" id="info_sign"]
+[ext_resource type="Script" uid="uid://by7r1rerskric" path="res://Scripts/lighthouse_narration.gd" id="narration"]
 [ext_resource type="Script" uid="uid://bryglhpt6ayai" path="res://Scripts/nature_materials.gd" id="nature_materials"]
-[ext_resource type="Script" path="res://Scripts/ocean.gd" id="ocean_script"]
-[ext_resource type="Script" path="res://Assets/Ocean/water/wave_cascade_parameters.gd" id="ocean_cascade"]
+[ext_resource type="Script" uid="uid://b6j13u1kvao85" path="res://Assets/Ocean/water/wave_cascade_parameters.gd" id="ocean_cascade"]
 [ext_resource type="Material" path="res://Assets/Ocean/water/mat_water.tres" id="ocean_mat"]
-[ext_resource type="ArrayMesh" path="res://Assets/Ocean/water/clipmap_high.obj" id="ocean_mesh"]
-[ext_resource type="Shader" path="res://Assets/Ocean/shaders/sea_spray.gdshader" id="ocean_spray_shader"]
+[ext_resource type="ArrayMesh" uid="uid://dupav5s33syin" path="res://Assets/Ocean/water/clipmap_high.obj" id="ocean_mesh"]
+[ext_resource type="Script" uid="uid://cwcnijhit585t" path="res://Scripts/ocean.gd" id="ocean_script"]
 [ext_resource type="Material" path="res://Assets/Ocean/water/mat_spray.tres" id="ocean_spray_process"]
-[ext_resource type="Texture2D" path="res://Assets/Ocean/water/sea_spray.png" id="ocean_spray_texture"]
+[ext_resource type="Shader" uid="uid://28cfxig1lifq" path="res://Assets/Ocean/shaders/sea_spray.gdshader" id="ocean_spray_shader"]
+[ext_resource type="Texture2D" uid="uid://0ovklfl86xbl" path="res://Assets/Ocean/water/sea_spray.png" id="ocean_spray_texture"]
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/picnic_table.tscn" id="picnic_table"]
 [ext_resource type="PackedScene" uid="uid://b7jhe4fob784n" path="res://Assets/Plants/celandine_01/celandine_01.gltf" id="plant_celandine_01"]
 [ext_resource type="PackedScene" uid="uid://ok6evgc37cjq" path="res://Assets/Plants/crystalline_iceplant/crystalline_iceplant.gltf" id="plant_crystalline_iceplant"]
@@ -78,7 +79,6 @@
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/tree_05.tscn" id="tree_05"]
 [ext_resource type="Script" uid="uid://dfw8724jxbn8" path="res://Scripts/vegetation_scatter.gd" id="vegetation"]
 [ext_resource type="Script" uid="uid://c78nh6prur0to" path="res://Scripts/weather_manager.gd" id="weather"]
-[ext_resource type="Script" path="res://Scripts/lighthouse_narration.gd" id="narration"]
 
 [sub_resource type="FastNoiseLite" id="noise_gen"]
 frequency = 0.02
@@ -177,8 +177,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.3447311, 0.3447311)
-shader_parameter/cirrus_position2 = Vector2(0.3447311, 0.3447311)
+shader_parameter/cirrus_position1 = Vector2(0.18676417, 0.18676417)
+shader_parameter/cirrus_position2 = Vector2(0.18676417, 0.18676417)
 shader_parameter/cirrus_texture = ExtResource("30_mwvja")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -188,7 +188,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(1.7236645, 1.7236645)
+shader_parameter/cumulus_position = Vector2(0.9336636, 0.9336636)
 shader_parameter/cumulus_texture = ExtResource("31_l7h32")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -219,29 +219,19 @@ tonemap_white = 6.0
 [sub_resource type="Resource" id="ocean_cascade_swell"]
 script = ExtResource("ocean_cascade")
 tile_length = Vector2(88, 88)
-displacement_scale = 1.0
-normal_scale = 1.0
 wind_speed = 10.0
 wind_direction = 70.7
 fetch_length = 150.0
-swell = 0.8
-spread = 0.2
-detail = 1.0
-whitecap = 0.5
 foam_amount = 8.0
 
 [sub_resource type="Resource" id="ocean_cascade_chop"]
 script = ExtResource("ocean_cascade")
 tile_length = Vector2(57, 57)
 displacement_scale = 0.75
-normal_scale = 1.0
 wind_speed = 5.0
 wind_direction = 65.7
 fetch_length = 150.0
-swell = 0.8
 spread = 0.4
-detail = 1.0
-whitecap = 0.5
 foam_amount = 0.0
 
 [sub_resource type="Resource" id="ocean_cascade_ripple"]
@@ -249,20 +239,16 @@ script = ExtResource("ocean_cascade")
 tile_length = Vector2(16, 16)
 displacement_scale = 0.0
 normal_scale = 0.25
-wind_speed = 20.0
 wind_direction = 70.7
-fetch_length = 550.0
-swell = 0.8
 spread = 0.4
-detail = 1.0
 whitecap = 0.25
 foam_amount = 3.0
 
 [sub_resource type="FastNoiseLite" id="ocean_spray_noise"]
 
 [sub_resource type="NoiseTexture2D" id="ocean_spray_dissolve"]
-seamless = true
 noise = SubResource("ocean_spray_noise")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="ocean_spray_mat"]
 render_priority = 0
@@ -1155,9 +1141,9 @@ material_override = ExtResource("ocean_mat")
 cast_shadow = 0
 mesh = ExtResource("ocean_mesh")
 script = ExtResource("ocean_script")
-map_size = 512
 foam_color = Color(0.85, 0.86, 0.86, 1)
 parameters = Array[ExtResource("ocean_cascade")]([SubResource("ocean_cascade_swell"), SubResource("ocean_cascade_chop"), SubResource("ocean_cascade_ripple")])
+map_size = 512
 
 [node name="SeaSpray" type="GPUParticles3D" parent="Ocean" unique_id=1302775190]
 transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
@@ -2398,7 +2384,7 @@ roofs = [NodePath("../Lighthouse_Tower_Withtexture/LH_Roof"), NodePath("../Light
 vegetation = NodePath("../Vegetation")
 
 [node name="Lighthouse_Tower_Withtexture" parent="." unique_id=777012099 instance=ExtResource("65_tg7tt")]
-transform = Transform3D(-0.08813499, 0, 0.99610853, 0, 1, 0, -0.99610853, 0, -0.08813499, 0, -0.089436054, 0)
+transform = Transform3D(0.048115462, 0, -0.99884176, 0, 1, 0, 0.99884176, 0, 0.048115462, 0, -0.089436054, 0)
 
 [node name="LighthouseNarration" type="Area3D" parent="." unique_id=1563820417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 0.36)
