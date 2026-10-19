@@ -11,6 +11,43 @@ const TURN_SPEED = 10.0
 @onready var state_machine: LimboHSM = $StateMachine
 
 
+func _ready() -> void:
+	# The Running clip holds its first pose for one frame (its last frame already matches
+	# frame 0), so the run froze for a moment every loop. Cut that extra frame.
+	drop_first_frame($Xbot/AnimationPlayer.get_animation("Running"))
+
+
+## Removes the first 1/30 s of an animation and shifts the rest back.
+## Does nothing if the first frame is already gone, so it's safe when the clip is shared.
+func drop_first_frame(anim: Animation) -> void:
+	const FRAME = 1.0 / 30.0
+	var root_track = anim.find_track(NodePath("Armature/Skeleton3D:root"), Animation.TYPE_POSITION_3D)
+	if not anim.position_track_interpolate(root_track, FRAME).is_equal_approx(anim.position_track_interpolate(root_track, 0.0)):
+		return
+	for t in anim.get_track_count():
+		var keys = [[0.0, _sample(anim, t, FRAME)]]
+		for k in anim.track_get_key_count(t):
+			var time = anim.track_get_key_time(t, k)
+			if time > FRAME + 0.001:
+				keys.append([time - FRAME, anim.track_get_key_value(t, k)])
+		while anim.track_get_key_count(t) > 0:
+			anim.track_remove_key(t, 0)
+		for key in keys:
+			anim.track_insert_key(t, key[0], key[1])
+	anim.length -= FRAME
+
+
+func _sample(anim: Animation, track: int, time: float):
+	match anim.track_get_type(track):
+		Animation.TYPE_POSITION_3D:
+			return anim.position_track_interpolate(track, time)
+		Animation.TYPE_ROTATION_3D:
+			return anim.rotation_track_interpolate(track, time)
+		Animation.TYPE_SCALE_3D:
+			return anim.scale_track_interpolate(track, time)
+	return anim.value_track_interpolate(track, time)
+
+
 func _physics_process(delta):
 
 	handle_movements(delta)
