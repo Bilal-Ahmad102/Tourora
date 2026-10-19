@@ -5,6 +5,8 @@ extends Control
 
 ## Real-world minutes for one in-game day when fast-forwarding
 const FAST_MINUTES_PER_DAY = 0.5
+## In-game hours the D-pad moves the time per second while held
+const SCRUB_HOURS_PER_SECOND = 3.0
 const RADIUS = 78.0
 const RING = 8.0
 const CENTER_Y = 100.0
@@ -126,6 +128,9 @@ func _drag_to(pos: Vector2) -> void:
 
 
 func _process(delta: float) -> void:
+	var scrub := Input.get_axis("time_back", "time_forward")
+	if scrub != 0.0:
+		sky.current_time = wrapf(sky.current_time + scrub * SCRUB_HOURS_PER_SECOND * delta, 0.0, 24.0)
 	var diff := wrapf(sky.current_time - display_time, -12.0, 12.0)
 	display_time = wrapf(display_time + diff * minf(1.0, delta * 10.0), 0.0, 24.0)
 	var target := 1.0 if dragging or _over_ring(get_local_mouse_position()) else 0.0

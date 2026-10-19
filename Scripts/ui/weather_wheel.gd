@@ -102,6 +102,10 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	if is_open:
+		# Right stick moves the cursor onto a segment, so the pick stays after the stick is let go
+		var stick := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+		if stick.length() > 0.5:
+			warp_mouse(size / 2 + stick.normalized() * (INNER + OUTER) / 2)
 		var offset := get_local_mouse_position() - size / 2
 		var step := TAU / ITEMS.size()
 		if offset.length() < INNER * 0.5:

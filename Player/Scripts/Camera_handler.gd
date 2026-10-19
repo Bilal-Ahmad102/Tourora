@@ -7,6 +7,8 @@ extends Node3D
 
 ## Seconds the camera takes to move between views
 const SWITCH_TIME = 0.3
+## Radians per second the camera turns with the right stick fully pushed
+const STICK_LOOK_SPEED = 3.0
 
 var first_person = false
 var switch_tween: Tween
@@ -24,6 +26,11 @@ func _physics_process(delta):
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	if Input.is_action_just_pressed("toggle_view"):
 		set_first_person(not first_person)
+	# Right stick look. While the weather wheel is held the stick picks a weather instead.
+	if not Input.is_action_pressed("weather_wheel"):
+		var look = Input.get_vector("look_left", "look_right", "look_up", "look_down")
+		rotate_y(-look.x * STICK_LOOK_SPEED * delta)
+		spring_arm_3d.rotate_x(look.y * STICK_LOOK_SPEED * delta)
 
 
 # First person pulls the camera into the pivot (head height) and hides the body,
