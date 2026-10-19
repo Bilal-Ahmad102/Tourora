@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Props/lantern_01/Lantern_01.gltf" id="1_lantern"]
+
+[node name="Lantern" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_lantern")]
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.1, 0)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 1.0
+distance_fade_enabled = true
+distance_fade_begin = 50.0
+distance_fade_length = 10.0
+omni_range = 5.0
