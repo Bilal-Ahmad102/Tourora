@@ -19,7 +19,7 @@ func _ready() -> void:
 
 # Capture/un-capture the cursor (show or hide cursor)
 func _physics_process(delta):
-	if Input.is_action_just_pressed("ui_cancel"):
+	if Input.is_action_just_pressed("toggle_cursor"):
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		else:
@@ -29,8 +29,8 @@ func _physics_process(delta):
 	# Right stick look. While the weather wheel is held the stick picks a weather instead.
 	if not Input.is_action_pressed("weather_wheel"):
 		var look = Input.get_vector("look_left", "look_right", "look_up", "look_down")
-		rotate_y(-look.x * STICK_LOOK_SPEED * delta)
-		spring_arm_3d.rotate_x(look.y * STICK_LOOK_SPEED * delta)
+		rotate_y(-look.x * STICK_LOOK_SPEED * Settings.look_sensitivity * delta)
+		spring_arm_3d.rotate_x(look.y * STICK_LOOK_SPEED * Settings.look_sensitivity * delta)
 
 
 # First person pulls the camera into the pivot (head height) and hides the body,
@@ -55,6 +55,6 @@ func set_body_visible(body_visible: bool) -> void:
 # and the arm around x-axis
 func _input(event):
 	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-		var mouse_delta = event.relative
+		var mouse_delta = event.relative * Settings.look_sensitivity
 		rotate_y(deg_to_rad(-mouse_delta.x * 0.1))
 		spring_arm_3d.rotate_x(deg_to_rad(mouse_delta.y * 0.1))

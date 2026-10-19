@@ -82,6 +82,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/street_lamp.tscn" id="street_lamp"]
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/lantern.tscn" id="lantern"]
 [ext_resource type="Script" path="res://Scripts/night_lights.gd" id="night_lights"]
+[ext_resource type="Script" path="res://Scripts/ui/pause_menu.gd" id="pause_menu"]
 
 [sub_resource type="FastNoiseLite" id="noise_gen"]
 frequency = 0.02
@@ -2454,3 +2455,7 @@ transform = Transform3D(0.841919, 0, -0.539604, 0, 1, 0, 0.539604, 0, 0.841919, 
 
 [node name="Lantern3" parent="NightLights" unique_id=911648020 instance=ExtResource("lantern")]
 transform = Transform3D(0.931819, 0, -0.362922, 0, 1, 0, 0.362922, 0, 0.931819, -16.0, 0.646, -6.0)
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1655440554 node_paths=PackedStringArray("sky")]
+script = ExtResource("pause_menu")
+sky = NodePath("../Sky3D")

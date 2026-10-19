@@ -3,7 +3,7 @@ extends Control
 class_name LoginScreen
 
 ## Scene opened once the player is logged in
-const DESTINATION := "res://Scenes/lighthouse_point.tscn"
+const DESTINATION := "res://Scenes/MainMenu.tscn"
 
 @export var email_label: Label
 @export var email_field: LineEdit

@@ -73,7 +73,7 @@ func scatter(spawn: PlantSpawn, space: PhysicsDirectSpaceState3D) -> void:
 
 	var hits := []
 	var tries := 0
-	var count := int(spawn.count * density)
+	var count := int(spawn.count * density * Settings.grass_density())
 	while hits.size() < count and tries < count * 20:
 		tries += 1
 		var p: Vector2
