@@ -1,3 +1,14 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+Assets/Bistro/
+
+# === Claude Code Game Studios: local and runtime files ===
+.claude/settings.local.json
+CLAUDE.local.md
+project.local.yaml
+production/session-logs/
+production/session-state/
+.scratch/
+.claude/agent-memory/
+.claude/worktrees/

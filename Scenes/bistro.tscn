@@ -1,0 +1,227 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" uid="uid://cvd0x7lon1ur6" path="res://addons/sky_3d/shaders/SkyMaterial.gdshader" id="29_7dd64"]
+[ext_resource type="Texture2D" uid="uid://cfqk60lpl5ljv" path="res://addons/sky_3d/assets/resources/SNoise.tres" id="30_mwvja"]
+[ext_resource type="Texture2D" uid="uid://cecwdqjol0ckd" path="res://addons/sky_3d/assets/textures/noiseClouds.png" id="31_l7h32"]
+[ext_resource type="Texture2D" uid="uid://2r8ylu6rg5dp" path="res://addons/sky_3d/assets/thirdparty/textures/moon/MoonMap.png" id="32_qgegq"]
+[ext_resource type="Texture2D" uid="uid://djpfuyxkryegn" path="res://addons/sky_3d/assets/textures/noise.jpg" id="33_sxh4h"]
+[ext_resource type="Texture2D" uid="uid://bm7dot7t7u1q4" path="res://addons/sky_3d/assets/thirdparty/textures/milkyway/StarField.jpg" id="34_fq5hk"]
+[ext_resource type="Texture2D" uid="uid://c1vwcdcdvb74a" path="res://addons/sky_3d/assets/thirdparty/textures/milkyway/Milkyway.jpg" id="35_urpeu"]
+[ext_resource type="Script" uid="uid://b4tkplvh7fq40" path="res://addons/sky_3d/src/SkyDome.gd" id="37_m62fh"]
+[ext_resource type="Script" uid="uid://cjmkcj8hwm7ts" path="res://addons/sky_3d/src/TimeOfDay.gd" id="38_ol86x"]
+[ext_resource type="Script" uid="uid://nyr3s0x4q58p" path="res://Scripts/ambient_audio.gd" id="ambient_audio"]
+[ext_resource type="PackedScene" uid="uid://dyyxe0wfb6oyr" path="res://Player/Player.tscn" id="player"]
+[ext_resource type="Script" uid="uid://deo0gxkmk2ahd" path="res://addons/sky_3d/src/Sky3D.gd" id="sky"]
+[ext_resource type="Script" uid="uid://d165lmmxkrq2q" path="res://Scripts/time_of_day_ui.gd" id="todui"]
+[ext_resource type="Script" uid="uid://c78nh6prur0to" path="res://Scripts/weather_manager.gd" id="weather"]
+[ext_resource type="Script" path="res://Scripts/night_lights.gd" id="night_lights"]
+[ext_resource type="Script" path="res://Scripts/ui/pause_menu.gd" id="pause_menu"]
+[ext_resource type="PackedScene" path="res://Assets/Bistro/BistroLevel.tscn" id="level"]
+[ext_resource type="PackedScene" path="res://Scenes/BistroProps/wall_flag.tscn" id="wall_flag"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Miscellaneous/Shopsign_Pharmacy_Emissive.tres" id="glow_0"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Miscellaneous/Shopsign_Book_Store_Emissive.tres" id="glow_1"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Lights/StreetLight_Bulb.tres" id="glow_2"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Lights/Spotlight_Glass_Emissive.tres" id="glow_3"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Lights/StringLight_Blue.tres" id="glow_4"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Lights/StringLight_Green.tres" id="glow_5"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Lights/StringLight_Orange.tres" id="glow_6"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Lights/StringLight_Pink.tres" id="glow_7"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Lights/StringLight_Red.tres" id="glow_8"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Lights/StringLight_White.tres" id="glow_9"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Lights/HangingLight_Emissive.tres" id="glow_10"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/Miscellaneous/Bistro_Sign_Letters.tres" id="glow_11"]
+[ext_resource type="Material" path="res://Assets/Bistro/Materials/windowlight.tres" id="glow_12"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tg7tt"]
+shader = ExtResource("29_7dd64")
+shader_parameter/sky_visible = true
+shader_parameter/color_correction = Vector2(0, 1)
+shader_parameter/ground_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/horizon_offset = 0.0
+shader_parameter/atm_darkness = 0.5
+shader_parameter/atm_sun_intensity = 18.0
+shader_parameter/atm_day_tint = Color(0.807843, 0.909804, 1, 1)
+shader_parameter/atm_horizon_light_tint = Color(0.980392, 0.635294, 0.462745, 1)
+shader_parameter/atm_night_tint = Color(0, 0, 0, 0)
+shader_parameter/atm_level_params = Vector3(1, 0, 0)
+shader_parameter/atm_thickness = 0.7
+shader_parameter/atm_beta_ray = Vector3(5.804544e-06, 1.3562913e-05, 3.311258e-05)
+shader_parameter/atm_beta_mie = Vector3(3.038e-08, 3.038e-08, 3.038e-08)
+shader_parameter/sun_light_color = Color(0.99577874, 0.89932245, 0.85098875, 1)
+shader_parameter/sun_disk_color = Color(0.996094, 0.541334, 0.140076, 1)
+shader_parameter/sun_disk_intensity = 30.0
+shader_parameter/sun_disk_size = 0.02
+shader_parameter/atm_sun_mie_tint = Color(1, 1, 1, 1)
+shader_parameter/atm_sun_mie_intensity = 1.0
+shader_parameter/atm_sun_partial_mie_phase = Vector3(0.36, 1.64, 1.6)
+shader_parameter/moon_color = Color(1, 1, 1, 1)
+shader_parameter/moon_texture = ExtResource("32_qgegq")
+shader_parameter/moon_texture_alignment = Vector3(7, 1.4, 4.8)
+shader_parameter/moon_texture_flip_u = false
+shader_parameter/moon_texture_flip_v = false
+shader_parameter/moon_size = 0.07
+shader_parameter/atm_moon_mie_tint = Color(0.137255, 0.184314, 0.292196, 1)
+shader_parameter/atm_moon_mie_intensity = 0.0
+shader_parameter/atm_moon_partial_mie_phase = Vector3(0.36, 1.64, 1.6)
+shader_parameter/starmap_color = Color(0.709804, 0.709804, 0.709804, 0.854902)
+shader_parameter/starmap_texture = ExtResource("35_urpeu")
+shader_parameter/starmap_flip_u = false
+shader_parameter/starmap_flip_v = false
+shader_parameter/starmap_alignment = Vector3(2.68288, -0.25891, 0.40101)
+shader_parameter/star_rotation_offset = 9.38899
+shader_parameter/star_rotation = -10.846037272490918
+shader_parameter/star_tilt = -1.2915436464758039
+shader_parameter/star_field_color = Color(1, 1, 1, 1)
+shader_parameter/star_field_texture = ExtResource("34_fq5hk")
+shader_parameter/star_scintillation = 0.75
+shader_parameter/star_scintillation_speed = 0.01
+shader_parameter/noise_tex = ExtResource("33_sxh4h")
+shader_parameter/clouds_night_color = Color(0.090196, 0.094118, 0.129412, 1)
+shader_parameter/cirrus_visible = true
+shader_parameter/cirrus_intensity = 2.0
+shader_parameter/cirrus_coverage = 0.5
+shader_parameter/cirrus_thickness = 1.7
+shader_parameter/cirrus_absorption = 2.0
+shader_parameter/cirrus_sky_tint_fade = 0.5
+shader_parameter/cirrus_size = 1.0
+shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
+shader_parameter/cirrus_position1 = Vector2(0.18676417, 0.18676417)
+shader_parameter/cirrus_position2 = Vector2(0.18676417, 0.18676417)
+shader_parameter/cirrus_texture = ExtResource("30_mwvja")
+shader_parameter/cumulus_visible = true
+shader_parameter/cumulus_intensity = 0.6
+shader_parameter/cumulus_coverage = 0.55
+shader_parameter/cumulus_thickness = 0.0243
+shader_parameter/cumulus_absorption = 2.0
+shader_parameter/cumulus_noise_freq = 2.7
+shader_parameter/cumulus_sky_tint_fade = 0.0
+shader_parameter/cumulus_size = 0.5
+shader_parameter/cumulus_position = Vector2(0.9336636, 0.9336636)
+shader_parameter/cumulus_texture = ExtResource("31_l7h32")
+shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
+shader_parameter/cumulus_mie_intensity = 1.0
+shader_parameter/show_azimuthal_grid = false
+shader_parameter/azimuthal_grid_color = Color(0.87058824, 0.72156864, 0.5294118, 1)
+shader_parameter/azimuthal_grid_rotation_offset = 0.03
+shader_parameter/show_equatorial_grid = false
+shader_parameter/equatorial_grid_color = Color(0, 0.75, 1, 1)
+shader_parameter/equatorial_grid_rotation_offset = 0.03
+shader_parameter/moon_matrix = Basis(-0.9899722, -0.13579091, -0.038937416, -0.065378316, 0.6847628, -0.72582763, 0.12522368, -0.7160034, -0.6867738)
+
+[sub_resource type="Sky" id="Sky_eu1fi"]
+sky_material = SubResource("ShaderMaterial_tg7tt")
+
+[sub_resource type="Environment" id="Environment_0s8yj"]
+background_mode = 2
+sky = SubResource("Sky_eu1fi")
+ambient_light_source = 3
+ambient_light_color = Color(0.79111433, 0.7144829, 0.6760833, 1)
+ambient_light_sky_contribution = 0.7
+ambient_light_energy = 0.3
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_white = 6.0
+ssao_enabled = true
+ssil_enabled = true
+glow_enabled = true
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_uppaf"]
+
+
+[node name="Bistro" type="Node3D"]
+
+[node name="Sky3D" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0s8yj")
+camera_attributes = SubResource("CameraAttributesPractical_uppaf")
+script = ExtResource("sky")
+editor_time_enabled = false
+current_time = 8.048533333333335
+sky_contribution = 0.7
+ambient_energy = 0.3
+night_sky_contribution = 0.0
+wind_direction = 2.35619451204804
+metadata/_custom_type_script = "uid://deo0gxkmk2ahd"
+
+[node name="SunLight" type="DirectionalLight3D" parent="Sky3D"]
+transform = Transform3D(0.41966596, -0.35805017, 0.8340747, 0, 0.9189097, 0.39446798, -0.90767866, -0.16554478, 0.3856351, 0.8340747, 0.39446798, 0.3856351)
+light_color = Color(0.99577874, 0.89932245, 0.85098875, 1)
+shadow_enabled = true
+
+[node name="MoonLight" type="DirectionalLight3D" parent="Sky3D"]
+transform = Transform3D(0, -0.99212855, 0.12522367, -0.6922226, -0.09037192, -0.71600336, 0.72168404, -0.086682655, -0.6867738, 0.12522367, -0.71600336, -0.6867738)
+light_color = Color(0.572549, 0.776471, 0.956863, 1)
+light_energy = 0.0
+
+[node name="SkyDome" type="Node" parent="Sky3D"]
+script = ExtResource("37_m62fh")
+sun_azimuth = -2.0038736
+sun_altitude = -1.1653075
+moon_azimuth = -0.18035482
+moon_altitude = -2.3688567
+wind_direction = 2.35619451204804
+
+[node name="TimeOfDay" type="Node" parent="Sky3D"]
+script = ExtResource("38_ol86x")
+editor_time_enabled = false
+dome_path = NodePath("../SkyDome")
+current_time = 8.048533333333335
+day = 7
+month = 2
+
+
+[node name="NightLights" type="Node3D" parent="." node_paths=PackedStringArray("sky", "weather", "night_only")]
+script = ExtResource("night_lights")
+sky = NodePath("../Sky3D")
+weather = NodePath("../WeatherManager")
+emissives = Array[StandardMaterial3D]([ExtResource("glow_0"), ExtResource("glow_1"), ExtResource("glow_2"), ExtResource("glow_3"), ExtResource("glow_4"), ExtResource("glow_5"), ExtResource("glow_6"), ExtResource("glow_7"), ExtResource("glow_8"), ExtResource("glow_9"), ExtResource("glow_10"), ExtResource("glow_11"), ExtResource("glow_12")])
+night_only = [NodePath("Level/Night Lights/WindowLights")]
+
+[node name="Level" parent="NightLights" instance=ExtResource("level")]
+
+[node name="Flags" type="Node3D" parent="."]
+
+[node name="WallFlag0" parent="Flags" instance=ExtResource("wall_flag")]
+position = Vector3(-6.150, 4.8, -2.663)
+rotation = Vector3(0, 1.7326, 0)
+
+[node name="WallFlag1" parent="Flags" instance=ExtResource("wall_flag")]
+position = Vector3(-5.250, 4.8, -12.832)
+rotation = Vector3(0, 1.6606, 0)
+
+[node name="WallFlag2" parent="Flags" instance=ExtResource("wall_flag")]
+position = Vector3(-7.380, 4.8, -35.002)
+rotation = Vector3(0, 1.6606, 0)
+
+[node name="WallFlag3" parent="Flags" instance=ExtResource("wall_flag")]
+position = Vector3(-8.240, 4.8, -44.742)
+rotation = Vector3(0, 1.6606, 0)
+
+[node name="WallFlag4" parent="Flags" instance=ExtResource("wall_flag")]
+position = Vector3(-9.861, 4.8, 11.885)
+rotation = Vector3(0, 1.2966, 0)
+
+[node name="WallFlag5" parent="Flags" instance=ExtResource("wall_flag")]
+position = Vector3(-21.451, 4.8, 23.306)
+rotation = Vector3(0, 1.2774, 0)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+transform = Transform3D(0.941434, 0, 0.337193, 0, 1, 0, -0.337193, 0, 0.941434, -3.03466, 0.1, 5.09017)
+
+[node name="WeatherManager" type="Node3D" parent="." node_paths=PackedStringArray("sky3d")]
+script = ExtResource("weather")
+sky3d = NodePath("../Sky3D")
+
+[node name="TimeOfDayUI" type="CanvasLayer" parent="." node_paths=PackedStringArray("sky", "weather")]
+script = ExtResource("todui")
+sky = NodePath("../Sky3D")
+weather = NodePath("../WeatherManager")
+
+[node name="AmbientAudio" type="Node" parent="." node_paths=PackedStringArray("sky", "weather")]
+script = ExtResource("ambient_audio")
+sky = NodePath("../Sky3D")
+weather = NodePath("../WeatherManager")
+grass_wind = false
+
+[node name="PauseMenu" type="CanvasLayer" parent="." node_paths=PackedStringArray("sky")]
+script = ExtResource("pause_menu")
+sky = NodePath("../Sky3D")

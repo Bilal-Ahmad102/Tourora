@@ -46,7 +46,9 @@ func _ready() -> void:
 	var dx := size.x / (columns - 1)
 	var dy := size.y / (rows - 1)
 	# Start hanging straight out downwind
-	var out := (global_basis.inverse() * WIND_DIR).normalized()
+	var out := global_basis.inverse() * WIND_DIR
+	out.y = 0.0
+	out = out.normalized() if out.length() > 0.01 else Vector3.RIGHT
 	for r in rows:
 		for c in columns:
 			var p := out * c * dx + Vector3(0, -r * dy, 0)

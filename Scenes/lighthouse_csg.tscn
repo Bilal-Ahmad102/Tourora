@@ -1,0 +1,3862 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Assets/Textures/red_brick/red_brick_wall.tres" id="brick"]
+[ext_resource type="Material" path="res://Assets/Textures/plastered_wall_04/plastered_wall_04.tres" id="plaster"]
+[ext_resource type="Material" path="res://Assets/Textures/roof_slates_03/roof_slates_03.tres" id="roof"]
+[ext_resource type="Material" path="res://Assets/Textures/white_plaster_02/white_plaster_02.tres" id="paint"]
+[ext_resource type="Material" path="res://Assets/Textures/green_metal_rust/green_metal_rust.tres" id="green"]
+[ext_resource type="Material" path="res://Assets/Textures/dark_wood/dark_wood.tres" id="teak"]
+[ext_resource type="Material" path="res://Assets/Textures/weathered_planks/weathered_planks.tres" id="planks"]
+[ext_resource type="Material" path="res://Assets/Textures/dirty_concrete/dirty_concrete.tres" id="conc"]
+[ext_resource type="Material" path="res://Assets/Textures/concrete_floor_worn_001/concrete_floor_worn_001.tres" id="ground"]
+[ext_resource type="Material" path="res://Assets/Textures/brick_pavement_02/brick_pavement_02.tres" id="paving"]
+[ext_resource type="Material" path="res://Assets/Textures/metal_plate_02/iron_dark.tres" id="iron"]
+[ext_resource type="Material" path="res://Assets/Textures/metal_plate_02/bronze.tres" id="bronze"]
+[ext_resource type="Material" path="res://Assets/Textures/metal_plate_02/steel.tres" id="steel"]
+[ext_resource type="Material" path="res://Materials/Lighthouse/glass.tres" id="glass"]
+[ext_resource type="Material" path="res://Materials/Lighthouse/solar_panel.tres" id="solar"]
+
+[sub_resource type="Curve3D" id="ramp_curve"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0.1392, -0.0116, 0, 3.086, 0.42, 4.111, -0.138, 0.0116, -0.0182, 0.138, -0.0116, 0.0182, 3.5037, 0.385, 4.1384, -0.1344, 0.0116, -0.036, 0.1344, -0.0116, 0.036, 3.9142, 0.35, 4.22, -0.1286, 0.0116, -0.0533, 0.1286, -0.0116, 0.0533, 4.3106, 0.315, 4.3546, -0.1205, 0.0116, -0.0696, 0.1205, -0.0116, 0.0696, 4.686, 0.28, 4.5397, -0.1104, 0.0116, -0.0847, 0.1104, -0.0116, 0.0847, 5.034, 0.245, 4.7723, -0.0984, 0.0116, -0.0984, 0.0984, -0.0116, 0.0984, 5.3487, 0.21, 5.0483, -0.0847, 0.0116, -0.1104, 0.0847, -0.0116, 0.1104, 5.6247, 0.175, 5.363, -0.0696, 0.0116, -0.1205, 0.0696, -0.0116, 0.1205, 5.8573, 0.14, 5.711, -0.0533, 0.0116, -0.1286, 0.0533, -0.0116, 0.1286, 6.0424, 0.105, 6.0864, -0.036, 0.0116, -0.1344, 0.036, -0.0116, 0.1344, 6.177, 0.07, 6.4828, -0.0182, 0.0116, -0.138, 0.0182, -0.0116, 0.138, 6.2586, 0.035, 6.8933, 0, 0.0116, -0.1392, 0, 0, 0, 6.286, 0, 7.311),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 13
+
+[node name="LighthouseCSG" type="Node3D"]
+
+[node name="Walls" type="CSGCombiner3D" parent="."]
+
+[node name="HouseOuter" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.675, -0.9105)
+size = Vector3(7.8, 3.35, 8.021)
+material = ExtResource("brick")
+
+[node name="PlinthBase" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.2275, -0.8365)
+size = Vector3(8.05, 0.455, 8.123)
+material = ExtResource("brick")
+
+[node name="PlinthBand" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.4875, -0.8115)
+size = Vector3(8.15, 0.065, 8.173)
+material = ExtResource("brick")
+
+[node name="PlinthCap" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.56, -0.8565)
+size = Vector3(7.97, 0.08, 8.083)
+material = ExtResource("brick")
+
+[node name="HouseInner" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.675, -0.9105)
+operation = 2
+size = Vector3(7.4, 3.55, 7.621)
+material = ExtResource("plaster")
+
+[node name="WindowFrontWest" type="CSGPolygon3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, 3.2)
+operation = 2
+polygon = PackedVector2Array(-0.55, 0.95, 0.55, 0.95, 0.55, 2.35, 0.4561, 2.4267, 0.3516, 2.4883, 0.239, 2.5333, 0.1209, 2.5608, 0, 2.57, -0.1209, 2.5608, -0.239, 2.5333, -0.3516, 2.4883, -0.4561, 2.4267, -0.55, 2.35)
+depth = 0.4
+material = ExtResource("brick")
+
+[node name="WindowFrontEast" type="CSGPolygon3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, 3.2)
+operation = 2
+polygon = PackedVector2Array(-0.55, 0.95, 0.55, 0.95, 0.55, 2.35, 0.4561, 2.4267, 0.3516, 2.4883, 0.239, 2.5333, 0.1209, 2.5608, 0, 2.57, -0.1209, 2.5608, -0.239, 2.5333, -0.3516, 2.4883, -0.4561, 2.4267, -0.55, 2.35)
+depth = 0.4
+material = ExtResource("brick")
+
+[node name="WindowBackWest" type="CSGPolygon3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, -4.62)
+operation = 2
+polygon = PackedVector2Array(-0.55, 0.95, 0.55, 0.95, 0.55, 2.35, 0.4561, 2.4267, 0.3516, 2.4883, 0.239, 2.5333, 0.1209, 2.5608, 0, 2.57, -0.1209, 2.5608, -0.239, 2.5333, -0.3516, 2.4883, -0.4561, 2.4267, -0.55, 2.35)
+depth = 0.4
+material = ExtResource("brick")
+
+[node name="WindowBackEast" type="CSGPolygon3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, -4.62)
+operation = 2
+polygon = PackedVector2Array(-0.55, 0.95, 0.55, 0.95, 0.55, 2.35, 0.4561, 2.4267, 0.3516, 2.4883, 0.239, 2.5333, 0.1209, 2.5608, 0, 2.57, -0.1209, 2.5608, -0.239, 2.5333, -0.3516, 2.4883, -0.4561, 2.4267, -0.55, 2.35)
+depth = 0.4
+material = ExtResource("brick")
+
+[node name="Door" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.53, 3.1)
+operation = 2
+size = Vector3(1.15, 2.22, 0.6)
+material = ExtResource("brick")
+
+[node name="GableWest" type="CSGPolygon3D" parent="Walls"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.3, 0, -0.9105)
+polygon = PackedVector2Array(-4.0105, 3.35, 4.0105, 3.35, 0, 5.4414)
+depth = 0.2
+material = ExtResource("brick")
+
+[node name="GableEast" type="CSGPolygon3D" parent="Walls"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.3, 0, -0.9105)
+polygon = PackedVector2Array(-4.0105, 3.35, 4.0105, 3.35, 0, 5.4414)
+depth = 0.2
+material = ExtResource("brick")
+
+[node name="Oculus" type="CSGCylinder3D" parent="Walls"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4.4, 4.37, -0.9105)
+operation = 2
+radius = 0.39
+height = 0.4
+sides = 32
+material = ExtResource("brick")
+
+[node name="TowerOuter" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 4.6, -1.58)
+size = Vector3(3.6, 9.2, 3.6)
+material = ExtResource("brick")
+
+[node name="TowerInner" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 4.6, -1.58)
+operation = 2
+size = Vector3(2.96, 9.4, 2.96)
+material = ExtResource("plaster")
+
+[node name="TowerWindowSouthLow" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 4.425, 0.06)
+operation = 2
+size = Vector3(0.58, 0.95, 0.6)
+material = ExtResource("brick")
+
+[node name="TowerWindowSouthHigh" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 6.848, 0.06)
+operation = 2
+size = Vector3(0.42, 1.05, 0.6)
+material = ExtResource("brick")
+
+[node name="TowerWindowNorthHigh" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 6.848, -3.22)
+operation = 2
+size = Vector3(0.42, 1.05, 0.6)
+material = ExtResource("brick")
+
+[node name="TowerWindowEastLow" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.87, 3.2, -1.58)
+operation = 2
+size = Vector3(0.6, 0.95, 0.58)
+material = ExtResource("brick")
+
+[node name="TowerWindowEastHigh" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.87, 6.848, -1.58)
+operation = 2
+size = Vector3(0.6, 1.05, 0.42)
+material = ExtResource("brick")
+
+[node name="Trim" type="CSGCombiner3D" parent="."]
+
+[node name="ArchFrontWest" type="CSGPolygon3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, 3.13)
+polygon = PackedVector2Array(0.5488, 2.3512, 0.4714, 2.4158, 0.3865, 2.4701, 0.2954, 2.5133, 0.1996, 2.5446, 0.1006, 2.5636, 0, 2.57, -0.1006, 2.5636, -0.1996, 2.5446, -0.2954, 2.5133, -0.3865, 2.4701, -0.4714, 2.4158, -0.5488, 2.3512, -0.6847, 2.4945, -0.5881, 2.5751, -0.4822, 2.6429, -0.3685, 2.6967, -0.249, 2.7358, -0.1255, 2.7596, 0, 2.7675, 0.1255, 2.7596, 0.249, 2.7358, 0.3685, 2.6967, 0.4822, 2.6429, 0.5881, 2.5751, 0.6847, 2.4945)
+depth = 0.03
+material = ExtResource("brick")
+
+[node name="ArchFrontEast" type="CSGPolygon3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, 3.13)
+polygon = PackedVector2Array(0.5488, 2.3512, 0.4714, 2.4158, 0.3865, 2.4701, 0.2954, 2.5133, 0.1996, 2.5446, 0.1006, 2.5636, 0, 2.57, -0.1006, 2.5636, -0.1996, 2.5446, -0.2954, 2.5133, -0.3865, 2.4701, -0.4714, 2.4158, -0.5488, 2.3512, -0.6847, 2.4945, -0.5881, 2.5751, -0.4822, 2.6429, -0.3685, 2.6967, -0.249, 2.7358, -0.1255, 2.7596, 0, 2.7675, 0.1255, 2.7596, 0.249, 2.7358, 0.3685, 2.6967, 0.4822, 2.6429, 0.5881, 2.5751, 0.6847, 2.4945)
+depth = 0.03
+material = ExtResource("brick")
+
+[node name="ArchBackWest" type="CSGPolygon3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, -4.921)
+polygon = PackedVector2Array(0.5488, 2.3512, 0.4714, 2.4158, 0.3865, 2.4701, 0.2954, 2.5133, 0.1996, 2.5446, 0.1006, 2.5636, 0, 2.57, -0.1006, 2.5636, -0.1996, 2.5446, -0.2954, 2.5133, -0.3865, 2.4701, -0.4714, 2.4158, -0.5488, 2.3512, -0.6847, 2.4945, -0.5881, 2.5751, -0.4822, 2.6429, -0.3685, 2.6967, -0.249, 2.7358, -0.1255, 2.7596, 0, 2.7675, 0.1255, 2.7596, 0.249, 2.7358, 0.3685, 2.6967, 0.4822, 2.6429, 0.5881, 2.5751, 0.6847, 2.4945)
+depth = 0.03
+material = ExtResource("brick")
+
+[node name="ArchBackEast" type="CSGPolygon3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, -4.921)
+polygon = PackedVector2Array(0.5488, 2.3512, 0.4714, 2.4158, 0.3865, 2.4701, 0.2954, 2.5133, 0.1996, 2.5446, 0.1006, 2.5636, 0, 2.57, -0.1006, 2.5636, -0.1996, 2.5446, -0.2954, 2.5133, -0.3865, 2.4701, -0.4714, 2.4158, -0.5488, 2.3512, -0.6847, 2.4945, -0.5881, 2.5751, -0.4822, 2.6429, -0.3685, 2.6967, -0.249, 2.7358, -0.1255, 2.7596, 0, 2.7675, 0.1255, 2.7596, 0.249, 2.7358, 0.3685, 2.6967, 0.4822, 2.6429, 0.5881, 2.5751, 0.6847, 2.4945)
+depth = 0.03
+material = ExtResource("brick")
+
+[node name="Frieze" type="CSGCombiner3D" parent="Trim"]
+
+[node name="Outer" type="CSGBox3D" parent="Trim/Frieze"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.185, -0.9105)
+size = Vector3(7.98, 0.33, 8.201)
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGBox3D" parent="Trim/Frieze"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.2, -0.9105)
+operation = 2
+size = Vector3(7.4, 0.6, 7.621)
+material = ExtResource("plaster")
+
+[node name="Dentil" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4925, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil2" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4925, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil3" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3575, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil4" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3575, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil5" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2225, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil6" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2225, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil7" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0875, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil8" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0875, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil9" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9525, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil10" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9525, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil11" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8175, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil12" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8175, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil13" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6825, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil14" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6825, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil15" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5475, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil16" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5475, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil17" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4125, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil18" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4125, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil19" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2775, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil20" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2775, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil21" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1425, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil22" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1425, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil23" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0075, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil24" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0075, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil25" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8725, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil26" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8725, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil27" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7375, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil28" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7375, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil29" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6025, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil30" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6025, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil31" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4675, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil32" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4675, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil33" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3325, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil34" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3325, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil35" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1975, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil36" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1975, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil37" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0625, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil38" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0625, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil39" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9275, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil40" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9275, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil41" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7925, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil42" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7925, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil43" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6575, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil44" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6575, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil45" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5225, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil46" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5225, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil47" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3875, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil48" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3875, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil49" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2525, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil50" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2525, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil51" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1175, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil52" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1175, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil53" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9825, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil54" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9825, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil55" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8475, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil56" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8475, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil57" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7125, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil58" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7125, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil59" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5775, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil60" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5775, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil61" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4425, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil62" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4425, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil63" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3075, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil64" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3075, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil65" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1725, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil66" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1725, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil67" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0375, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil68" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0375, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil69" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0975, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil70" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0975, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil71" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil72" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2325, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil73" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3675, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil74" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3675, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil75" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5025, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil76" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5025, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil77" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6375, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil78" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6375, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil79" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7725, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil80" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7725, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil81" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9075, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil82" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9075, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil83" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0425, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil84" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0425, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil85" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1775, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil86" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1775, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil87" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3125, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil88" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3125, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil89" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4475, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil90" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4475, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil91" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5825, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil92" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5825, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil93" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7175, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil94" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7175, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil95" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8525, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil96" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8525, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil97" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9875, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil98" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9875, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil99" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1225, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil100" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1225, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil101" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2575, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil102" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2575, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil103" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3925, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil104" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3925, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil105" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5275, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil106" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5275, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil107" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6625, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil108" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6625, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil109" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7975, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil110" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7975, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil111" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9325, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil112" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9325, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil113" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0675, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil114" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0675, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil115" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2025, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil116" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2025, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil117" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3375, 3.18, 3.2065)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil118" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3375, 3.18, -5.0278)
+size = Vector3(0.055, 0.25, 0.043)
+material = ExtResource("paint")
+
+[node name="Dentil119" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 3.0525)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil120" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 2.9175)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil121" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 2.7825)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil122" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 2.6475)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil123" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 2.5125)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil124" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 2.3775)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil125" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 2.2425)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil126" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 2.1075)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil127" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 1.9725)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil128" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 1.8375)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil129" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 1.7025)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil130" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 1.5675)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil131" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 1.4325)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil132" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 1.2975)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil133" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 1.1625)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil134" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 1.0275)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil135" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 0.8925)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil136" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 0.7575)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Dentil137" type="CSGBox3D" parent="Trim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4065, 3.18, 0.6225)
+size = Vector3(0.043, 0.25, 0.055)
+material = ExtResource("paint")
+
+[node name="Roof" type="CSGCombiner3D" parent="."]
+
+[node name="RoofSlab" type="CSGPolygon3D" parent="Roof"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.65, 0, -0.9105)
+polygon = PackedVector2Array(-4.3605, 3.5, 0, 5.4414, 4.3605, 3.5, 4.2873, 3.3356, 0, 5.2614, -4.2873, 3.3356)
+depth = 8.5
+material = ExtResource("roof")
+
+[node name="RakeBoard" type="CSGPolygon3D" parent="Roof"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.86, 0, -0.9105)
+polygon = PackedVector2Array(-4.3605, 3.24, -4.3605, 3.52, 0, 5.4614, 4.3605, 3.52, 4.3605, 3.24, 0, 5.1814)
+depth = 0.14
+material = ExtResource("paint")
+
+[node name="RakeFinial" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.92, 5.3814, -0.9105)
+size = Vector3(0.16, 0.4, 0.2)
+material = ExtResource("paint")
+
+[node name="RidgeSpike" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8399, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike2" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8399, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike3" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6742, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike4" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6742, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike5" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5085, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike6" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5085, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike7" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3427, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike8" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3427, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike9" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1771, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike10" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1771, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike11" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0114, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike12" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0114, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike13" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8457, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike14" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8457, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike15" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6799, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike16" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6799, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike17" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5141, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike18" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5141, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike19" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3485, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike20" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3485, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike21" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1827, 5.4514, -0.8555)
+size = Vector3(0.0138, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike22" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1827, 5.4514, -0.9655)
+size = Vector3(0.0138, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike23" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.017, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike24" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.017, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike25" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8512, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike26" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8512, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike27" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6856, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike28" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6856, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike29" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5198, 5.4514, -0.8555)
+size = Vector3(0.0138, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike30" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5198, 5.4514, -0.9655)
+size = Vector3(0.0138, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike31" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.354, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike32" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.354, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike33" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1883, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike34" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1883, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike35" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0227, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike36" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0227, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike37" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8569, 5.4514, -0.8555)
+size = Vector3(0.0138, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike38" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8569, 5.4514, -0.9655)
+size = Vector3(0.0138, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike39" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6911, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike40" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6911, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike41" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5254, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike42" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5254, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike43" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3598, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike44" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3598, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike45" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.194, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike46" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.194, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike47" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0282, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike48" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0282, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike49" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8625, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike50" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8625, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike51" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6968, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike52" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6968, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike53" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5311, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike54" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5311, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike55" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3653, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike56" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3653, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike57" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1996, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike58" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1996, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike59" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0339, 5.4514, -0.8555)
+size = Vector3(0.0138, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike60" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0339, 5.4514, -0.9655)
+size = Vector3(0.0138, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike61" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1318, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike62" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1318, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike63" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2975, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike64" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2975, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike65" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4632, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike66" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4632, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike67" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.629, 5.4514, -0.8555)
+size = Vector3(0.0138, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike68" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.629, 5.4514, -0.9655)
+size = Vector3(0.0138, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike69" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7948, 5.4514, -0.8555)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike70" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7948, 5.4514, -0.9655)
+size = Vector3(0.0137, 0.1, 0.012)
+material = ExtResource("iron")
+
+[node name="RidgeSpike71" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0055, 5.4039, -0.853)
+size = Vector3(5.7147, 0.025, 0.025)
+material = ExtResource("iron")
+
+[node name="RidgeSpike72" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0055, 5.4039, -0.968)
+size = Vector3(5.7147, 0.025, 0.025)
+material = ExtResource("iron")
+
+[node name="Gutter" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.47, 3.457)
+size = Vector3(8.54, 0.07, 0.05)
+material = ExtResource("green")
+
+[node name="Gutter2" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.47, -5.278)
+size = Vector3(8.54, 0.07, 0.05)
+material = ExtResource("green")
+
+[node name="Gutter3" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.643, 3.47, -0.9105)
+size = Vector3(0.05, 0.07, 8.785)
+material = ExtResource("green")
+
+[node name="Flashing" type="CSGPolygon3D" parent="Roof"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.618, 0, -0.9105)
+polygon = PackedVector2Array(-1.1305, 4.29, -1.1305, 5.2381, 0, 5.7414, 2.4695, 4.6419, 2.4695, 4.29)
+depth = 0.07
+material = ExtResource("green")
+
+[node name="Cricket" type="CSGPolygon3D" parent="Roof"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.958, 0, -0.9105)
+polygon = PackedVector2Array(-1.1305, 4.29, -1.1305, 4.9781, 0, 5.4814, 2.4695, 4.3819, 2.4695, 4.29)
+depth = 0.34
+material = ExtResource("green")
+
+[node name="RoofFitting" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.743, 5.491, -0.9105)
+size = Vector3(0.43, 0.24, 0.38)
+material = ExtResource("green")
+
+[node name="RoofFitting2" type="CSGCylinder3D" parent="Roof"]
+transform = Transform3D(0.0588, 0.0719, 0.9957, 0.4107, -0.9108, 0.0415, 0.9099, 0.4065, -0.0831, 0.3246, 3.9728, -4.612)
+radius = 0.085
+height = 0.4001
+sides = 12
+material = ExtResource("green")
+
+[node name="RoofFitting3" type="CSGCylinder3D" parent="Roof"]
+transform = Transform3D(0.7306, 0.0719, 0.679, 0.3255, -0.9109, -0.2537, 0.6003, 0.4064, -0.6889, 0.3355, 3.8316, -4.5489)
+radius = 0.1223
+height = 0.0701
+sides = 16
+material = ExtResource("green")
+
+[node name="Solar" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(0, 0, 1, 0.9107, 0.4128, 0, -0.4131, 0.9108, 0, -3.9659, 4.9544, -2.165)
+size = Vector3(0.045, 0.98, 1.235)
+material = ExtResource("solar")
+
+[node name="Solar2" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(0, 0, 1, 0.9107, 0.4128, 0, -0.4131, 0.9108, 0, -2.7009, 4.9544, -2.165)
+size = Vector3(0.045, 0.98, 1.235)
+material = ExtResource("solar")
+
+[node name="Solar3" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(0, 0, 1, 0.9107, 0.4128, 0, -0.4131, 0.9108, 0, -1.4359, 4.9544, -2.165)
+size = Vector3(0.045, 0.98, 1.235)
+material = ExtResource("solar")
+
+[node name="Solar4" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(0, 0, 1, 0.9107, 0.4128, 0, -0.4131, 0.9108, 0, -0.1709, 4.9544, -2.165)
+size = Vector3(0.045, 0.98, 1.235)
+material = ExtResource("solar")
+
+[node name="Solar5" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 0.9109, 0.4127, 0, -0.4127, 0.9109, -3.9659, 4.5314, -3.0986)
+size = Vector3(1.235, 0.045, 0.9801)
+material = ExtResource("solar")
+
+[node name="Solar6" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 0.9109, 0.4127, 0, -0.4127, 0.9109, -2.7009, 4.5314, -3.0986)
+size = Vector3(1.235, 0.045, 0.9801)
+material = ExtResource("solar")
+
+[node name="Solar7" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 0.9109, 0.4127, 0, -0.4127, 0.9109, -1.4359, 4.5314, -3.0986)
+size = Vector3(1.235, 0.045, 0.9801)
+material = ExtResource("solar")
+
+[node name="Solar8" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 0.9109, 0.4127, 0, -0.4127, 0.9109, -0.1709, 4.5314, -3.0986)
+size = Vector3(1.235, 0.045, 0.9801)
+material = ExtResource("solar")
+
+[node name="Solar9" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(0, 0, -1, 0.4126, 0.9111, 0, 0.9109, -0.4122, 0, -2.0684, 5.0195, -1.8761)
+size = Vector3(0.07, 0.075, 5.17)
+material = ExtResource("steel")
+
+[node name="Solar10" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(0, 0, -1, 0.4126, 0.9111, 0, 0.9109, -0.4122, 0, -2.0684, 4.7801, -2.4044)
+size = Vector3(0.07, 0.075, 5.17)
+material = ExtResource("steel")
+
+[node name="Solar11" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(0, 0, -1, 0.4132, 0.9106, 0, 0.9107, -0.4133, 0, -2.0684, 4.5965, -2.8097)
+size = Vector3(0.0699, 0.075, 5.17)
+material = ExtResource("steel")
+
+[node name="Solar12" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(0, 0, -1, 0.4132, 0.9106, 0, 0.9107, -0.4133, 0, -2.0684, 4.3571, -3.338)
+size = Vector3(0.0699, 0.075, 5.17)
+material = ExtResource("steel")
+
+[node name="Windows" type="CSGCombiner3D" parent="."]
+
+[node name="FrameFrontWest" type="CSGCombiner3D" parent="Windows"]
+
+[node name="Outer" type="CSGPolygon3D" parent="Windows/FrameFrontWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, 2.992)
+polygon = PackedVector2Array(-0.55, 0.95, 0.55, 0.95, 0.55, 2.35, 0.4561, 2.4267, 0.3516, 2.4883, 0.239, 2.5333, 0.1209, 2.5608, 0, 2.57, -0.1209, 2.5608, -0.239, 2.5333, -0.3516, 2.4883, -0.4561, 2.4267, -0.55, 2.35)
+depth = 0.077
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGPolygon3D" parent="Windows/FrameFrontWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, 3.002)
+operation = 2
+polygon = PackedVector2Array(-0.468, 1.032, 0.468, 1.032, 0.468, 2.3137, 0.3863, 2.3747, 0.2968, 2.4235, 0.2013, 2.4591, 0.1017, 2.4807, 0, 2.488, -0.1017, 2.4807, -0.2013, 2.4591, -0.2968, 2.4235, -0.3863, 2.3747, -0.468, 2.3137)
+depth = 0.1
+material = ExtResource("paint")
+
+[node name="GlassFrontWest" type="CSGPolygon3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, 2.93)
+polygon = PackedVector2Array(-0.468, 1.032, 0.468, 1.032, 0.468, 2.3137, 0.3863, 2.3747, 0.2968, 2.4235, 0.2013, 2.4591, 0.1017, 2.4807, 0, 2.488, -0.1017, 2.4807, -0.2013, 2.4591, -0.2968, 2.4235, -0.3863, 2.3747, -0.468, 2.3137)
+depth = 0.018
+material = ExtResource("glass")
+
+[node name="FrameFrontEast" type="CSGCombiner3D" parent="Windows"]
+
+[node name="Outer" type="CSGPolygon3D" parent="Windows/FrameFrontEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, 2.992)
+polygon = PackedVector2Array(-0.55, 0.95, 0.55, 0.95, 0.55, 2.35, 0.4561, 2.4267, 0.3516, 2.4883, 0.239, 2.5333, 0.1209, 2.5608, 0, 2.57, -0.1209, 2.5608, -0.239, 2.5333, -0.3516, 2.4883, -0.4561, 2.4267, -0.55, 2.35)
+depth = 0.077
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGPolygon3D" parent="Windows/FrameFrontEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, 3.002)
+operation = 2
+polygon = PackedVector2Array(-0.468, 1.032, 0.468, 1.032, 0.468, 2.3137, 0.3863, 2.3747, 0.2968, 2.4235, 0.2013, 2.4591, 0.1017, 2.4807, 0, 2.488, -0.1017, 2.4807, -0.2013, 2.4591, -0.2968, 2.4235, -0.3863, 2.3747, -0.468, 2.3137)
+depth = 0.1
+material = ExtResource("paint")
+
+[node name="GlassFrontEast" type="CSGPolygon3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, 2.93)
+polygon = PackedVector2Array(-0.468, 1.032, 0.468, 1.032, 0.468, 2.3137, 0.3863, 2.3747, 0.2968, 2.4235, 0.2013, 2.4591, 0.1017, 2.4807, 0, 2.488, -0.1017, 2.4807, -0.2013, 2.4591, -0.2968, 2.4235, -0.3863, 2.3747, -0.468, 2.3137)
+depth = 0.018
+material = ExtResource("glass")
+
+[node name="FrameBackWest" type="CSGCombiner3D" parent="Windows"]
+
+[node name="Outer" type="CSGPolygon3D" parent="Windows/FrameBackWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, -4.736)
+polygon = PackedVector2Array(-0.55, 0.95, 0.55, 0.95, 0.55, 2.35, 0.4561, 2.4267, 0.3516, 2.4883, 0.239, 2.5333, 0.1209, 2.5608, 0, 2.57, -0.1209, 2.5608, -0.239, 2.5333, -0.3516, 2.4883, -0.4561, 2.4267, -0.55, 2.35)
+depth = 0.077
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGPolygon3D" parent="Windows/FrameBackWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, -4.726)
+operation = 2
+polygon = PackedVector2Array(-0.468, 1.032, 0.468, 1.032, 0.468, 2.3137, 0.3863, 2.3747, 0.2968, 2.4235, 0.2013, 2.4591, 0.1017, 2.4807, 0, 2.488, -0.1017, 2.4807, -0.2013, 2.4591, -0.2968, 2.4235, -0.3863, 2.3747, -0.468, 2.3137)
+depth = 0.1
+material = ExtResource("paint")
+
+[node name="GlassBackWest" type="CSGPolygon3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0, -4.733)
+polygon = PackedVector2Array(-0.468, 1.032, 0.468, 1.032, 0.468, 2.3137, 0.3863, 2.3747, 0.2968, 2.4235, 0.2013, 2.4591, 0.1017, 2.4807, 0, 2.488, -0.1017, 2.4807, -0.2013, 2.4591, -0.2968, 2.4235, -0.3863, 2.3747, -0.468, 2.3137)
+depth = 0.018
+material = ExtResource("glass")
+
+[node name="FrameBackEast" type="CSGCombiner3D" parent="Windows"]
+
+[node name="Outer" type="CSGPolygon3D" parent="Windows/FrameBackEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, -4.736)
+polygon = PackedVector2Array(-0.55, 0.95, 0.55, 0.95, 0.55, 2.35, 0.4561, 2.4267, 0.3516, 2.4883, 0.239, 2.5333, 0.1209, 2.5608, 0, 2.57, -0.1209, 2.5608, -0.239, 2.5333, -0.3516, 2.4883, -0.4561, 2.4267, -0.55, 2.35)
+depth = 0.077
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGPolygon3D" parent="Windows/FrameBackEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, -4.726)
+operation = 2
+polygon = PackedVector2Array(-0.468, 1.032, 0.468, 1.032, 0.468, 2.3137, 0.3863, 2.3747, 0.2968, 2.4235, 0.2013, 2.4591, 0.1017, 2.4807, 0, 2.488, -0.1017, 2.4807, -0.2013, 2.4591, -0.2968, 2.4235, -0.3863, 2.3747, -0.468, 2.3137)
+depth = 0.1
+material = ExtResource("paint")
+
+[node name="GlassBackEast" type="CSGPolygon3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, -4.733)
+polygon = PackedVector2Array(-0.468, 1.032, 0.468, 1.032, 0.468, 2.3137, 0.3863, 2.3747, 0.2968, 2.4235, 0.2013, 2.4591, 0.1017, 2.4807, 0, 2.488, -0.1017, 2.4807, -0.2013, 2.4591, -0.2968, 2.4235, -0.3863, 2.3747, -0.468, 2.3137)
+depth = 0.018
+material = ExtResource("glass")
+
+[node name="TowerFrame" type="CSGCombiner3D" parent="Windows"]
+
+[node name="Outer" type="CSGBox3D" parent="Windows/TowerFrame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.848, -0.1445)
+size = Vector3(0.42, 1.05, 0.077)
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGBox3D" parent="Windows/TowerFrame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.848, -0.1445)
+operation = 2
+size = Vector3(0.26, 0.89, 0.177)
+material = ExtResource("paint")
+
+[node name="TowerFrame2" type="CSGCombiner3D" parent="Windows"]
+
+[node name="Outer" type="CSGBox3D" parent="Windows/TowerFrame2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 4.425, -0.0605)
+size = Vector3(0.58, 0.95, 0.077)
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGBox3D" parent="Windows/TowerFrame2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 4.425, -0.0605)
+operation = 2
+size = Vector3(0.42, 0.79, 0.177)
+material = ExtResource("paint")
+
+[node name="TowerFrame3" type="CSGCombiner3D" parent="Windows"]
+
+[node name="Outer" type="CSGBox3D" parent="Windows/TowerFrame3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.848, -3.0155)
+size = Vector3(0.42, 1.05, 0.077)
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGBox3D" parent="Windows/TowerFrame3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.848, -3.0155)
+operation = 2
+size = Vector3(0.26, 0.89, 0.177)
+material = ExtResource("paint")
+
+[node name="TowerFrame4" type="CSGCombiner3D" parent="Windows"]
+
+[node name="Outer" type="CSGBox3D" parent="Windows/TowerFrame4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6675, 6.848, -1.58)
+size = Vector3(0.077, 1.05, 0.42)
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGBox3D" parent="Windows/TowerFrame4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6675, 6.848, -1.58)
+operation = 2
+size = Vector3(0.177, 0.89, 0.26)
+material = ExtResource("paint")
+
+[node name="TowerFrame5" type="CSGCombiner3D" parent="Windows"]
+
+[node name="Outer" type="CSGBox3D" parent="Windows/TowerFrame5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7945, 3.2, -1.58)
+size = Vector3(0.077, 0.95, 0.58)
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGBox3D" parent="Windows/TowerFrame5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7945, 3.2, -1.58)
+operation = 2
+size = Vector3(0.177, 0.79, 0.42)
+material = ExtResource("paint")
+
+[node name="TowerGlass" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.848, -0.177)
+size = Vector3(0.25, 0.88, 0.018)
+material = ExtResource("glass")
+
+[node name="TowerGlass2" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 4.425, -0.093)
+size = Vector3(0.41, 0.78, 0.018)
+material = ExtResource("glass")
+
+[node name="TowerGlass3" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.848, -2.983)
+size = Vector3(0.25, 0.88, 0.018)
+material = ExtResource("glass")
+
+[node name="TowerGlass4" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.635, 6.848, -1.58)
+size = Vector3(0.018, 0.88, 0.25)
+material = ExtResource("glass")
+
+[node name="TowerGlass5" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.762, 3.2, -1.58)
+size = Vector3(0.018, 0.78, 0.41)
+material = ExtResource("glass")
+
+[node name="Sash" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 2.3248, 2.964)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash2" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.6734, 2.964)
+size = Vector3(0.028, 1.3028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash3" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.3477, 2.964)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash4" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.6734, 2.964)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash5" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.9991, 2.964)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash6" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2651, 2.3948, 2.964)
+size = Vector3(0.028, 0.1399, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash7" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8349, 2.3948, 2.964)
+size = Vector3(0.028, 0.1399, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash8" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.3248, 2.964)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash9" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.6734, 2.964)
+size = Vector3(0.028, 1.3028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash10" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.3477, 2.964)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash11" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.6734, 2.964)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash12" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.9991, 2.964)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash13" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6349, 2.3948, 2.964)
+size = Vector3(0.028, 0.1399, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash14" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0651, 2.3948, 2.964)
+size = Vector3(0.028, 0.1399, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash15" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 2.3248, -4.785)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash16" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.6734, -4.785)
+size = Vector3(0.028, 1.3028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash17" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.3477, -4.785)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash18" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.6734, -4.785)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash19" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.9991, -4.785)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash20" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8349, 2.3948, -4.785)
+size = Vector3(0.028, 0.1399, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash21" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2651, 2.3948, -4.785)
+size = Vector3(0.028, 0.1399, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash22" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.3248, -4.785)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash23" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.6734, -4.785)
+size = Vector3(0.028, 1.3028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash24" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.3477, -4.785)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash25" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.6734, -4.785)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash26" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.9991, -4.785)
+size = Vector3(0.956, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash27" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0651, 2.3948, -4.785)
+size = Vector3(0.028, 0.1399, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash28" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6349, 2.3948, -4.785)
+size = Vector3(0.028, 0.1399, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash29" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.848, -0.134)
+size = Vector3(0.028, 0.9, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash30" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.848, -0.134)
+size = Vector3(0.27, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash31" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 4.425, -0.05)
+size = Vector3(0.028, 0.8, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash32" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 4.425, -0.05)
+size = Vector3(0.43, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash33" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.848, -3.026)
+size = Vector3(0.028, 0.9, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash34" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.848, -3.026)
+size = Vector3(0.27, 0.028, 0.036)
+material = ExtResource("paint")
+
+[node name="Sash35" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.678, 6.848, -1.58)
+size = Vector3(0.036, 0.9, 0.028)
+material = ExtResource("paint")
+
+[node name="Sash36" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.678, 6.848, -1.58)
+size = Vector3(0.036, 0.028, 0.27)
+material = ExtResource("paint")
+
+[node name="Sash37" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.805, 3.2, -1.58)
+size = Vector3(0.036, 0.8, 0.028)
+material = ExtResource("paint")
+
+[node name="Sash38" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.805, 3.2, -1.58)
+size = Vector3(0.036, 0.028, 0.43)
+material = ExtResource("paint")
+
+[node name="Bar" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4167, 1.6915, 3.036)
+size = Vector3(0.036, 1.3631, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar2" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2333, 1.7288, 3.036)
+size = Vector3(0.036, 1.4376, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar3" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.7404, 3.036)
+size = Vector3(0.036, 1.4608, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar4" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8667, 1.7288, 3.036)
+size = Vector3(0.036, 1.4376, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar5" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6833, 1.6915, 3.036)
+size = Vector3(0.036, 1.3631, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar6" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.028, 3.036)
+size = Vector3(0.916, 0.036, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar7" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 2.3068, 3.036)
+size = Vector3(0.916, 0.036, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar8" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4833, 1.6915, 3.036)
+size = Vector3(0.036, 1.3631, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar9" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6667, 1.7288, 3.036)
+size = Vector3(0.036, 1.4376, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar10" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.7404, 3.036)
+size = Vector3(0.036, 1.4608, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar11" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0333, 1.7288, 3.036)
+size = Vector3(0.036, 1.4376, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar12" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2167, 1.6915, 3.036)
+size = Vector3(0.036, 1.3631, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar13" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.028, 3.036)
+size = Vector3(0.916, 0.036, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar14" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.3068, 3.036)
+size = Vector3(0.916, 0.036, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar15" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6833, 1.6915, -4.857)
+size = Vector3(0.036, 1.3631, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar16" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8667, 1.7288, -4.857)
+size = Vector3(0.036, 1.4376, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar17" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.7404, -4.857)
+size = Vector3(0.036, 1.4608, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar18" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2333, 1.7288, -4.857)
+size = Vector3(0.036, 1.4376, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar19" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4167, 1.6915, -4.857)
+size = Vector3(0.036, 1.3631, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar20" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 1.028, -4.857)
+size = Vector3(0.916, 0.036, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar21" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 2.3068, -4.857)
+size = Vector3(0.916, 0.036, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar22" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2167, 1.6915, -4.857)
+size = Vector3(0.036, 1.3631, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar23" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0333, 1.7288, -4.857)
+size = Vector3(0.036, 1.4376, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar24" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.7404, -4.857)
+size = Vector3(0.036, 1.4608, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar25" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6667, 1.7288, -4.857)
+size = Vector3(0.036, 1.4376, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar26" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4833, 1.6915, -4.857)
+size = Vector3(0.036, 1.3631, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar27" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.028, -4.857)
+size = Vector3(0.916, 0.036, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar28" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 2.3068, -4.857)
+size = Vector3(0.916, 0.036, 0.036)
+material = ExtResource("iron")
+
+[node name="Bar29" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.162, 6.848, -0.08)
+size = Vector3(0.032, 0.95, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar30" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.302, 6.848, -0.08)
+size = Vector3(0.032, 0.95, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar31" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.087, 4.425, 0.004)
+size = Vector3(0.032, 0.85, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar32" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 4.425, 0.004)
+size = Vector3(0.032, 0.85, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar33" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.377, 4.425, 0.004)
+size = Vector3(0.032, 0.85, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar34" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.302, 6.848, -3.08)
+size = Vector3(0.032, 0.95, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar35" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.162, 6.848, -3.08)
+size = Vector3(0.032, 0.95, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar36" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.732, 6.848, -1.51)
+size = Vector3(0.032, 0.95, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar37" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.732, 6.848, -1.65)
+size = Vector3(0.032, 0.95, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar38" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.859, 3.2, -1.435)
+size = Vector3(0.032, 0.85, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar39" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.859, 3.2, -1.58)
+size = Vector3(0.032, 0.85, 0.032)
+material = ExtResource("iron")
+
+[node name="Bar40" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.859, 3.2, -1.725)
+size = Vector3(0.032, 0.85, 0.032)
+material = ExtResource("iron")
+
+[node name="Sill" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0.8975, 3.0925)
+size = Vector3(1.29, 0.105, 0.175)
+material = ExtResource("paint")
+
+[node name="Sill2" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.8975, 3.0925)
+size = Vector3(1.29, 0.105, 0.175)
+material = ExtResource("paint")
+
+[node name="Sill3" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0.8975, -4.9135)
+size = Vector3(1.29, 0.105, 0.175)
+material = ExtResource("paint")
+
+[node name="Sill4" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.8975, -4.9135)
+size = Vector3(1.29, 0.105, 0.175)
+material = ExtResource("paint")
+
+[node name="Sill5" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.2755, -0.0255)
+size = Vector3(0.59, 0.095, 0.165)
+material = ExtResource("paint")
+
+[node name="Sill6" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 3.9025, 0.0585)
+size = Vector3(0.75, 0.095, 0.165)
+material = ExtResource("paint")
+
+[node name="Sill7" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.232, 6.2755, -3.1345)
+size = Vector3(0.59, 0.095, 0.165)
+material = ExtResource("paint")
+
+[node name="Sill8" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7865, 6.2755, -1.58)
+size = Vector3(0.165, 0.095, 0.59)
+material = ExtResource("paint")
+
+[node name="Sill9" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9135, 2.6775, -1.58)
+size = Vector3(0.165, 0.095, 0.75)
+material = ExtResource("paint")
+
+[node name="Shutter" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.837, 1.5608, 3.1225)
+size = Vector3(0.255, 1.1998, 0.045)
+material = ExtResource("teak")
+
+[node name="Shutter2" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.263, 1.5608, 3.1225)
+size = Vector3(0.255, 1.1998, 0.045)
+material = ExtResource("teak")
+
+[node name="Shutter3" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0594, 1.5805, 3.1225)
+size = Vector3(0.2563, 1.1656, 0.045)
+material = ExtResource("teak")
+
+[node name="Shutter4" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6406, 1.5805, 3.1225)
+size = Vector3(0.2563, 1.1656, 0.045)
+material = ExtResource("teak")
+
+[node name="Shutter5" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.837, 1.3329, 3.151)
+size = Vector3(0.134, 0.3599, 0.02)
+material = ExtResource("paint")
+
+[node name="Shutter6" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.837, 1.7648, 3.151)
+size = Vector3(0.134, 0.3599, 0.02)
+material = ExtResource("paint")
+
+[node name="Shutter7" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.263, 1.3329, 3.151)
+size = Vector3(0.134, 0.3599, 0.02)
+material = ExtResource("paint")
+
+[node name="Shutter8" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.263, 1.7648, 3.151)
+size = Vector3(0.134, 0.3599, 0.02)
+material = ExtResource("paint")
+
+[node name="Shutter9" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0594, 1.359, 3.151)
+size = Vector3(0.1345, 0.3497, 0.02)
+material = ExtResource("paint")
+
+[node name="Shutter10" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0594, 1.7786, 3.151)
+size = Vector3(0.1345, 0.3497, 0.02)
+material = ExtResource("paint")
+
+[node name="Shutter11" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6406, 1.359, 3.151)
+size = Vector3(0.1345, 0.3497, 0.02)
+material = ExtResource("paint")
+
+[node name="Shutter12" type="CSGBox3D" parent="Windows"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6406, 1.7786, 3.151)
+size = Vector3(0.1345, 0.3497, 0.02)
+material = ExtResource("paint")
+
+[node name="Door" type="CSGCombiner3D" parent="."]
+
+[node name="Frame" type="CSGCombiner3D" parent="Door"]
+
+[node name="Outer" type="CSGBox3D" parent="Door/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6315, 1.6235, 3.005)
+size = Vector3(1.239, 2.089, 0.22)
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGBox3D" parent="Door/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6315, 1.553, 3.025)
+operation = 2
+size = Vector3(1.033, 2.106, 0.35)
+material = ExtResource("paint")
+
+[node name="Threshold" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6315, 0.5615, 3.0647)
+size = Vector3(1.4099, 0.0751, 0.4004)
+material = ExtResource("paint")
+
+[node name="Leaf" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6314, 1.6027, 2.9521)
+size = Vector3(1.0336, 2.0073, 0.075)
+material = ExtResource("teak")
+
+[node name="Leaf2" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8509, 1.0494, 3.0007)
+size = Vector3(0.3804, 0.5806, 0.0421)
+material = ExtResource("teak")
+
+[node name="Leaf3" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8509, 1.7501, 3.0007)
+size = Vector3(0.3804, 0.5806, 0.0421)
+material = ExtResource("teak")
+
+[node name="Leaf4" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8509, 2.3087, 3.0007)
+size = Vector3(0.3804, 0.2964, 0.0421)
+material = ExtResource("teak")
+
+[node name="Leaf5" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3304, 1.0494, 3.0007)
+size = Vector3(0.3804, 0.5806, 0.0421)
+material = ExtResource("teak")
+
+[node name="Leaf6" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3304, 1.7501, 3.0007)
+size = Vector3(0.3804, 0.5806, 0.0421)
+material = ExtResource("teak")
+
+[node name="Leaf7" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3304, 2.3087, 3.0007)
+size = Vector3(0.3804, 0.2964, 0.0421)
+material = ExtResource("teak")
+
+[node name="Knob" type="CSGSphere3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.211, 1.684, 3.027)
+radius = 0.048
+radial_segments = 16
+rings = 8
+material = ExtResource("bronze")
+
+[node name="Plaque" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6616, 2.1791, 3.088)
+size = Vector3(0.3352, 0.2139, 0.0083)
+material = ExtResource("bronze")
+
+[node name="Plaque2" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4267, 1.5589, 3.1159)
+size = Vector3(0.3378, 0.2013, 0.0083)
+material = ExtResource("bronze")
+
+[node name="Surround" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3439, 1.5259, 3.1241)
+size = Vector3(0.1746, 2.214, 0.0648)
+material = ExtResource("paint")
+
+[node name="Surround2" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3439, 2.603, 3.1341)
+size = Vector3(0.2144, 0.0598, 0.0848)
+material = ExtResource("paint")
+
+[node name="Surround3" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0659, 1.5259, 3.1241)
+size = Vector3(0.1745, 2.214, 0.0648)
+material = ExtResource("paint")
+
+[node name="Surround4" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0659, 2.603, 3.1341)
+size = Vector3(0.2145, 0.0598, 0.0848)
+material = ExtResource("paint")
+
+[node name="Surround5" type="CSGBox3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.639, 2.6928, 3.1391)
+size = Vector3(1.7838, 0.1197, 0.0947)
+material = ExtResource("paint")
+
+[node name="Surround6" type="CSGBox3D" parent="Door"]
+transform = Transform3D(0, -0.0007, 1, 0.0929, -0.9957, -0.0007, 0.9957, 0.0929, 0, -0.6392, 2.8615, 3.1467)
+size = Vector3(0.1296, 0.2302, 1.8536)
+material = ExtResource("paint")
+
+[node name="Oculus" type="CSGCombiner3D" parent="."]
+
+[node name="OuterRing" type="CSGCombiner3D" parent="Oculus"]
+
+[node name="Disc" type="CSGCylinder3D" parent="Oculus/OuterRing"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4.5075, 4.37, -0.9105)
+radius = 0.575
+height = 0.075
+sides = 32
+material = ExtResource("brick")
+
+[node name="Hole" type="CSGCylinder3D" parent="Oculus/OuterRing"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4.5075, 4.37, -0.9105)
+operation = 2
+radius = 0.42
+height = 0.095
+sides = 32
+material = ExtResource("brick")
+
+[node name="InnerRing" type="CSGCombiner3D" parent="Oculus"]
+
+[node name="Disc" type="CSGCylinder3D" parent="Oculus/InnerRing"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4.435, 4.37, -0.9105)
+radius = 0.432
+height = 0.07
+sides = 32
+material = ExtResource("brick")
+
+[node name="Hole" type="CSGCylinder3D" parent="Oculus/InnerRing"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4.435, 4.37, -0.9105)
+operation = 2
+radius = 0.365
+height = 0.09
+sides = 32
+material = ExtResource("brick")
+
+[node name="Glass" type="CSGCylinder3D" parent="Oculus"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4.3775, 4.37, -0.9105)
+radius = 0.39
+height = 0.045
+sides = 32
+material = ExtResource("glass")
+
+[node name="TowerTop" type="CSGCombiner3D" parent="."]
+
+[node name="Corbel" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 8.49, -1.58)
+size = Vector3(3, 0.14, 3)
+material = ExtResource("brick")
+
+[node name="Corbel2" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 8.63, -1.58)
+size = Vector3(3.2, 0.14, 3.2)
+material = ExtResource("brick")
+
+[node name="Corbel3" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7726, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel4" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7726, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel5" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -0.12)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel6" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -0.12)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel7" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9972, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel8" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9972, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel9" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -0.3446)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel10" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -0.3446)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel11" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2218, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel12" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2218, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel13" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -0.5692)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel14" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -0.5692)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel15" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4464, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel16" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4464, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel17" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -0.7938)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel18" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -0.7938)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel19" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.671, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel20" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.671, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel21" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -1.0185)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel22" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -1.0185)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel23" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8956, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel24" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8956, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel25" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -1.2431)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel26" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -1.2431)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel27" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1203, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel28" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1203, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel29" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -1.4677)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel30" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -1.4677)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel31" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3449, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel32" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3449, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel33" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -1.6923)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel34" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -1.6923)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel35" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5695, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel36" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5695, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel37" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -1.9169)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel38" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -1.9169)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel39" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7941, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel40" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7941, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel41" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -2.1415)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel42" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -2.1415)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel43" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0187, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel44" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0187, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel45" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -2.3662)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel46" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -2.3662)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel47" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2433, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel48" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2433, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel49" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -2.5908)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel50" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -2.5908)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel51" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.468, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel52" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.468, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel53" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -2.8154)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel54" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -2.8154)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel55" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6926, 8.8, 0.08)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel56" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6926, 8.8, -3.24)
+size = Vector3(0.15, 0.2, 0.17)
+material = ExtResource("brick")
+
+[node name="Corbel57" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5726, 8.8, -3.04)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Corbel58" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8926, 8.8, -3.04)
+size = Vector3(0.17, 0.2, 0.15)
+material = ExtResource("brick")
+
+[node name="Cornice" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 8.86, -1.58)
+size = Vector3(3.44, 0.24, 3.44)
+material = ExtResource("paint")
+
+[node name="GalleryDeck" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 9.15, -1.58)
+size = Vector3(4.1, 0.34, 4.1)
+material = ExtResource("green")
+
+[node name="DeckTrim" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 9.14, -1.58)
+size = Vector3(4.24, 0.08, 4.24)
+material = ExtResource("paint")
+
+[node name="Railing" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3226, 9.83, 0.33)
+size = Vector3(0.1, 1.1, 0.1)
+material = ExtResource("paint")
+
+[node name="Railing2" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9592, 9.83, 0.33)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing3" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5959, 9.83, 0.33)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing4" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 9.83, 0.33)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing5" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8692, 9.83, 0.33)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing6" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5059, 9.83, 0.33)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing7" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1426, 9.83, 0.33)
+size = Vector3(0.1, 1.1, 0.1)
+material = ExtResource("paint")
+
+[node name="Railing8" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1426, 9.83, -0.3067)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing9" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1426, 9.83, -0.9433)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing10" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1426, 9.83, -1.58)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing11" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1426, 9.83, -2.2167)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing12" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1426, 9.83, -2.8533)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing13" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1426, 9.83, -3.49)
+size = Vector3(0.1, 1.1, 0.1)
+material = ExtResource("paint")
+
+[node name="Railing14" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3226, 9.83, -3.49)
+size = Vector3(0.1, 1.1, 0.1)
+material = ExtResource("paint")
+
+[node name="Railing15" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9592, 9.83, -3.49)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing16" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5959, 9.83, -3.49)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing17" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 9.83, -3.49)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing18" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8692, 9.83, -3.49)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing19" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5059, 9.83, -3.49)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing20" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3226, 9.83, -0.3067)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing21" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3226, 9.83, -0.9433)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing22" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3226, 9.83, -1.58)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing23" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3226, 9.83, -2.2167)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing24" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3226, 9.83, -2.8533)
+size = Vector3(0.068, 1.1, 0.068)
+material = ExtResource("paint")
+
+[node name="Railing25" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.3425, 0.33)
+size = Vector3(3.93, 0.085, 0.06)
+material = ExtResource("paint")
+
+[node name="Railing26" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1426, 10.3425, -1.58)
+size = Vector3(0.06, 0.085, 3.93)
+material = ExtResource("paint")
+
+[node name="Railing27" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.3425, -3.49)
+size = Vector3(3.93, 0.085, 0.06)
+material = ExtResource("paint")
+
+[node name="Railing28" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3226, 10.3425, -1.58)
+size = Vector3(0.06, 0.085, 3.93)
+material = ExtResource("paint")
+
+[node name="Railing29" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 9.965, 0.33)
+size = Vector3(3.86, 0.05, 0.06)
+material = ExtResource("paint")
+
+[node name="Railing30" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1426, 9.965, -1.58)
+size = Vector3(0.06, 0.05, 3.86)
+material = ExtResource("paint")
+
+[node name="Railing31" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 9.965, -3.49)
+size = Vector3(3.86, 0.05, 0.06)
+material = ExtResource("paint")
+
+[node name="Railing32" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3226, 9.965, -1.58)
+size = Vector3(0.06, 0.05, 3.86)
+material = ExtResource("paint")
+
+[node name="Railing33" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 9.605, 0.33)
+size = Vector3(3.86, 0.05, 0.06)
+material = ExtResource("paint")
+
+[node name="Railing34" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1426, 9.605, -1.58)
+size = Vector3(0.06, 0.05, 3.86)
+material = ExtResource("paint")
+
+[node name="Railing35" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 9.605, -3.49)
+size = Vector3(3.86, 0.05, 0.06)
+material = ExtResource("paint")
+
+[node name="Railing36" type="CSGBox3D" parent="TowerTop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3226, 9.605, -1.58)
+size = Vector3(0.06, 0.05, 3.86)
+material = ExtResource("paint")
+
+[node name="Lantern" type="CSGCombiner3D" parent="."]
+
+[node name="PlinthLower" type="CSGCylinder3D" parent="Lantern"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 9.44, -1.58)
+radius = 1.48
+height = 0.24
+sides = 8
+material = ExtResource("paint")
+
+[node name="PlinthUpper" type="CSGCylinder3D" parent="Lantern"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 9.63, -1.58)
+radius = 1.36
+height = 0.14
+sides = 8
+material = ExtResource("paint")
+
+[node name="Mullion" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4429, 10.47, -2.0813)
+size = Vector3(0.136, 1.58, 0.136)
+material = ExtResource("paint")
+
+[node name="Mullion2" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7339, 10.47, -2.7903)
+size = Vector3(0.136, 1.58, 0.136)
+material = ExtResource("paint")
+
+[node name="Mullion3" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7313, 10.47, -2.7903)
+size = Vector3(0.136, 1.58, 0.136)
+material = ExtResource("paint")
+
+[node name="Mullion4" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0223, 10.47, -2.0813)
+size = Vector3(0.136, 1.58, 0.136)
+material = ExtResource("paint")
+
+[node name="Mullion5" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0223, 10.47, -1.0787)
+size = Vector3(0.136, 1.58, 0.136)
+material = ExtResource("paint")
+
+[node name="Mullion6" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7313, 10.47, -0.3697)
+size = Vector3(0.136, 1.58, 0.136)
+material = ExtResource("paint")
+
+[node name="Mullion7" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.7339, 10.47, -0.3697)
+size = Vector3(0.136, 1.58, 0.136)
+material = ExtResource("paint")
+
+[node name="Mullion8" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4429, 10.47, -1.0787)
+size = Vector3(0.136, 1.58, 0.136)
+material = ExtResource("paint")
+
+[node name="Transom" type="CSGCombiner3D" parent="Lantern"]
+
+[node name="Outer" type="CSGCylinder3D" parent="Lantern/Transom"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 10.49, -1.58)
+radius = 1.34
+height = 0.1
+sides = 8
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGCylinder3D" parent="Lantern/Transom"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 10.49, -1.58)
+operation = 2
+radius = 1.16
+height = 0.12
+sides = 8
+material = ExtResource("paint")
+
+[node name="Header" type="CSGCombiner3D" parent="Lantern"]
+
+[node name="Outer" type="CSGCylinder3D" parent="Lantern/Header"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 11.325, -1.58)
+radius = 1.4401
+height = 0.17
+sides = 8
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGCylinder3D" parent="Lantern/Header"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 11.325, -1.58)
+operation = 2
+radius = 1.14
+height = 0.19
+sides = 8
+material = ExtResource("paint")
+
+[node name="Cap" type="CSGCombiner3D" parent="Lantern"]
+
+[node name="Outer" type="CSGCylinder3D" parent="Lantern/Cap"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 11.455, -1.58)
+radius = 1.5
+height = 0.09
+sides = 8
+material = ExtResource("paint")
+
+[node name="Inner" type="CSGCylinder3D" parent="Lantern/Cap"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 11.455, -1.58)
+operation = 2
+radius = 1.3
+height = 0.11
+sides = 8
+material = ExtResource("paint")
+
+[node name="Pane" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0, 0.7071, -0.7072, 1, 0, 0, 0, -0.7071, -0.707, 4.0846, 10.08, -2.4321)
+size = Vector3(0.64, 0.0301, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane2" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0, 0.7071, -0.7072, 1, 0, 0, 0, -0.7071, -0.707, 4.0846, 10.88, -2.4321)
+size = Vector3(0.6, 0.0301, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane3" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.08, -2.785)
+size = Vector3(0.84, 0.64, 0.03)
+material = ExtResource("glass")
+
+[node name="Pane4" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.88, -2.785)
+size = Vector3(0.84, 0.6, 0.03)
+material = ExtResource("glass")
+
+[node name="Pane5" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0, 0.7071, 0.7071, 1, 0, 0, 0, 0.7071, -0.7071, 2.3805, 10.08, -2.4321)
+size = Vector3(0.64, 0.03, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane6" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0, 0.7071, 0.7071, 1, 0, 0, 0, 0.7071, -0.7071, 2.3805, 10.88, -2.4321)
+size = Vector3(0.6, 0.03, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane7" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0276, 10.08, -1.58)
+size = Vector3(0.03, 0.64, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane8" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0276, 10.88, -1.58)
+size = Vector3(0.03, 0.6, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane9" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0, 0.7071, -0.7071, 1, 0, 0, 0, -0.7071, -0.7071, 2.3805, 10.08, -0.7279)
+size = Vector3(0.64, 0.03, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane10" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0, 0.7071, -0.7071, 1, 0, 0, 0, -0.7071, -0.7071, 2.3805, 10.88, -0.7279)
+size = Vector3(0.6, 0.03, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane11" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.08, -0.375)
+size = Vector3(0.84, 0.64, 0.03)
+material = ExtResource("glass")
+
+[node name="Pane12" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.88, -0.375)
+size = Vector3(0.84, 0.6, 0.03)
+material = ExtResource("glass")
+
+[node name="Pane13" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0, 0.7071, 0.7072, 1, 0, 0, 0, 0.7071, -0.707, 4.0846, 10.08, -0.7279)
+size = Vector3(0.64, 0.0301, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane14" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0, 0.7071, 0.7072, 1, 0, 0, 0, 0.7071, -0.707, 4.0846, 10.88, -0.7279)
+size = Vector3(0.6, 0.0301, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane15" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4376, 10.08, -1.58)
+size = Vector3(0.03, 0.64, 0.84)
+material = ExtResource("glass")
+
+[node name="Pane16" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4376, 10.88, -1.58)
+size = Vector3(0.03, 0.6, 0.84)
+material = ExtResource("glass")
+
+[node name="OpticBase" type="CSGCylinder3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 9.86, -1.58)
+radius = 0.16
+height = 0.28
+sides = 12
+material = ExtResource("bronze")
+
+[node name="OpticLens" type="CSGCylinder3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.44, -1.58)
+radius = 0.54
+height = 0.88
+sides = 16
+material = ExtResource("glass")
+
+[node name="OpticBand1" type="CSGCombiner3D" parent="Lantern"]
+
+[node name="Outer" type="CSGCylinder3D" parent="Lantern/OpticBand1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.1425, -1.58)
+radius = 0.58
+height = 0.045
+sides = 16
+material = ExtResource("bronze")
+
+[node name="Inner" type="CSGCylinder3D" parent="Lantern/OpticBand1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.1425, -1.58)
+operation = 2
+radius = 0.54
+height = 0.065
+sides = 16
+material = ExtResource("bronze")
+
+[node name="OpticBand2" type="CSGCombiner3D" parent="Lantern"]
+
+[node name="Outer" type="CSGCylinder3D" parent="Lantern/OpticBand2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.4225, -1.58)
+radius = 0.58
+height = 0.045
+sides = 16
+material = ExtResource("bronze")
+
+[node name="Inner" type="CSGCylinder3D" parent="Lantern/OpticBand2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.4225, -1.58)
+operation = 2
+radius = 0.54
+height = 0.065
+sides = 16
+material = ExtResource("bronze")
+
+[node name="OpticBand3" type="CSGCombiner3D" parent="Lantern"]
+
+[node name="Outer" type="CSGCylinder3D" parent="Lantern/OpticBand3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.7025, -1.58)
+radius = 0.58
+height = 0.045
+sides = 16
+material = ExtResource("bronze")
+
+[node name="Inner" type="CSGCylinder3D" parent="Lantern/OpticBand3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.7025, -1.58)
+operation = 2
+radius = 0.54
+height = 0.065
+sides = 16
+material = ExtResource("bronze")
+
+[node name="OpticTop" type="CSGCylinder3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 10.96, -1.58)
+radius = 0.2
+height = 0.16
+sides = 12
+material = ExtResource("bronze")
+
+[node name="RoofEave" type="CSGCombiner3D" parent="Lantern"]
+
+[node name="Outer" type="CSGCylinder3D" parent="Lantern/RoofEave"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 11.47, -1.58)
+radius = 1.62
+height = 0.1
+sides = 8
+material = ExtResource("roof")
+
+[node name="Inner" type="CSGCylinder3D" parent="Lantern/RoofEave"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 11.47, -1.58)
+operation = 2
+radius = 1.4
+height = 0.12
+sides = 8
+material = ExtResource("roof")
+
+[node name="RoofCone" type="CSGCylinder3D" parent="Lantern"]
+transform = Transform3D(0.9239, 0, 0.3827, 0, 1, 0, -0.3827, 0, 0.9239, 3.2326, 11.9952, -1.58)
+radius = 1.52
+height = 0.9903
+sides = 8
+cone = true
+material = ExtResource("roof")
+
+[node name="RoofRib" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0.3025, 0.5561, -0.7741, -0.1259, 0.8283, 0.5459, 0.9448, -0.0676, 0.3206, 4.0271, 11.93, -1.9091)
+size = Vector3(0.0553, 0.0555, 1.5755)
+material = ExtResource("roof")
+
+[node name="RoofRib2" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0.8051, 0.4989, -0.3206, -0.2734, 0.792, 0.5459, 0.5263, -0.3519, 0.7741, 3.5617, 11.93, -2.3746)
+size = Vector3(0.053, 0.053, 1.5755)
+material = ExtResource("roof")
+
+[node name="RoofRib3" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0.8051, -0.4989, 0.3207, 0.2734, 0.792, 0.5459, -0.5263, -0.3518, 0.7741, 2.9035, 11.93, -2.3746)
+size = Vector3(0.053, 0.053, 1.5755)
+material = ExtResource("roof")
+
+[node name="RoofRib4" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0.4467, -0.4486, 0.7741, -0.112, 0.8303, 0.5459, -0.8877, -0.3306, 0.3206, 2.4381, 11.93, -1.9091)
+size = Vector3(0.0555, 0.0555, 1.5755)
+material = ExtResource("roof")
+
+[node name="RoofRib5" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0.4467, -0.4486, -0.7741, -0.112, 0.8303, -0.5459, 0.8877, 0.3306, 0.3206, 2.4381, 11.93, -1.2509)
+size = Vector3(0.0555, 0.0555, 1.5755)
+material = ExtResource("roof")
+
+[node name="RoofRib6" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0.8051, -0.4989, -0.3207, 0.2734, 0.792, -0.5459, 0.5263, 0.3518, 0.7741, 2.9035, 11.93, -0.7854)
+size = Vector3(0.053, 0.053, 1.5755)
+material = ExtResource("roof")
+
+[node name="RoofRib7" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0.8051, 0.4989, 0.3206, -0.2734, 0.792, -0.5459, -0.5263, 0.3519, 0.7741, 3.5617, 11.93, -0.7854)
+size = Vector3(0.053, 0.053, 1.5755)
+material = ExtResource("roof")
+
+[node name="RoofRib8" type="CSGBox3D" parent="Lantern"]
+transform = Transform3D(0.3025, 0.5561, 0.7741, -0.1259, 0.8283, -0.5459, -0.9448, 0.0676, 0.3206, 4.0271, 11.93, -1.2509)
+size = Vector3(0.0553, 0.0555, 1.5755)
+material = ExtResource("roof")
+
+[node name="VentBase" type="CSGCylinder3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 12.4, -1.58)
+radius = 0.26
+height = 0.12
+sides = 12
+material = ExtResource("iron")
+
+[node name="VentNeck" type="CSGCylinder3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 12.65, -1.58)
+radius = 0.047
+height = 0.38
+sides = 12
+material = ExtResource("iron")
+
+[node name="VentCap" type="CSGCylinder3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 12.87, -1.58)
+radius = 0.075
+height = 0.14
+sides = 8
+material = ExtResource("iron")
+
+[node name="Rod" type="CSGCylinder3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2326, 13.245, -1.58)
+radius = 0.022
+height = 0.67
+sides = 8
+material = ExtResource("iron")
+
+[node name="Finial" type="CSGSphere3D" parent="Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1.08, 0, 0, 0, 1, 3.2326, 12.797, -1.58)
+radius = 0.229
+radial_segments = 24
+rings = 12
+material = ExtResource("paint")
+
+[node name="Fittings" type="CSGCombiner3D" parent="."]
+
+[node name="WallLamp" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.2352, -4.9511)
+size = Vector3(0.1566, 0.1282, 0.1424)
+material = ExtResource("iron")
+
+[node name="WallLamp2" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.2352, -5.0579)
+size = Vector3(0.0998, 0.0797, 0.1282)
+material = ExtResource("iron")
+
+[node name="WallLamp3" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 0.9802, 0.1981, 0, -0.1981, 0.9802, -0.6, 2.3338, -5.2343)
+size = Vector3(0.4558, 0.3217, 0.3608)
+material = ExtResource("iron")
+
+[node name="WallLamp4" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.637, -4.8479)
+size = Vector3(0.057, 1.1396, 0.0641)
+material = ExtResource("iron")
+
+[node name="WallLamp5" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5067, 2.649, -0.7607)
+size = Vector3(0.1745, 0.1571, 0.192)
+material = ExtResource("iron")
+
+[node name="WallLamp6" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6376, 2.649, -0.7607)
+size = Vector3(0.1571, 0.0978, 0.1222)
+material = ExtResource("iron")
+
+[node name="WallLamp7" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(0.1987, 0.9801, 0, -0.9801, 0.1987, 0, 0, 0, 1, -4.8537, 2.7697, -0.7607)
+size = Vector3(0.3943, 0.4421, 0.5585)
+material = ExtResource("iron")
+
+[node name="WallLamp8" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4587, 1.9334, -0.7607)
+size = Vector3(0.0785, 1.3614, 0.0698)
+material = ExtResource("iron")
+
+[node name="TowerFitting" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 0.0348, -0.9994, 0, 0.9994, 0.0348, 4.5926, 1.975, 0.1913)
+size = Vector3(0.08, 0.07, 3.2544)
+material = ExtResource("iron")
+
+[node name="TowerFitting2" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8156, 1.34, 0.2273)
+size = Vector3(0.28, 0.36, 0.125)
+material = ExtResource("iron")
+
+[node name="TowerFitting3" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9676, 1.18, 0.2252)
+size = Vector3(0.37, 0.52, 0.1)
+material = ExtResource("iron")
+
+[node name="TowerFitting4" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0826, 3.7, 0.1413)
+size = Vector3(0.11, 0.08, 0.1)
+material = ExtResource("iron")
+
+[node name="TowerFitting5" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0826, 3.7, 0.2113)
+size = Vector3(0.07, 0.05, 0.08)
+material = ExtResource("iron")
+
+[node name="TowerFitting6" type="CSGBox3D" parent="Fittings"]
+transform = Transform3D(1, 0, 0, 0, 0.9695, -0.2452, 0, 0.2452, 0.9695, 2.0826, 3.7654, 0.3295)
+size = Vector3(0.3, 0.2138, 0.2368)
+material = ExtResource("iron")
+
+[node name="Clock" type="CSGCylinder3D" parent="Fittings"]
+transform = Transform3D(0, 0, -1, -1, 0, 0, 0, 1, 0, 3.7056, 2.3314, 0.1424)
+radius = 0.13
+height = 0.0463
+sides = 16
+material = ExtResource("paint")
+
+[node name="Site" type="CSGCombiner3D" parent="."]
+
+[node name="Deck" type="CSGCombiner3D" parent="Site"]
+
+[node name="Body" type="CSGBox3D" parent="Site/Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7559, 0.19, 4.8031)
+size = Vector3(7.6882, 0.38, 3.4062)
+material = ExtResource("brick")
+
+[node name="Top" type="CSGBox3D" parent="Site/Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7559, 0.4, 4.8031)
+size = Vector3(7.6882, 0.04, 3.4062)
+material = ExtResource("conc")
+
+[node name="StepNotch" type="CSGBox3D" parent="Site/Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0975, 0.2, 5.8623)
+operation = 2
+size = Vector3(1.7831, 0.6, 1.4754)
+material = ExtResource("brick")
+
+[node name="CurbWest" type="CSGBox3D" parent="Site/Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.53, 0.465, 4.8031)
+size = Vector3(0.14, 0.09, 3.4062)
+material = ExtResource("brick")
+
+[node name="CurbFrontWest" type="CSGBox3D" parent="Site/Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0.465, 6.4362)
+size = Vector3(2.6, 0.09, 0.14)
+material = ExtResource("brick")
+
+[node name="CurbFrontEast" type="CSGBox3D" parent="Site/Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4441, 0.465, 6.4362)
+size = Vector3(3.2882, 0.09, 0.14)
+material = ExtResource("brick")
+
+[node name="CurbEast" type="CSGBox3D" parent="Site/Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0182, 0.465, 5.8148)
+size = Vector3(0.14, 0.09, 1.3828)
+material = ExtResource("brick")
+
+[node name="Steps" type="CSGCombiner3D" parent="Site"]
+
+[node name="Step1" type="CSGBox3D" parent="Site/Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.101, 0.195, 5.2847)
+size = Vector3(1.8002, 0.39, 0.33)
+material = ExtResource("brick")
+
+[node name="Tread1" type="CSGBox3D" parent="Site/Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.101, 0.405, 5.2847)
+size = Vector3(1.8002, 0.03, 0.33)
+material = ExtResource("conc")
+
+[node name="Step2" type="CSGBox3D" parent="Site/Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.101, 0.125, 5.6147)
+size = Vector3(1.8002, 0.25, 0.33)
+material = ExtResource("brick")
+
+[node name="Tread2" type="CSGBox3D" parent="Site/Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.101, 0.265, 5.6147)
+size = Vector3(1.8002, 0.03, 0.33)
+material = ExtResource("conc")
+
+[node name="Step3" type="CSGBox3D" parent="Site/Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.101, 0.055, 5.9447)
+size = Vector3(1.8002, 0.11, 0.33)
+material = ExtResource("brick")
+
+[node name="Tread3" type="CSGBox3D" parent="Site/Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.101, 0.125, 5.9447)
+size = Vector3(1.8002, 0.03, 0.33)
+material = ExtResource("conc")
+
+[node name="Ramp" type="CSGCombiner3D" parent="Site"]
+
+[node name="RampPath" type="Path3D" parent="Site/Ramp"]
+curve = SubResource("ramp_curve")
+
+[node name="Walls" type="CSGPolygon3D" parent="Site/Ramp"]
+polygon = PackedVector2Array(-0.91, -0.6, 0.91, -0.6, 0.91, 0.12, 0.75, 0.12, 0.75, -0.05, -0.75, -0.05, -0.75, 0.12, -0.91, 0.12)
+mode = 2
+path_node = NodePath("../RampPath")
+path_interval_type = 0
+path_interval = 0.15
+path_rotation = 1
+path_local = true
+material = ExtResource("brick")
+
+[node name="Slab" type="CSGPolygon3D" parent="Site/Ramp"]
+polygon = PackedVector2Array(-0.75, -0.05, 0.75, -0.05, 0.75, 0, -0.75, 0)
+mode = 2
+path_node = NodePath("../RampPath")
+path_interval_type = 0
+path_interval = 0.15
+path_rotation = 1
+path_local = true
+material = ExtResource("conc")
+
+[node name="RampRail" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 3.0865, 0.78, 3.2712)
+radius = 0.0451
+height = 1.32
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail2" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1321, 0.71, 3.4088)
+radius = 0.045
+height = 1.32
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail3" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.1065, 0.64, 3.8124)
+radius = 0.045
+height = 1.32
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail4" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9432, 0.57, 4.4544)
+radius = 0.045
+height = 1.32
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail5" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5852, 0.5, 5.2911)
+radius = 0.045
+height = 1.32
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail6" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9888, 0.43, 6.2655)
+radius = 0.045
+height = 1.32
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail7" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 7.1265, 0.36, 7.3112)
+radius = 0.0451
+height = 1.32
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail8" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.0678, 0.9893, 0.1294, 0.9977, -0.0662, -0.0164, -0.0076, 0.1302, -0.9915, 3.6093, 1.355, 3.34)
+radius = 0.038
+height = 1.0571
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail9" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.3475, 0.9218, 0.1715, 0.5773, -0.0662, -0.8138, -0.7388, 0.3819, -0.5552, 4.6193, 1.285, 3.6106)
+radius = 0.038
+height = 1.057
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail10" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.1123, 0.7916, 0.6006, 0.9929, -0.0662, -0.0983, -0.038, 0.6074, -0.7935, 5.5248, 1.215, 4.1334)
+radius = 0.038
+height = 1.0571
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail11" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.038, 0.6074, -0.7935, -0.9929, -0.0662, -0.0983, -0.1123, 0.7916, 0.6006, 6.2642, 1.145, 4.8728)
+radius = 0.038
+height = 1.0571
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail12" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.8101, 0.3819, 0.4448, 0.504, -0.0662, -0.8612, -0.2994, 0.9218, -0.2461, 6.787, 1.075, 5.7783)
+radius = 0.038
+height = 1.057
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail13" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.0239, 0.1302, -0.9912, -0.9973, -0.0662, -0.0328, -0.0699, 0.9893, 0.1283, 7.0576, 1.005, 6.7883)
+radius = 0.038
+height = 1.0571
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail14" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.0678, 0.9893, 0.1294, 0.9977, -0.0662, -0.0164, -0.0076, 0.1302, -0.9915, 3.6093, 0.905, 3.34)
+radius = 0.038
+height = 1.0571
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail15" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.3475, 0.9218, 0.1715, 0.5773, -0.0662, -0.8138, -0.7388, 0.3819, -0.5552, 4.6193, 0.835, 3.6106)
+radius = 0.038
+height = 1.057
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail16" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.1123, 0.7916, 0.6006, 0.9929, -0.0662, -0.0983, -0.038, 0.6074, -0.7935, 5.5248, 0.765, 4.1334)
+radius = 0.038
+height = 1.0571
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail17" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.038, 0.6074, -0.7935, -0.9929, -0.0662, -0.0983, -0.1123, 0.7916, 0.6006, 6.2642, 0.695, 4.8728)
+radius = 0.038
+height = 1.0571
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail18" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.8101, 0.3819, 0.4448, 0.504, -0.0662, -0.8612, -0.2994, 0.9218, -0.2461, 6.787, 0.625, 5.7783)
+radius = 0.038
+height = 1.057
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRail19" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.0239, 0.1302, -0.9912, -0.9973, -0.0662, -0.0328, -0.0699, 0.9893, 0.1283, 7.0576, 0.555, 6.7883)
+radius = 0.038
+height = 1.0571
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 3.0864, 0.873, 4.9369)
+radius = 0.0451
+height = 1.1339
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner2" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0548, 0.7742, 5.1167)
+radius = 0.045
+height = 1.1917
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner3" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7049, 0.691, 5.5559)
+radius = 0.045
+height = 1.2181
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner4" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2516, 0.57, 6.259)
+radius = 0.045
+height = 1.32
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner5" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4481, 0.5, 7.2345)
+radius = 0.045
+height = 1.32
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner6" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.0556, 0.9807, 0.1874, 0.9946, -0.0709, 0.0759, 0.0877, 0.1822, -0.9793, 3.5707, 1.355, 5.0268)
+radius = 0.0381
+height = 0.9914
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner7" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.5651, 0.8248, -0.0177, 0.0988, -0.089, -0.9911, -0.8191, 0.5584, -0.1318, 4.3799, 1.285, 5.3363)
+radius = 0.038
+height = 0.8029
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner8" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7913, 0.6112, -0.017, 0.0391, -0.0784, -0.9962, -0.6102, 0.7876, -0.0859, 4.9783, 1.215, 5.9075)
+radius = 0.038
+height = 0.9125
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner9" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.9804, 0.1959, -0.0215, -0.0079, -0.0702, -0.9975, -0.1969, 0.9781, -0.0672, 5.3498, 1.145, 6.7468)
+radius = 0.038
+height = 1.031
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner10" type="CSGBox3D" parent="Site"]
+transform = Transform3D(0.3819, 0.0251, -0.9239, -0.0655, 0.9979, 0, 0.9219, 0.0605, 0.3827, 5.4481, 1.1101, 7.2345)
+size = Vector3(0, 0.076, 0.076)
+material = ExtResource("teak")
+
+[node name="RampRailInner11" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.0556, 0.9807, 0.1874, 0.9946, -0.0709, 0.0759, 0.0877, 0.1822, -0.9793, 3.5707, 0.905, 5.0268)
+radius = 0.0381
+height = 0.9914
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner12" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.5651, 0.8248, -0.0177, 0.0988, -0.089, -0.9911, -0.8191, 0.5584, -0.1318, 4.3799, 0.835, 5.3363)
+radius = 0.038
+height = 0.8029
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner13" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7913, 0.6112, -0.017, 0.0391, -0.0784, -0.9962, -0.6102, 0.7876, -0.0859, 4.9783, 0.765, 5.9075)
+radius = 0.038
+height = 0.9125
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner14" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.9804, 0.1959, -0.0215, -0.0079, -0.0702, -0.9975, -0.1969, 0.9781, -0.0672, 5.3498, 0.695, 6.7468)
+radius = 0.038
+height = 1.031
+sides = 8
+material = ExtResource("teak")
+
+[node name="RampRailInner15" type="CSGBox3D" parent="Site"]
+transform = Transform3D(0.3819, 0.0251, -0.9239, -0.0655, 0.9979, 0, 0.9219, 0.0605, 0.3827, 5.4481, 0.6601, 7.2345)
+size = Vector3(0, 0.076, 0.076)
+material = ExtResource("teak")
+
+[node name="Bench" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5234, 0.8325, 6.0388)
+size = Vector3(2.4, 0.085, 0.46)
+material = ExtResource("planks")
+
+[node name="Bench2" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5234, 1.2475, 6.3938)
+size = Vector3(2.4, 0.145, 0.19)
+material = ExtResource("planks")
+
+[node name="Bench3" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0.9185, -0.3953, 0, 0.3953, 0.9185, -2.7234, 0.6175, 5.8088)
+radius = 0.058
+height = 0.4301
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench4" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, -2.7234, 0.845, 6.3939)
+radius = 0.0621
+height = 0.85
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench5" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -2.7234, 0.52, 6.0688)
+radius = 0.048
+height = 0.61
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench6" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.7234, 1.0125, 6.3738)
+radius = 0.045
+height = 0.375
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench7" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0.9185, -0.3953, 0, 0.3953, 0.9185, -4.3234, 0.6175, 5.8088)
+radius = 0.058
+height = 0.4301
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench8" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -4.3233, 0.845, 6.3938)
+radius = 0.0621
+height = 0.85
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench9" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -4.3234, 0.52, 6.0688)
+radius = 0.048
+height = 0.61
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench10" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3234, 1.0125, 6.3738)
+radius = 0.045
+height = 0.375
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench11" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, -3.5234, 0.565, 6.0638)
+radius = 0.0501
+height = 1.6
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench12" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2852, 0.8325, 6.0024)
+size = Vector3(1.4, 0.085, 0.46)
+material = ExtResource("planks")
+
+[node name="Bench13" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2852, 1.2475, 6.3574)
+size = Vector3(1.4, 0.145, 0.19)
+material = ExtResource("planks")
+
+[node name="Bench14" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 0.3953, 0.9185, 0, -0.9185, 0.3953, 0, 2.5852, 0.6175, 5.7724)
+radius = 0.058
+height = 0.4301
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench15" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5852, 0.845, 6.3574)
+radius = 0.062
+height = 0.85
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench16" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 2.5852, 0.52, 6.0324)
+radius = 0.048
+height = 0.61
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench17" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5852, 1.0125, 6.3374)
+radius = 0.045
+height = 0.375
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench18" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 0.3953, 0.9185, 0, -0.9185, 0.3953, 0, 1.9852, 0.6175, 5.7724)
+radius = 0.058
+height = 0.4301
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench19" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9852, 0.845, 6.3574)
+radius = 0.062
+height = 0.85
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench20" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.9852, 0.52, 6.0324)
+radius = 0.048
+height = 0.61
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench21" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9852, 1.0125, 6.3374)
+radius = 0.045
+height = 0.375
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench22" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 2.2852, 0.565, 6.0274)
+radius = 0.0501
+height = 0.6
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench23" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4484, 0.8325, 5.0638)
+size = Vector3(0.46, 0.085, 1.8)
+material = ExtResource("planks")
+
+[node name="Bench24" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8034, 1.2475, 5.0638)
+size = Vector3(0.19, 0.145, 1.8)
+material = ExtResource("planks")
+
+[node name="Bench25" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, -0.3953, -0.9185, 0, 0.9185, -0.3953, 1, 0, 0, -4.2184, 0.6175, 5.5638)
+radius = 0.058
+height = 0.4301
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench26" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, -4.8034, 0.845, 5.5639)
+radius = 0.0621
+height = 0.85
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench27" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, -4.4784, 0.52, 5.5638)
+radius = 0.048
+height = 0.61
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench28" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7834, 1.0125, 5.5638)
+radius = 0.045
+height = 0.375
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench29" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, -0.3953, -0.9185, 0, 0.9185, -0.3953, 1, 0, 0, -4.2184, 0.6175, 4.5638)
+radius = 0.058
+height = 0.4301
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench30" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, -4.8033, 0.845, 4.5638)
+radius = 0.0621
+height = 0.85
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench31" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, -4.4784, 0.52, 4.5638)
+radius = 0.048
+height = 0.61
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench32" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7834, 1.0125, 4.5638)
+radius = 0.045
+height = 0.375
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench33" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -4.4734, 0.565, 5.0638)
+radius = 0.0501
+height = 1
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench34" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0061, 0.8325, 3.9168)
+size = Vector3(2.4, 0.085, 0.46)
+material = ExtResource("planks")
+
+[node name="Bench35" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0061, 1.2475, 3.5618)
+size = Vector3(2.4, 0.145, 0.19)
+material = ExtResource("planks")
+
+[node name="Bench36" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, -0.9185, -0.3953, 0, 0.3953, -0.9185, -3.8061, 0.6175, 4.1468)
+radius = 0.0581
+height = 0.4301
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench37" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -3.8061, 0.845, 3.5619)
+radius = 0.0621
+height = 0.85
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench38" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -3.8061, 0.52, 3.8868)
+radius = 0.048
+height = 0.61
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench39" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.8061, 1.0125, 3.5818)
+radius = 0.045
+height = 0.375
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench40" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, -0.9185, -0.3953, 0, 0.3953, -0.9185, -2.2061, 0.6175, 4.1468)
+radius = 0.0581
+height = 0.4301
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench41" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -2.206, 0.845, 3.5618)
+radius = 0.0621
+height = 0.85
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench42" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -2.2061, 0.52, 3.8868)
+radius = 0.048
+height = 0.61
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench43" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.2061, 1.0125, 3.5818)
+radius = 0.045
+height = 0.375
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench44" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 1, 0, 1, 0, 0, 0, 0, -1, -3.0061, 0.565, 3.8918)
+radius = 0.0501
+height = 1.6
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench45" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8761, 0.8325, 6.0024)
+size = Vector3(1.4, 0.085, 0.46)
+material = ExtResource("planks")
+
+[node name="Bench46" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8761, 1.2475, 6.3574)
+size = Vector3(1.4, 0.145, 0.19)
+material = ExtResource("planks")
+
+[node name="Bench47" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 0.3953, 0.9185, 0, -0.9185, 0.3953, 0, 1.1761, 0.6175, 5.7724)
+radius = 0.058
+height = 0.4301
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench48" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1761, 0.845, 6.3574)
+radius = 0.062
+height = 0.85
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench49" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.1761, 0.52, 6.0324)
+radius = 0.048
+height = 0.61
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench50" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.1761, 1.0125, 6.3374)
+radius = 0.045
+height = 0.375
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench51" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, 1, 0.3953, 0.9185, 0, -0.9185, 0.3953, 0, 0.5761, 0.6175, 5.7724)
+radius = 0.058
+height = 0.4301
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench52" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5761, 0.845, 6.3574)
+radius = 0.062
+height = 0.85
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench53" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.5761, 0.52, 6.0324)
+radius = 0.048
+height = 0.61
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench54" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.5761, 1.0125, 6.3374)
+radius = 0.045
+height = 0.375
+sides = 8
+material = ExtResource("planks")
+
+[node name="Bench55" type="CSGCylinder3D" parent="Site"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 0.8761, 0.565, 6.0274)
+radius = 0.0501
+height = 0.6
+sides = 8
+material = ExtResource("planks")
+
+[node name="PlanterWall" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1607, 0.4141, -3.47)
+size = Vector3(1.7214, 0.8602, 0.33)
+material = ExtResource("brick")
+
+[node name="PlanterWall2" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1607, 0.4141, -4.755)
+size = Vector3(1.7214, 0.8602, 0.33)
+material = ExtResource("brick")
+
+[node name="PlanterWall3" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.4141, -4.755)
+size = Vector3(2, 0.8602, 0.33)
+material = ExtResource("brick")
+
+[node name="PlanterWall4" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.4141, -3.47)
+size = Vector3(2, 0.8602, 0.33)
+material = ExtResource("brick")
+
+[node name="PlanterFill" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1607, 0.1895, -4.1125)
+size = Vector3(1.7214, 0.467, 1.025)
+material = ExtResource("conc")
+
+[node name="PlanterFill2" type="CSGBox3D" parent="Site"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0.1895, -4.1125)
+size = Vector3(2, 0.467, 1.025)
+material = ExtResource("conc")
+
+[node name="BaseBlocks" type="CSGCombiner3D" parent="Site"]
+
+[node name="Platform" type="CSGBox3D" parent="Site/BaseBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.28, 1.65)
+size = Vector3(1, 0.56, 2.7)
+material = ExtResource("brick")
+
+[node name="StepUpper" type="CSGBox3D" parent="Site/BaseBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.195, 0.85)
+size = Vector3(1.4, 0.39, 0.38)
+material = ExtResource("brick")
+
+[node name="StepLower" type="CSGBox3D" parent="Site/BaseBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.1, 1.23)
+size = Vector3(1.4, 0.2, 0.38)
+material = ExtResource("brick")
+
+[node name="Paving" type="CSGBox3D" parent="Site/BaseBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.61, 1.65)
+size = Vector3(1.12, 0.1, 2.82)
+material = ExtResource("paving")
+
+[node name="Paving2" type="CSGBox3D" parent="Site/BaseBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.23, 1.26)
+size = Vector3(1.52, 0.06, 0.44)
+material = ExtResource("paving")
+
+[node name="Paving3" type="CSGBox3D" parent="Site/BaseBlocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0.42, 0.88)
+size = Vector3(1.52, 0.06, 0.44)
+material = ExtResource("paving")
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.105, 0)
+size = Vector3(33.356, 0.19, 33.356)
+material = ExtResource("ground")

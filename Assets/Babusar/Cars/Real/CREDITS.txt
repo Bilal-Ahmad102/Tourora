@@ -1,0 +1,10 @@
+Car models from Sketchfab, used under their Creative Commons licenses. Each was resized and
+simplified in game (Scripts/babusar/model_parts.gd); the files here are unchanged.
+
+honda_city.glb: "Honda City 2017" by dewa, https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e, CC Attribution
+toyota_corolla.glb: "2014 Toyota Corolla E180 EU (with interior)" by armoredwave, https://sketchfab.com/3d-models/2014-toyota-corolla-e180-eu-with-interior-36f95efb0585464cae43a25a3b3392e8, CC Attribution
+suzuki_cultus.glb: "Suzuki Cultus 3D Car Model – Game Ready" by xaadxhaudhary, https://sketchfab.com/3d-models/suzuki-cultus-3d-car-model-game-ready-54c710029ecb47e19615d0bab019c9e2, CC Attribution
+suzuki_wagon_r.glb: "2013 Suzuki WagonR" by BHP3D, https://sketchfab.com/3d-models/2013-suzuki-wagonr-71112627f42342099ff95b59e7532663, CC Attribution
+toyota_hiace.glb: "Low Poly 2013 Toyota HiAce" by Alvin.Woodly, https://sketchfab.com/3d-models/low-poly-2013-toyota-hiace-f83b4ed4d8534efb81def77b6c1b642d, CC Attribution
+suzuki_carry.glb: "Carry Pickup | Suzuki | Game ready" by by__Rx, https://sketchfab.com/3d-models/carry-pickup-suzuki-game-ready-e1654a399b9d448a9a7ce200410ac91d, CC Attribution
+honda_cb125.glb: "Honda CB 125 1972ish (Custom Engine)" by drcrazzie, https://sketchfab.com/3d-models/honda-cb-125-1972ish-custom-engine-f3b98e8cac7c4480b053f20160341fc7, CC Attribution

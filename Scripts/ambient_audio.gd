@@ -6,7 +6,10 @@ extends Node
 @export var sky: Sky3D
 @export var weather: WeatherManager
 ## The headland. Its outline is the cliff edge, used to make the sea quieter further inland.
+## Leave empty on maps without a coast to mute the sea and gulls.
 @export var coast: CSGPolygon3D
+## Off on maps without grass, such as the Bistro
+@export var grass_wind := true
 
 ## Seconds for a layer to fade fully in or out
 const FADE = 4.0
@@ -69,7 +72,7 @@ func _process(delta: float) -> void:
 	var sea := _sea_nearness()
 	var targets := {
 		"ocean": (0.7 + 0.3 * strong_wind) * sea,
-		"wind_grass": 0.4 + 0.6 * clampf(preset.wind / 5.0, 0.0, 1.0),
+		"wind_grass": (0.4 + 0.6 * clampf(preset.wind / 5.0, 0.0, 1.0)) if grass_wind else 0.0,
 		"wind_strong": strong_wind,
 		"rain": sqrt(preset.rain),
 		"birds": day * (1.0 - wet) * (1.0 - 0.7 * strong_wind),
@@ -83,8 +86,10 @@ func _process(delta: float) -> void:
 
 ## 1 near the cliff edge, down to INLAND_VOLUME in the middle of the headland
 func _sea_nearness() -> float:
+	if not coast:
+		return 0.0
 	var camera := get_viewport().get_camera_3d()
-	if not camera or not coast:
+	if not camera:
 		return 1.0
 	# The CSG polygon is drawn in its local XY plane
 	var local := coast.global_transform.affine_inverse() * camera.global_position

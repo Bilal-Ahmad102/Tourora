@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/flag_cloth.gd" id="flag_cloth"]
+[ext_resource type="Texture2D" path="res://Assets/Textures/flag/fr_flag.svg" id="flag_texture"]
+
+[sub_resource type="StandardMaterial3D" id="white_metal"]
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+metallic = 0.5
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.8, 0.65, 0.3, 1)
+metallic = 1.0
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="dark_metal"]
+albedo_color = Color(0.12, 0.12, 0.12, 1)
+metallic = 0.6
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="bracket"]
+material = SubResource("dark_metal")
+size = Vector3(0.1, 0.22, 0.08)
+
+[sub_resource type="CylinderMesh" id="pole"]
+material = SubResource("white_metal")
+top_radius = 0.022
+bottom_radius = 0.028
+height = 1.8
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="ball"]
+material = SubResource("gold")
+radius = 0.05
+height = 0.1
+
+[node name="WallFlag" type="Node3D"]
+
+[node name="Bracket" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.04)
+mesh = SubResource("bracket")
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.6364, 0.6364)
+rotation = Vector3(0.7853982, 0, 0)
+mesh = SubResource("pole")
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.2728, 1.2728)
+mesh = SubResource("ball")
+
+[node name="Flag" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.2374, 1.2374)
+rotation = Vector3(0.7853982, 0, 0)
+script = ExtResource("flag_cloth")
+texture = ExtResource("flag_texture")
+size = Vector2(1.2, 0.8)
+columns = 13

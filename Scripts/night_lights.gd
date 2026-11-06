@@ -6,6 +6,10 @@ extends Node3D
 
 @export var sky: Sky3D
 @export var weather: WeatherManager
+## Glowing materials outside GLOW. They fade with the lamps up to the energy saved in them.
+@export var emissives: Array[StandardMaterial3D] = []
+## Shown only while the lamps are on, such as lit window panels
+@export var night_only: Array[Node3D] = []
 
 ## Hours the lamps switch on and off
 const ON_HOUR = 19.0
@@ -16,8 +20,9 @@ const FADE = 1.5
 const GLOW = {"street_lamp_01_bulb": 6.0, "street_lamp_01_glass": 0.6, "Lantern_01_glass": 1.5}
 const GLOW_COLOR = Color(1.0, 0.75, 0.45)
 
-var lights: Array[OmniLight3D] = []
+var lights: Array[Light3D] = []
 var full_energy: Array[float] = []
+var full_emission: Array[float] = []
 ## Glowing copy of each material in GLOW, shared by every lamp
 var glow_materials := {}
 ## 0 = off, 1 = fully on
@@ -25,9 +30,11 @@ var level := 0.0
 
 
 func _ready() -> void:
-	for light in find_children("*", "OmniLight3D", true, false):
+	for light in find_children("*", "Light3D", true, false):
 		lights.append(light)
 		full_energy.append(light.light_energy)
+	for material in emissives:
+		full_emission.append(material.emission_energy_multiplier)
 	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 		for surface in mesh.mesh.get_surface_count():
 			var material := mesh.get_active_material(surface)
@@ -60,3 +67,7 @@ func _apply() -> void:
 		lights[i].visible = level > 0.0
 	for material in glow_materials:
 		glow_materials[material].emission_energy_multiplier = GLOW[material.resource_name] * level
+	for i in emissives.size():
+		emissives[i].emission_energy_multiplier = full_emission[i] * level
+	for node in night_only:
+		node.visible = level > 0.0

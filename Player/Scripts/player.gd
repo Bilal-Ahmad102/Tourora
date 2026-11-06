@@ -5,16 +5,26 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 const TURN_SPEED = 10.0
+## Fly mode speed in m/s, and how much faster it goes with run held
+const FLY_SPEED = 15.0
+const FLY_BOOST = 6.0
 
 @onready var model: Node3D = $Xbot
 @onready var camera: Camera3D = $Cam_pivot/SpringArm3D/Camera3D
 @onready var state_machine: LimboHSM = $StateMachine
+@onready var collision: CollisionShape3D = $CollisionShape3D
+
+## Flying passes through everything, toward wherever the camera looks
+var flying := false
+## Fly speed in m/s before the run boost. The mouse wheel changes it while flying.
+var fly_speed := FLY_SPEED
 
 
 func _ready() -> void:
 	# The Running clip holds its first pose for one frame (its last frame already matches
 	# frame 0), so the run froze for a moment every loop. Cut that extra frame.
 	drop_first_frame($Xbot/AnimationPlayer.get_animation("Running"))
+	add_child(preload("res://Scripts/ui/map_hud.gd").new())
 
 
 ## Removes the first 1/30 s of an animation and shifts the rest back.
@@ -48,9 +58,49 @@ func _sample(anim: Animation, track: int, time: float):
 	return anim.value_track_interpolate(track, time)
 
 
-func _physics_process(delta):
+func _unhandled_input(event: InputEvent) -> void:
+	if flying and event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			fly_speed = minf(fly_speed * 1.25, 200.0)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			fly_speed = maxf(fly_speed / 1.25, 1.0)
 
-	handle_movements(delta)
+
+func _physics_process(delta):
+	if Input.is_action_just_pressed("fly"):
+		set_flying(not flying)
+	if flying:
+		handle_flying(delta)
+	else:
+		handle_movements(delta)
+
+
+## Fly mode turns off collision and gravity. Leaving it drops the player onto the ground below,
+## and does nothing where there's no ground to land on.
+func set_flying(enabled: bool) -> void:
+	if not enabled:
+		var hit := get_world_3d().direct_space_state.intersect_ray(
+			PhysicsRayQueryParameters3D.create(global_position + Vector3.UP, global_position + Vector3.DOWN * 5000.0, collision_mask, [get_rid()]))
+		if hit.is_empty():
+			return
+		global_position = hit.position + Vector3.UP * 0.1
+	flying = enabled
+	collision.disabled = enabled
+	velocity = Vector3.ZERO
+
+
+func handle_flying(delta: float) -> void:
+	state_machine.dispatch(&"to_idle")
+	var input_vector = Input.get_vector("move_left", "move_right", "move_backward", "move_forward")
+	var direction = -camera.global_basis.z * input_vector.y + camera.global_basis.x * input_vector.x
+	direction.y += Input.get_action_strength("fly_up") - Input.get_action_strength("fly_down")
+	var speed = fly_speed * (FLY_BOOST if Input.is_action_pressed("run") else 1.0)
+	# Ease in and out so starts and stops aren't jerky
+	velocity = velocity.lerp(direction.limit_length(1.0) * speed, minf(1.0, 6.0 * delta))
+	var flat = Vector3(direction.x, 0.0, direction.z)
+	if flat.length() > 0.1:
+		model.rotation.y = lerp_angle(model.rotation.y, atan2(flat.x, flat.z), TURN_SPEED * delta)
+	global_position += velocity * delta
 
 
 func handle_movements(delta:float) -> void:

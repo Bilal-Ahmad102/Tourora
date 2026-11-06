@@ -29,15 +29,18 @@
 [ext_resource type="Shader" uid="uid://b0cbsxeg55tni" path="res://Materials/grass.gdshader" id="grass_shader"]
 [ext_resource type="Shader" uid="uid://kgg2qn7g46rp" path="res://Materials/headland_ground.gdshader" id="ground_shader"]
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/info_sign.tscn" id="info_sign"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/lantern.tscn" id="lantern"]
 [ext_resource type="Script" uid="uid://by7r1rerskric" path="res://Scripts/lighthouse_narration.gd" id="narration"]
 [ext_resource type="Script" uid="uid://bryglhpt6ayai" path="res://Scripts/nature_materials.gd" id="nature_materials"]
+[ext_resource type="Script" uid="uid://bm5mnbob21wbu" path="res://Scripts/night_lights.gd" id="night_lights"]
 [ext_resource type="Script" uid="uid://b6j13u1kvao85" path="res://Assets/Ocean/water/wave_cascade_parameters.gd" id="ocean_cascade"]
-[ext_resource type="Material" path="res://Assets/Ocean/water/mat_water.tres" id="ocean_mat"]
+[ext_resource type="Material" uid="uid://cyxmdcq0tfwlg" path="res://Assets/Ocean/water/mat_water.tres" id="ocean_mat"]
 [ext_resource type="ArrayMesh" uid="uid://dupav5s33syin" path="res://Assets/Ocean/water/clipmap_high.obj" id="ocean_mesh"]
 [ext_resource type="Script" uid="uid://cwcnijhit585t" path="res://Scripts/ocean.gd" id="ocean_script"]
 [ext_resource type="Material" path="res://Assets/Ocean/water/mat_spray.tres" id="ocean_spray_process"]
 [ext_resource type="Shader" uid="uid://28cfxig1lifq" path="res://Assets/Ocean/shaders/sea_spray.gdshader" id="ocean_spray_shader"]
 [ext_resource type="Texture2D" uid="uid://0ovklfl86xbl" path="res://Assets/Ocean/water/sea_spray.png" id="ocean_spray_texture"]
+[ext_resource type="Script" uid="uid://dfhy6rqlbj42h" path="res://Scripts/ui/pause_menu.gd" id="pause_menu"]
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/picnic_table.tscn" id="picnic_table"]
 [ext_resource type="PackedScene" uid="uid://b7jhe4fob784n" path="res://Assets/Plants/celandine_01/celandine_01.gltf" id="plant_celandine_01"]
 [ext_resource type="PackedScene" uid="uid://ok6evgc37cjq" path="res://Assets/Plants/crystalline_iceplant/crystalline_iceplant.gltf" id="plant_crystalline_iceplant"]
@@ -71,6 +74,7 @@
 [ext_resource type="Texture2D" uid="uid://6j52135cr8ex" path="res://Assets/Textures/snow/snow_02_diff_2k.jpg" id="snow_diff"]
 [ext_resource type="Texture2D" uid="uid://dsadberee5tae" path="res://Assets/Textures/snow/snow_02_nor_gl_2k.jpg" id="snow_nor_gl"]
 [ext_resource type="Texture2D" uid="uid://cku8ot2owvwww" path="res://Assets/Textures/snow/snow_02_rough_2k.jpg" id="snow_rough"]
+[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/street_lamp.tscn" id="street_lamp"]
 [ext_resource type="Script" uid="uid://d165lmmxkrq2q" path="res://Scripts/time_of_day_ui.gd" id="todui"]
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/tree_01.tscn" id="tree_01"]
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/tree_02.tscn" id="tree_02"]
@@ -79,10 +83,6 @@
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/tree_05.tscn" id="tree_05"]
 [ext_resource type="Script" uid="uid://dfw8724jxbn8" path="res://Scripts/vegetation_scatter.gd" id="vegetation"]
 [ext_resource type="Script" uid="uid://c78nh6prur0to" path="res://Scripts/weather_manager.gd" id="weather"]
-[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/street_lamp.tscn" id="street_lamp"]
-[ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/lantern.tscn" id="lantern"]
-[ext_resource type="Script" path="res://Scripts/night_lights.gd" id="night_lights"]
-[ext_resource type="Script" path="res://Scripts/ui/pause_menu.gd" id="pause_menu"]
 
 [sub_resource type="FastNoiseLite" id="noise_gen"]
 frequency = 0.02
@@ -181,8 +181,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.18676417, 0.18676417)
-shader_parameter/cirrus_position2 = Vector2(0.18676417, 0.18676417)
+shader_parameter/cirrus_position1 = Vector2(0.53688025, 0.53688025)
+shader_parameter/cirrus_position2 = Vector2(0.53688025, 0.53688025)
 shader_parameter/cirrus_texture = ExtResource("30_mwvja")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -192,7 +192,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(0.9336636, 0.9336636)
+shader_parameter/cumulus_position = Vector2(2.6841943, 2.6841943)
 shader_parameter/cumulus_texture = ExtResource("31_l7h32")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -2024,18 +2024,20 @@ material = SubResource("asphalt_mat")
 
 [node name="Path47" type="CSGBox3D" parent="Paving" unique_id=1084225134]
 transform = Transform3D(-0.8502695, 0, -0.52634764, 0, 1, 0, 0.52634764, 0, -0.8502695, -11.5, -0.16, 23.5)
+visible = false
 size = Vector3(27.198, 0.2, 2.5)
 material = SubResource("asphalt_mat")
 
 [node name="Path48" type="CSGBox3D" parent="Paving" unique_id=1015146463]
 transform = Transform3D(-0.99315023, 0, -0.11684432, 0, 1, 0, 0.11684432, 0, -0.99315023, -39, -0.16, 32)
+visible = false
 size = Vector3(36.734, 0.2, 2.5)
 material = SubResource("asphalt_mat")
 
 [node name="Trees" type="Node3D" parent="." unique_id=1972589033]
 
 [node name="Tree0" parent="Trees" unique_id=1575405936 instance=ExtResource("tree_01")]
-transform = Transform3D(-4.8082526e-08, 0, 1.1, 0, 1.1, 0, -1.1, 0, -4.8082526e-08, -23.0, -0.1, 1.0)
+transform = Transform3D(-4.8082526e-08, 0, 1.1, 0, 1.1, 0, -1.1, 0, -4.8082526e-08, -23, -0.1, 1)
 
 [node name="Tree1" parent="Trees" unique_id=168704835 instance=ExtResource("tree_02")]
 transform = Transform3D(0.84572333, 0, 0.3078181, 0, 0.9, 0, -0.3078181, 0, 0.84572333, -21.5, -0.1, 11.5)
@@ -2164,7 +2166,7 @@ transform = Transform3D(-0.65735364, 0, 1.3070024, 0, 1.463, 0, -1.3070024, 0, -
 transform = Transform3D(1.0419954, 0, -1.0566463, 0, 1.484, 0, 1.0566463, 0, 1.0419954, -15.885, -0.1, 55.227)
 
 [node name="Flagpole" parent="." unique_id=454627066 instance=ExtResource("flagpole")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.0, -0.1, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -0.1, 0.5)
 
 [node name="PicnicArea" type="Node3D" parent="." unique_id=1937945753]
 
@@ -2388,7 +2390,7 @@ roofs = [NodePath("../Lighthouse_Tower_Withtexture/LH_Roof"), NodePath("../Light
 vegetation = NodePath("../Vegetation")
 
 [node name="Lighthouse_Tower_Withtexture" parent="." unique_id=777012099 instance=ExtResource("65_tg7tt")]
-transform = Transform3D(0.048115462, 0, -0.99884176, 0, 1, 0, 0.99884176, 0, 0.048115462, 0, -0.089436054, 0)
+transform = Transform3D(0.057061434, 0, -0.9983707, 0, 1, 0, 0.9983707, 0, 0.057061434, 0, -0.089436054, 0)
 
 [node name="LighthouseNarration" type="Area3D" parent="." unique_id=1563820417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 0.36)
@@ -2445,16 +2447,16 @@ transform = Transform3D(-0.200339, 0, -0.979727, 0, 1, 0, 0.979727, 0, -0.200339
 transform = Transform3D(-0.0849013, 0, -0.996389, 0, 1, 0, 0.996389, 0, -0.0849013, -62.98, -0.1, 75.37)
 
 [node name="Lantern0" parent="NightLights" unique_id=461060839 instance=ExtResource("lantern")]
-transform = Transform3D(0.972376, 0, -0.233419, 0, 1, 0, 0.233419, 0, 0.972376, 10.0, 0.646, -10.0)
+transform = Transform3D(0.972376, 0, -0.233419, 0, 1, 0, 0.233419, 0, 0.972376, 10, 0.646, -10)
 
 [node name="Lantern1" parent="NightLights" unique_id=931247022 instance=ExtResource("lantern")]
-transform = Transform3D(-0.870716, 0, -0.491786, 0, 1, 0, 0.491786, 0, -0.870716, 14.0, 0.646, -4.0)
+transform = Transform3D(-0.870716, 0, -0.491786, 0, 1, 0, 0.491786, 0, -0.870716, 14, 0.646, -4)
 
 [node name="Lantern2" parent="NightLights" unique_id=516819859 instance=ExtResource("lantern")]
-transform = Transform3D(0.841919, 0, -0.539604, 0, 1, 0, 0.539604, 0, 0.841919, -12.0, 0.646, -12.0)
+transform = Transform3D(0.841919, 0, -0.539604, 0, 1, 0, 0.539604, 0, 0.841919, -12, 0.646, -12)
 
 [node name="Lantern3" parent="NightLights" unique_id=911648020 instance=ExtResource("lantern")]
-transform = Transform3D(0.931819, 0, -0.362922, 0, 1, 0, 0.362922, 0, 0.931819, -16.0, 0.646, -6.0)
+transform = Transform3D(0.931819, 0, -0.362922, 0, 1, 0, 0.362922, 0, 0.931819, -16, 0.646, -6)
 
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1655440554 node_paths=PackedStringArray("sky")]
 script = ExtResource("pause_menu")

@@ -12,6 +12,7 @@ const BLEND_TIME = 4.0
 ## flutter: how fast single blades flutter
 const PRESETS = {
 	"sunny": {"cumulus": 0.3, "cirrus": 0.2, "fog": 0.0007, "sun": 1.0, "wind": 1.0, "sky": 1.0, "clouds": 0.6, "disk": 30.0, "glow": 1.0, "rain": 0.0, "snow": 0.0, "leaves": 0.0, "grass_bend": 0.3, "gust_speed": 0.05, "flutter": 2.0},
+	"partly_cloudy": {"cumulus": 0.7, "cirrus": 0.5, "fog": 0.0011, "sun": 0.65, "wind": 2.0, "sky": 0.8, "clouds": 0.6, "disk": 15.0, "glow": 0.6, "rain": 0.0, "snow": 0.0, "leaves": 0.0, "grass_bend": 0.35, "gust_speed": 0.06, "flutter": 2.2},
 	"cloudy": {"cumulus": 0.8, "cirrus": 0.6, "fog": 0.001, "sun": 0.3, "wind": 3.0, "sky": 0.5, "clouds": 0.3, "disk": 0.0, "glow": 0.1, "rain": 0.0, "snow": 0.0, "leaves": 0.0, "grass_bend": 0.4, "gust_speed": 0.07, "flutter": 2.5},
 	"rain": {"cumulus": 0.9, "cirrus": 0.8, "fog": 0.003, "sun": 0.2, "wind": 5.0, "sky": 0.35, "clouds": 0.2, "disk": 0.0, "glow": 0.0, "rain": 0.4, "snow": 0.0, "leaves": 0.0, "grass_bend": 0.55, "gust_speed": 0.1, "flutter": 3.2},
 	"storm": {"cumulus": 1.0, "cirrus": 1.0, "fog": 0.004, "sun": 0.1, "wind": 15.0, "sky": 0.2, "clouds": 0.1, "disk": 0.0, "glow": 0.0, "rain": 1.0, "snow": 0.0, "leaves": 0.4, "grass_bend": 0.95, "gust_speed": 0.2, "flutter": 5.0},
@@ -33,6 +34,10 @@ signal lightning_flashed
 ## Where live weather is read from. Defaults to the real Lighthouse Point in Santa Cruz.
 @export var latitude := 36.9515
 @export var longitude := -122.0268
+## Weather shown from the start, and whenever live weather can't be read
+@export var start_weather := "sunny"
+## Multiplies the fog of every weather. Lower it on maps with long views, such as mountain passes.
+@export var fog_scale := 1.0
 
 var rain: GPUParticles3D
 var snow: GPUParticles3D
@@ -82,7 +87,7 @@ func _ready() -> void:
 	live_request.request_completed.connect(_on_live_weather)
 	add_child(live_request)
 
-	_apply_weather("sunny", 0.0)
+	_apply_weather(start_weather, 0.0)
 	set_weather("live")
 
 
@@ -148,13 +153,16 @@ func _apply_weather(weather: String, duration: float = BLEND_TIME) -> void:
 	var dome = sky3d.sky
 	blend_tween.tween_property(dome, "cumulus_coverage", preset.cumulus, duration)
 	blend_tween.tween_property(dome, "cirrus_coverage", preset.cirrus, duration)
-	blend_tween.tween_property(dome, "fog_density", preset.fog, duration)
+	blend_tween.tween_property(dome, "fog_density", preset.fog * fog_scale, duration)
 	blend_tween.tween_property(dome, "sun_light_energy", preset.sun, duration)
 	blend_tween.tween_property(dome, "wind_speed", preset.wind, duration)
 	if vegetation:
 		blend_tween.tween_property(vegetation, "wind_strength", preset.grass_bend, duration)
 		blend_tween.tween_property(vegetation, "gust_speed", preset.gust_speed, duration)
 		blend_tween.tween_property(vegetation, "flutter_speed", preset.flutter, duration)
+	else:
+		# NatureMaterials copies the grass wind for the flags; without grass, set it here
+		blend_tween.tween_method(func(w: float): NatureMaterials.wind = w, NatureMaterials.wind, preset.grass_bend, duration)
 	blend_tween.tween_property(dome, "exposure", preset.sky, duration)
 	blend_tween.tween_property(dome, "cumulus_intensity", preset.clouds, duration)
 	blend_tween.tween_property(dome, "sun_disk_intensity", preset.disk, duration)

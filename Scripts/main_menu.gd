@@ -1,14 +1,22 @@
 extends Control
 
 ## Title screen shown after login and from the pause menu: Play, Settings, Log out, Quit.
+## Play opens a picker with one picture card per map.
 
 const Style = preload("res://Scripts/ui/menu_style.gd")
 const SettingsPanel = preload("res://Scripts/ui/settings_panel.gd")
-const GAME = "res://Scenes/lighthouse_point.tscn"
+const MAPS = [
+	{"name": "Lighthouse Point", "scene": "res://Scenes/lighthouse_point.tscn", "picture": "res://Assets/UI/menu_background.jpg"},
+	{"name": "Bistro", "scene": "res://Scenes/bistro.tscn", "picture": "res://Assets/UI/map_bistro.jpg"},
+	{"name": "Babusar Top", "scene": "res://Scenes/babusar_top.tscn", "picture": "res://Assets/UI/map_babusar.jpg"},
+	{"name": "Deosai", "scene": "res://Scenes/deosai.tscn", "picture": "res://Assets/UI/map_deosai.jpg"},
+]
 const LOGIN = "res://Main.tscn"
 
 var buttons := VBoxContainer.new()
 var settings := SettingsPanel.new()
+var picker := VBoxContainer.new()
+var cards := HBoxContainer.new()
 var play: Button
 
 
@@ -57,13 +65,57 @@ func _ready() -> void:
 
 	add_child(settings)
 	settings.closed.connect(_close_settings)
+
+	picker.set_anchors_preset(PRESET_CENTER)
+	picker.grow_horizontal = GROW_DIRECTION_BOTH
+	picker.grow_vertical = GROW_DIRECTION_BOTH
+	picker.add_theme_constant_override("separation", 24)
+	add_child(picker)
+	picker.add_child(Style.label("Choose a map", 34, true))
+	cards.add_theme_constant_override("separation", 24)
+	picker.add_child(cards)
+	for map in MAPS:
+		var card := Button.new()
+		card.custom_minimum_size = Vector2(256, 176)
+		Style.style_button(card)
+		card.pressed.connect(_load_map.bind(map.scene, card))
+		var content := VBoxContainer.new()
+		content.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		content.offset_left = 14
+		content.offset_top = 14
+		content.offset_right = -14
+		content.offset_bottom = -10
+		content.mouse_filter = MOUSE_FILTER_IGNORE
+		card.add_child(content)
+		var picture := TextureRect.new()
+		picture.texture = load(map.picture)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		picture.size_flags_vertical = SIZE_EXPAND_FILL
+		picture.mouse_filter = MOUSE_FILTER_IGNORE
+		content.add_child(picture)
+		var title := Style.label(map.name, 22, true)
+		title.mouse_filter = MOUSE_FILTER_IGNORE
+		content.add_child(title)
+		cards.add_child(card)
+	var back := Style.button("Back", _close_picker)
+	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	back.custom_minimum_size.x = 160
+	picker.add_child(back)
+	picker.hide()
 	play.grab_focus()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if settings.visible and event.is_action_pressed("ui_cancel"):
+	if not event.is_action_pressed("ui_cancel"):
+		return
+	if settings.visible:
 		settings.close()
-		get_viewport().set_input_as_handled()
+	elif picker.visible:
+		_close_picker()
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 
 func _open_settings() -> void:
@@ -77,12 +129,25 @@ func _close_settings() -> void:
 
 
 func _on_play() -> void:
-	play.text = "Loading..."
-	play.disabled = true
+	buttons.get_parent().hide()
+	picker.show()
+	cards.get_child(0).grab_focus()
+
+
+func _close_picker() -> void:
+	picker.hide()
+	buttons.get_parent().show()
+	play.grab_focus()
+
+
+func _load_map(scene: String, card: Button) -> void:
+	card.get_child(0).get_child(1).text = "Loading..."
+	for c in cards.get_children():
+		c.disabled = true
 	# Let the label redraw before the map loads and blocks for a moment
 	await get_tree().process_frame
 	await get_tree().process_frame
-	get_tree().change_scene_to_file(GAME)
+	get_tree().change_scene_to_file(scene)
 
 
 func _on_log_out() -> void:
