@@ -19,6 +19,10 @@ extends Node3D
 ## Grass bends away from this node
 @export var player: Node3D
 @export var wind_materials: Array[ShaderMaterial] = []
+## Plants within this many meters of water get custom data (1 at the water's edge, 0 at this
+## distance) for the grass shader's wet_green tint. 0 leaves custom data off. The terrain
+## stores water distance only up to 25.5 m.
+@export var wet_reach := 0.0
 
 @export_group("Stones")
 ## Small stones and grit scattered on bare ground and the parking area, from this model
@@ -99,6 +103,7 @@ func _fill(key: Vector2i) -> Array:
 	for m in meshes.size():
 		var tries := int(densities[m] * patch_size * patch_size)
 		var transforms: Array[Transform3D] = []
+		var wets: PackedFloat32Array = []
 		for i in tries:
 			var p := origin + Vector2(rng.randf(), rng.randf()) * patch_size
 			var cover := terrain.cover_at(p.x, p.y)
@@ -109,14 +114,19 @@ func _fill(key: Vector2i) -> Array:
 			var s := rng.randf_range(0.7, 1.3)
 			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * s)
 			transforms.append(Transform3D(basis, Vector3(p.x - origin.x, y, p.y - origin.y)))
+			if wet_reach > 0.0:
+				wets.append(1.0 - clampf(terrain.ground_at(p.x, p.y).b / wet_reach, 0.0, 1.0))
 		if transforms.is_empty():
 			continue
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = wet_reach > 0.0
 		mm.mesh = meshes[m]
 		mm.instance_count = transforms.size()
 		for i in transforms.size():
 			mm.set_instance_transform(i, transforms[i])
+			if wet_reach > 0.0:
+				mm.set_instance_custom_data(i, Color(wets[i], 0.0, 0.0))
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
 		mi.position = Vector3(origin.x, 0.0, origin.y)

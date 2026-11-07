@@ -81,6 +81,10 @@ uniform float grass_detail = 0.35;
 // Meadow color shifts: greener in the hollows, browner and drier on open ridges
 uniform vec3 meadow_tint : source_color = vec3(0.86, 0.92, 0.8);
 uniform vec3 dry_tint : source_color = vec3(0.96, 0.9, 0.76);
+// Meadow color near streams and the lake, where the ground stays wet and green. It takes over
+// from meadow_tint and dry_tint within wet_reach meters of water; 0 turns it off.
+uniform vec3 wet_tint : source_color = vec3(0.86, 0.92, 0.8);
+uniform float wet_reach = 0.0;
 uniform vec3 rock_tint : source_color = vec3(0.8, 0.8, 0.82);
 uniform vec3 scree_tint : source_color = vec3(0.62, 0.6, 0.58);
 uniform vec3 dirt_tint : source_color = vec3(0.8, 0.75, 0.7);
@@ -90,6 +94,25 @@ uniform vec3 slate_tint : source_color = vec3(0.8, 0.77, 0.74);
 uniform vec3 mud_tint : source_color = vec3(0.8, 0.8, 0.82);
 uniform float puddles = 0.5;
 uniform vec3 water_color : source_color = vec3(0.08, 0.14, 0.17);
+// Streams and rivers: cobble banks this many meters wide along them, wet dark stones at the
+// water's edge, a stony bed showing through and ripples on the water. 0 turns all of it off.
+uniform float bank_reach = 0.0;
+// Height above the map's base below which the stream look fades out, so the lake shore, which
+// sits at its own water line, keeps its grass
+uniform float bank_min_height = -1000000.0;
+// Meters per repeat of the gravel texture on banks: larger than gravel_tile, so stones read as cobbles
+uniform float cobble_tile = 7.5;
+// Brightness of the stones right at the water's edge, where they're wet
+uniform float wet_darken = 0.55;
+// How much of the stony bed shows through stream water
+uniform float stream_clarity = 0.45;
+// Ripples on stream water: meters per repeat, drift in meters per second, and how far they tilt the surface
+uniform float stream_ripple_tile = 1.5;
+uniform float stream_ripple_speed = 0.3;
+uniform float stream_ripple_strength = 0.015;
+// Meters from a painted stream line that read as water. The terrain stores water distance on a
+// coarse grid, so narrow rivers break into specks at the default 1.0
+uniform float stream_width = 1.0;
 // The Chilas side, north of the pass, lies in the rain shadow: bare brown earth and scree with
 // little grass. Dryness rises from dry_start to dry_full meters north of the pass.
 uniform float dry_start = 30.0;
@@ -246,7 +269,10 @@ void fragment() {
 	meadow = mix(meadow, vec3(dot(meadow, vec3(0.33))) * vec3(1.05, 1.0, 0.9), 0.22);
 	float patches = smoothstep(0.45, 0.75, texture(noise, xz * 0.006 + 0.3).r * 0.7 + texture(noise, xz * 0.023).r * 0.3);
 	meadow = mix(meadow, vec3(0.44, 0.41, 0.36) * (0.85 + 0.3 * macro), patches * 0.4 * (1.0 - lush * 0.4));
-	meadow *= mix(meadow_tint, dry_tint, clamp(dryness * (1.0 - lush * 0.6) + slope * 0.6, 0.0, 1.0));
+	vec3 tint = mix(meadow_tint, dry_tint, clamp(dryness * (1.0 - lush * 0.6) + slope * 0.6, 0.0, 1.0));
+	// Wet ground by water keeps its green; the noise breaks the edge so it doesn't follow the bank in rings
+	float wet_t = (1.0 - smoothstep(0.0, 1.0, water_d / max(wet_reach, 0.001) + (macro - 0.5) * 0.6)) * step(0.001, wet_reach);
+	meadow *= mix(tint, wet_tint, wet_t);
 	meadow *= 0.85 + 0.3 * macro;
 	// Rain shadow toward Chilas: the meadow gives way to brown earth and grit, most on slopes
 	float arid = smoothstep(dry_start, dry_full, xz.y + (texture(noise, xz * 0.0007).r - 0.5) * 900.0);
@@ -338,9 +364,35 @@ void fragment() {
 
 	// Water
 	float water_t = 1.0 - smoothstep(0.0, 1.0, water_d);
-	albedo = mix(albedo, water_color, water_t);
+	vec3 water_c = water_color;
+	vec3 water_n = vec3(0.0, 0.0, 1.0);
+	// Streams and rivers. A uniform branch: maps with bank_reach 0 skip its texture reads entirely.
+	if (bank_reach > 0.0) {
+		// Fades in over 0.8 m above bank_min_height, keeping cobbles off the lake shore
+		float river = smoothstep(bank_min_height, bank_min_height + 0.8, world_pos.y);
+		// Widen stream water to stream_width so it reads as a continuous channel
+		water_t = max(water_t, (1.0 - smoothstep(stream_width * 0.5, stream_width, water_d)) * river);
+		// Cobbles fill the inner half of the bank and thin out to bank_reach, edge broken by macro noise
+		float bank_t = (1.0 - smoothstep(bank_reach * 0.5, bank_reach, water_d + (macro - 0.5) * bank_reach * 0.6)) * (1.0 - water_t) * river;
+		vec2 cuv = xz / cobble_tile;
+		float damp = 1.0 - smoothstep(0.0, bank_reach * 0.5, water_d);
+		vec3 cobble_c = texture(gravel_albedo, cuv).rgb * gravel_tint * mix(1.0, wet_darken, damp);
+		albedo = mix(albedo, cobble_c, bank_t);
+		tn = normalize(mix(tn, unpack_normal(texture(gravel_normal, cuv)), bank_t));
+		// Dry stones are matte, wet ones by the water have a sheen
+		rough = mix(rough, mix(0.9, 0.35, damp), bank_t);
+		// The stony bed shows through shallow stream water
+		water_c = mix(water_color, cobble_c, stream_clarity * river);
+		// Ripples: the noise read as a drifting height field, its slope tilting the surface
+		vec2 ruv = (xz + TIME * stream_ripple_speed) / stream_ripple_tile;
+		float e = 1.0 / float(textureSize(noise, 0).x);
+		float r0 = texture(noise, ruv).r;
+		vec2 slope_r = vec2(texture(noise, ruv + vec2(e, 0.0)).r, texture(noise, ruv + vec2(0.0, e)).r) - r0;
+		water_n = mix(water_n, normalize(vec3(-slope_r / e * stream_ripple_strength, 1.0)), river);
+	}
+	albedo = mix(albedo, water_c, water_t);
 	rough = mix(rough, 0.05, water_t);
-	tn = normalize(mix(tn, vec3(0.0, 0.0, 1.0), water_t));
+	tn = normalize(mix(tn, water_n, water_t));
 
 	// Snow
 	float snow_t = smoothstep(0.35, 0.65, snow + (texture(noise, xz * 0.12).r - 0.5) * 0.3) * (1.0 - water_t);

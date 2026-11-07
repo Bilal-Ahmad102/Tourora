@@ -1,0 +1,34 @@
+# Evidence: Story 001, Deosai realism pass
+
+> **Story**: `production/epics/tourora/story-001-deosai-realism-pass.md`
+> **Captured**: 2026-11-07, Godot 4.7.2, 1920x1080 window, via `tools/capture/capture.gd`
+> **Screenshots**: `production/qa/evidence/story-001-deosai-realism-pass/`
+> **Stamp**: `production/qa/evidence/story-001-deosai-realism-pass/stamp.txt`
+
+## Acceptance criteria
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | Reference photos in `Reference/Deosai/` | Met: 11 photos with credits | `Reference/Deosai/CREDITS.txt` |
+| 2 | Terrain and ground match the references | Met for colour (golden-tan plain, brown hills). Slight mauve in bare patches remains. No extra rock on slopes | `30-final-day.png`, `20b-noon.png` vs `00-baseline-day.png` |
+| 3 | Grass quality, close and far | Partly met: golden, lighter than ground, blends at distance. Still clumpy up close | `30-final-day.png`, `29-sway-sunny.png` |
+| 4 | Grass sway follows the weather | Met for bend amount (sunny upright, windy and storm low). The motion itself is DEFERRED to a playtest | `sway-sheet.png`, `29-sway-*.png` |
+| 5 | Sky and lighting at sunrise, noon, sunset, night | Met: deep blue noon, gold dawn, soft sunset, starry night | `22b-sunrise.png`, `20b-noon.png`, `23b-sunset.png`, `24c-night.png` |
+| 6 | Water and vegetation | Partly met: real river reaches have stony banks and continuous water. Lake reads pale at a distance (sky reflection). No streams near the spawn, because the map data has none | `08d-river-a-wide.png`, `27-lake-river.png` |
+| 7 | Audio | Not met: wind, birds, rain and night insects play, but there is no water sound. No stream or lake recording in the project and the network is down | none |
+| 8 | 60 fps at the default view | Not met, pre-existing: 51.1 fps before this story and 51.1 fps after (same machine, same view) | measured with the capture tool, 300 frames |
+| 9 | Day, dusk and storm screenshots, plus sign-off | Screenshots retained. Sign-off pending | `30-final-day.png`, `23b-sunset.png`, `25-storm.png` |
+
+## Other maps
+
+Babusar Top was captured with and without the shared shader changes. Before vs after differs on 2.4% of pixels; two runs of identical code differ on 6.5%. So it is unchanged within render noise (`10-babusar-before.png`, `10-babusar-after.png`).
+
+## Known issues
+
+- A bright square glint on the lake at night (moon reflection through the strong ripples).
+- Storm rain streaks are long and thick (pre-existing, weather particles).
+- `25-storm.png`, `26-snow.png`, `28-windy.png` and `29-sway-storm.png` were taken before the last sunrise, night and sway tuning.
+
+## Sign-off
+
+- [ ] Author sign-off: ______________________ Date: __________

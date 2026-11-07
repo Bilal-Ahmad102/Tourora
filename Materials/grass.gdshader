@@ -8,6 +8,7 @@ render_mode cull_disabled, world_vertex_coords;
 // across the field, the player pushes blades aside, and blades shrink out in the
 // distance so chunk edges never pop.
 // Expects GrassClumpMesh (UV.y root to tip, UV.x 0/1 at blade edges, COLOR.rg random per blade).
+// INSTANCE_CUSTOM.r, when the MultiMesh has custom data, is closeness to water for wet_green.
 
 uniform vec3 base_color : source_color = vec3(0.04, 0.08, 0.02);
 uniform vec3 tip_color : source_color = vec3(0.40, 0.55, 0.17);
@@ -42,6 +43,10 @@ uniform float gust_scale = 0.025;
 uniform float wind_strength = 0.35;
 // Share of the bend that stays even between gusts, so the field always looks swept
 uniform float rest_bend = 0.45;
+// Scales every wind bend, so short grass can sway in proportion to its height. Weather sets
+// wind_strength in meters for knee-high grass; below 1.0 a short meadow keeps a visible range
+// from calm to storm instead of lying flat in a breeze.
+uniform float bend_scale = 1.0;
 // How much a gust brightens the grass it passes over
 uniform float gust_sheen = 0.12;
 group_uniforms;
@@ -59,7 +64,14 @@ uniform vec3 translucency_tint : source_color = vec3(1.0, 1.1, 0.6);
 // Glossy highlight on the blades
 uniform float gloss = 0.12;
 uniform float shininess = 32.0;
+// Ambient occlusion at the root, where the clump shades itself: lower is darker
+uniform float root_ao = 0.3;
 group_uniforms;
+
+// Green toward water: a plant's INSTANCE_CUSTOM.r says how close it is (1 at the water's edge,
+// set by BabusarGrass when wet_reach > 0). wet_green 0 ignores it.
+uniform vec3 wet_color : source_color = vec3(0.3, 0.42, 0.12);
+uniform float wet_green : hint_range(0.0, 1.0) = 0.0;
 
 // Colors for FlowerClumpMesh heads (grass blades never use these)
 uniform vec3 petal_color : source_color = vec3(0.95, 0.95, 0.92);
@@ -106,7 +118,7 @@ void vertex() {
 	gust = smoothstep(0.35, 0.8, n);
 	float flutter = sin(flutter_phase + COLOR.g * 6.283 + root.x * 0.6 + root.z * 0.4) * 0.15;
 	float lean = rest_bend * mix(0.6, 1.4, clump);
-	vec3 offset = vec3(dir.x, 0.0, dir.y) * (lean + gust + flutter) * wind_strength * h * h;
+	vec3 offset = vec3(dir.x, 0.0, dir.y) * (lean + gust + flutter) * wind_strength * bend_scale * h * h;
 
 	vec3 away = root - player_position;
 	away.y = 0.0;
@@ -143,6 +155,7 @@ void vertex() {
 	float dead = step(COLOR.r, dead_amount);
 	tint = mix(blade_tip * (0.8 + 0.4 * rnd), dead_color, dead);
 	root_tint = mix(base_color, dead_color * 0.5, dead);
+	tint = mix(tint, wet_color * (0.8 + 0.4 * rnd), clamp(INSTANCE_CUSTOM.r, 0.0, 1.0) * wet_green);
 }
 
 void fragment() {
@@ -157,7 +170,7 @@ void fragment() {
 	// tips and petals most) and whether this is a flower head (g)
 	BACKLIGHT = vec3(mix(t, 1.0, is_head), is_head, 0.0);
 	// Darker toward the roots, where the clump shades itself
-	AO = mix(mix(0.3, 1.0, t), 1.0, is_head);
+	AO = mix(mix(root_ao, 1.0, t), 1.0, is_head);
 	AO_LIGHT_AFFECT = 0.6;
 }
 
