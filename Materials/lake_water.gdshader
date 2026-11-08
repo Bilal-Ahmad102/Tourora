@@ -14,6 +14,8 @@ uniform float clear_depth = 3.0;
 uniform float ripple_tile = 7.0;
 uniform float ripple_speed = 0.02;
 uniform float ripple_strength = 0.35;
+// Surface roughness. At 0.04 the sky's moon disc reflects as a hard-edged block of cubemap texels
+uniform float water_roughness : hint_range(0.0, 1.0) = 0.04;
 
 varying vec3 world_pos;
 
@@ -36,6 +38,6 @@ void fragment() {
 	float deep = clamp(water_depth / clear_depth, 0.0, 1.0);
 	ALBEDO = mix(shallow_color, deep_color, deep);
 	ALPHA = mix(0.5, 0.96, deep);
-	ROUGHNESS = 0.04;
+	ROUGHNESS = water_roughness;
 	SPECULAR = 0.5;
 }

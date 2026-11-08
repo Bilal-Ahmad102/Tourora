@@ -23,7 +23,9 @@ func _initialize() -> void:
 		var kv := a.split("=", true, 1)
 		if kv.size() == 2:
 			args[kv[0]] = kv[1]
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	# vsync=on keeps vsync, as the game runs; the default turns it off for steady measurements
+	if args.get("vsync", "off") == "off":
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	scene = (load(args.get("scene", "res://Scenes/deosai.tscn")) as PackedScene).instantiate()
 	root.add_child(scene)
 	current_scene = scene

@@ -332,6 +332,7 @@ shader_parameter/deep_color = Color(0.03, 0.08, 0.14, 1)
 shader_parameter/ripple_tile = 2.5
 shader_parameter/ripple_speed = 0.05
 shader_parameter/ripple_strength = 0.8
+shader_parameter/water_roughness = 0.3
 
 [sub_resource type="PlaneMesh" id="lake_mesh"]
 material = SubResource("lake_mat")

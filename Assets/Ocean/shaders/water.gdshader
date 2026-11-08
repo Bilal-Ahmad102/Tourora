@@ -146,7 +146,9 @@ void light() {
 	float view_mask = smith_masking_shadowing(roughness, dot_nl);
 	float microfacet_distribution = ggx_distribution(dot(NORMAL, halfway), roughness);
 	float geometric_attenuation = 1.0 / (1.0 + light_mask + view_mask);
-	SPECULAR_LIGHT += fresnel * microfacet_distribution * geometric_attenuation / (4.0 * dot_nv + 0.1) * ATTENUATION;
+	// Tourora: scaled by the light's color and energy like the diffuse below (LIGHT_COLOR is color * energy * PI).
+	// Unscaled, the dim night moon lit the horizon as brightly as the noon sun.
+	SPECULAR_LIGHT += fresnel * microfacet_distribution * geometric_attenuation / (4.0 * dot_nv + 0.1) * ATTENUATION * LIGHT_COLOR / PI;
 
 	// --- DIFFUSE ---
 	const vec3 sss_modifier = vec3(0.9,1.15,0.85); // Subsurface scattering produces a 'greener' color.

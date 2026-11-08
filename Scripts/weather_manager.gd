@@ -54,8 +54,14 @@ var live_request := HTTPRequest.new()
 
 
 func _ready() -> void:
-	rain = _make_particles(4000, 0.9, Vector3(15, 2, 15), 20.0, 24.0, 0.0, Vector3(0, -9.8, 0),
-		QuadMesh.new(), Vector2(0.02, 0.5), Color(0.7, 0.8, 1.0, 0.5), BaseMaterial3D.BILLBOARD_FIXED_Y)
+	# Thin, short, fast streaks, many of them: heavy rain without sticks
+	rain = _make_particles(8000, 0.8, Vector3(15, 2, 15), 26.0, 32.0, 0.0, Vector3(0, -9.8, 0),
+		QuadMesh.new(), Vector2(0.01, 0.3), Color(0.7, 0.8, 1.0, 0.4), BaseMaterial3D.BILLBOARD_FIXED_Y)
+	# Drops right at the camera would be fat as fingers, so they fade in over 1 to 3 m
+	var rain_material: BaseMaterial3D = rain.draw_pass_1.material
+	rain_material.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	rain_material.distance_fade_min_distance = 1.0
+	rain_material.distance_fade_max_distance = 3.0
 	snow = _make_particles(12000, 8.0, Vector3(20, 5, 20), 1.0, 2.0, 20.0, Vector3.ZERO,
 		QuadMesh.new(), Vector2(0.025, 0.025), Color(1, 1, 1, 0.9), BaseMaterial3D.BILLBOARD_ENABLED)
 	# Soft round flakes instead of squares
