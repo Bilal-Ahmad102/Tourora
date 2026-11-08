@@ -17,6 +17,8 @@
 [ext_resource type="Script" path="res://Scripts/night_lights.gd" id="night_lights"]
 [ext_resource type="Script" path="res://Scripts/ui/pause_menu.gd" id="pause_menu"]
 [ext_resource type="PackedScene" path="res://Assets/Bistro/BistroLevel.tscn" id="level"]
+[ext_resource type="AudioStream" path="res://Assets/Bistro/Audio/day_bg.ogg" id="city_day"]
+[ext_resource type="AudioStream" path="res://Assets/Bistro/Audio/night_bg.ogg" id="city_night"]
 [ext_resource type="PackedScene" path="res://Scenes/BistroProps/wall_flag.tscn" id="wall_flag"]
 [ext_resource type="Material" path="res://Assets/Bistro/Materials/Miscellaneous/Shopsign_Pharmacy_Emissive.tres" id="glow_0"]
 [ext_resource type="Material" path="res://Assets/Bistro/Materials/Miscellaneous/Shopsign_Book_Store_Emissive.tres" id="glow_1"]
@@ -116,8 +118,8 @@ background_mode = 2
 sky = SubResource("Sky_eu1fi")
 ambient_light_source = 3
 ambient_light_color = Color(0.79111433, 0.7144829, 0.6760833, 1)
-ambient_light_sky_contribution = 0.7
-ambient_light_energy = 0.3
+ambient_light_sky_contribution = 0.4
+ambient_light_energy = 0.4
 reflected_light_source = 2
 tonemap_mode = 3
 tonemap_white = 6.0
@@ -136,8 +138,8 @@ camera_attributes = SubResource("CameraAttributesPractical_uppaf")
 script = ExtResource("sky")
 editor_time_enabled = false
 current_time = 8.048533333333335
-sky_contribution = 0.7
-ambient_energy = 0.3
+sky_contribution = 0.4
+ambient_energy = 0.4
 night_sky_contribution = 0.0
 wind_direction = 2.35619451204804
 metadata/_custom_type_script = "uid://deo0gxkmk2ahd"
@@ -154,6 +156,16 @@ light_energy = 0.0
 
 [node name="SkyDome" type="Node" parent="Sky3D"]
 script = ExtResource("37_m62fh")
+atm_thickness = 0.7
+atm_day_tint = Color(0.8, 0.9, 1, 1)
+atm_sun_intensity = 21.0
+cumulus_thickness = 0.035
+sun_light_color = Color(1, 0.95, 0.88, 1)
+sun_horizon_light_color = Color(1, 0.72, 0.52, 1)
+atm_horizon_light_tint = Color(0.98, 0.76, 0.62, 1)
+moon_light_energy = 0.45
+starmap_color = Color(2.5, 2.5, 2.6, 1)
+star_field_color = Color(2.5, 2.5, 2.6, 1)
 sun_azimuth = -2.0038736
 sun_altitude = -1.1653075
 moon_azimuth = -0.18035482
@@ -221,6 +233,8 @@ script = ExtResource("ambient_audio")
 sky = NodePath("../Sky3D")
 weather = NodePath("../WeatherManager")
 grass_wind = false
+city_day = ExtResource("city_day")
+city_night = ExtResource("city_night")
 
 [node name="PauseMenu" type="CanvasLayer" parent="." node_paths=PackedStringArray("sky")]
 script = ExtResource("pause_menu")

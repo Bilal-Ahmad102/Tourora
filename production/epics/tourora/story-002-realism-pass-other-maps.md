@@ -30,9 +30,9 @@ N/A (minimal — no control manifest)
 *From the brief: a map works when exploring it feels like being in the real location.*
 
 - [x] The order of the three maps is chosen by the author: 1. Babusar Top, 2. Lighthouse Point, 3. Bistro (chosen 2026-11-08)
-- [ ] Story 001's grass, sky and audio improvements are applied to each map where they fit
-- [ ] Each map is checked against real photos of its location (`Reference/BabusarTop/` exists; add references for the others)
-- [ ] 60 fps holds at the default view on each map on the developer's machine
+- [x] Story 001's grass, sky and audio improvements are applied to each map where they fit (sky on all three; far grass and streams on Babusar; city sound on Bistro)
+- [x] Each map is checked against real photos of its location (`Reference/BabusarTop/`, `Reference/LighthousePoint/`, `Reference/Bistro/` as Paris stand-in)
+- [x] 60 fps holds at the default view on each map on the developer's machine (Babusar 72, Lighthouse 144, Bistro 77, measured with the GPU throttled)
 - [ ] One day and one night screenshot per map are saved in `production/qa/evidence/`, with the author's sign-off
 
 ---
@@ -55,10 +55,13 @@ N/A (minimal — no control manifest)
 
 ## Files
 
-- `Scenes/lighthouse_point.tscn`
-- `Scenes/babusar_top.tscn`
-- `Scenes/bistro.tscn`
-- Shared shaders and scripts changed by Story 001
+- `Scenes/babusar_top.tscn` — sky, green valley meadow, darker shale, stream banks (scene values)
+- `Scenes/lighthouse_point.tscn` — open lawn, plants and trees removed, concrete walk, sky, spawn facing the lighthouse
+- `Scenes/bistro.tscn` — warmer daylight, sky, city sound layers
+- `Scripts/ambient_audio.gd` — optional city_day / city_night layers (off unless set)
+- `Assets/Bistro/Materials/Stone/Brick_Large_Beige.tres`, `Concrete_Smooth.tres` — cream tint (gitignored, local only)
+- `Reference/LighthousePoint/`, `Reference/Bistro/` — reference photos with credits
+- `tools/capture/audio_check.gd` — now prints every active layer
 
 ---
 

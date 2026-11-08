@@ -42,4 +42,9 @@ func _run(scene: Node) -> void:
 			await process_frame
 		var water_d: float = terrain.ground_at(p.x, p.y).b if terrain else -1.0
 		print("AUDIOCHECK %s water_dist=%.1fm level=%.2f" % [spot, water_d, audio.levels["water"]])
+		var active := []
+		for layer in audio.levels:
+			if audio.levels[layer] > 0.01:
+				active.append("%s=%.2f" % [layer, audio.levels[layer]])
+		print("AUDIOCHECK %s layers: %s" % [spot, ", ".join(active)])
 	quit()
