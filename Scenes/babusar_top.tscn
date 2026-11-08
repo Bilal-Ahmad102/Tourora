@@ -187,6 +187,16 @@ height = 512
 noise = SubResource("ground_noise_gen")
 seamless = true
 
+[sub_resource type="FastNoiseLite" id="wind_noise_gen"]
+frequency = 0.015
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="wind_noise_tex"]
+width = 256
+height = 256
+noise = SubResource("wind_noise_gen")
+seamless = true
+
 [sub_resource type="ShaderMaterial" id="ground_mat"]
 shader = ExtResource("terrain_shader")
 shader_parameter/grass_albedo = ExtResource("grass_diff")
@@ -208,16 +218,21 @@ shader_parameter/asphalt_normal = ExtResource("asphalt_nor")
 shader_parameter/slate_albedo = ExtResource("trail_diff")
 shader_parameter/slate_normal = ExtResource("trail_nor")
 shader_parameter/noise = SubResource("ground_noise")
-
-[sub_resource type="FastNoiseLite" id="wind_noise_gen"]
-frequency = 0.015
-fractal_octaves = 3
-
-[sub_resource type="NoiseTexture2D" id="wind_noise_tex"]
-width = 256
-height = 256
-noise = SubResource("wind_noise_gen")
-seamless = true
+shader_parameter/meadow_tint = Color(0.95, 1, 0.85, 1)
+shader_parameter/slate_tint = Color(0.58, 0.56, 0.55, 1)
+shader_parameter/scree_tint = Color(0.5, 0.48, 0.47, 1)
+shader_parameter/rock_tint = Color(0.72, 0.72, 0.76, 1)
+shader_parameter/earth_tint = Color(0.5, 0.45, 0.4, 1)
+shader_parameter/far_grass = 1.0
+shader_parameter/far_wind_noise = SubResource("wind_noise_tex")
+shader_parameter/far_grass_color = Color(0.38, 0.45, 0.21, 1)
+shader_parameter/far_grass_dry_color = Color(0.62, 0.5, 0.35, 1)
+shader_parameter/far_dryness = 0.25
+shader_parameter/bank_reach = 8.0
+shader_parameter/stream_width = 4.0
+shader_parameter/stream_clarity = 0.6
+shader_parameter/wet_reach = 16.0
+shader_parameter/wet_tint = Color(0.8, 1, 0.66, 1)
 
 [sub_resource type="ShaderMaterial" id="grass_mat"]
 shader = ExtResource("grass_shader")
@@ -388,8 +403,15 @@ light_energy = 0.0
 
 [node name="SkyDome" type="Node" parent="Sky3D"]
 script = ExtResource("37_m62fh")
-atm_thickness = 0.9
-atm_day_tint = Color(0.86, 0.91, 1.0, 1)
+atm_thickness = 0.7
+atm_day_tint = Color(0.8, 0.9, 1, 1)
+atm_sun_intensity = 21.0
+cumulus_thickness = 0.035
+sun_horizon_light_color = Color(1, 0.72, 0.52, 1)
+atm_horizon_light_tint = Color(0.98, 0.76, 0.62, 1)
+moon_light_energy = 0.45
+starmap_color = Color(2.5, 2.5, 2.6, 1)
+star_field_color = Color(2.5, 2.5, 2.6, 1)
 sun_azimuth = -2.0038736
 sun_altitude = -1.1653075
 moon_azimuth = -0.18035482
@@ -461,6 +483,7 @@ player = NodePath("../Player")
 wind_materials = Array[ShaderMaterial]([SubResource("grass_mat"), SubResource("buttercup_mat"), SubResource("primula_mat")])
 pebble_model = ExtResource("m_rock9")
 pebble_material = SubResource("rock_mat")
+sync_terrain_wind = true
 
 [node name="Rocks" type="Node3D" parent="." node_paths=PackedStringArray("terrain")]
 script = ExtResource("rock_scatter")

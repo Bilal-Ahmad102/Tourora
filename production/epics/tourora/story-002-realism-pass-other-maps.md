@@ -1,12 +1,12 @@
 # Story 002: Realism pass on the other three maps
 
 > **Epic**: Tourora
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Presentation
 > **Type**: Visual/Feel
 > **Estimate**: L
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: not started
+> **Last Updated**: 2026-11-08
 
 ## Context
 
@@ -29,7 +29,7 @@ N/A (minimal — no control manifest)
 
 *From the brief: a map works when exploring it feels like being in the real location.*
 
-- [ ] The order of the three maps (Lighthouse Point, Babusar Top, Bistro) is chosen by the author and written here when the story starts (INTENT UNKNOWN in the brief)
+- [x] The order of the three maps is chosen by the author: 1. Babusar Top, 2. Lighthouse Point, 3. Bistro (chosen 2026-11-08)
 - [ ] Story 001's grass, sky and audio improvements are applied to each map where they fit
 - [ ] Each map is checked against real photos of its location (`Reference/BabusarTop/` exists; add references for the others)
 - [ ] 60 fps holds at the default view on each map on the developer's machine
