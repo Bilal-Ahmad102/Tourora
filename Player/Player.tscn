@@ -129,6 +129,7 @@ shape = SubResource("CapsuleShape3D_cr77v")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1007100754]
 root_node = NodePath("../Xbot")
+callback_mode_process = 0
 root_motion_track = NodePath("Armature/Skeleton3D:root")
 tree_root = SubResource("AnimationNodeBlendTree_cr77v")
 anim_player = NodePath("../Xbot/AnimationPlayer")

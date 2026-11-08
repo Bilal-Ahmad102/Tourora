@@ -99,7 +99,7 @@ func handle_flying(delta: float) -> void:
 	velocity = velocity.lerp(direction.limit_length(1.0) * speed, minf(1.0, 6.0 * delta))
 	var flat = Vector3(direction.x, 0.0, direction.z)
 	if flat.length() > 0.1:
-		model.rotation.y = lerp_angle(model.rotation.y, atan2(flat.x, flat.z), TURN_SPEED * delta)
+		model.global_rotation.y = lerp_angle(model.global_rotation.y, atan2(flat.x, flat.z), TURN_SPEED * delta)
 	global_position += velocity * delta
 
 
@@ -116,9 +116,10 @@ func handle_movements(delta:float) -> void:
 	cam_right = cam_right.normalized()
 	var direction = cam_forward * input_vector.y + cam_right * input_vector.x
 
-	# Turn only the model, so the camera pivot doesn't spin with the body
+	# Turn only the model, so the camera pivot doesn't spin with the body. The direction is in world
+	# space, so set the model's world yaw: the player itself may be placed rotated in a level.
 	if direction.length() > 0.0:
-		model.rotation.y = lerp_angle(model.rotation.y, atan2(direction.x, direction.z), TURN_SPEED * delta)
+		model.global_rotation.y = lerp_angle(model.global_rotation.y, atan2(direction.x, direction.z), TURN_SPEED * delta)
 		state_machine.dispatch(&"to_run" if Input.is_action_pressed("run") else &"to_walk")
 	else:
 		state_machine.dispatch(&"to_idle")
