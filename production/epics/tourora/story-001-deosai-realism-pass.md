@@ -66,6 +66,9 @@ N/A (minimal — no control manifest)
 - `Scenes/deosai.tscn` — Deosai-only values: grass, ground, lake, sky, sun, stars, fog
 - `tools/capture/capture.gd` — new dev-only capture tool (not game code)
 - `Reference/Deosai/` — 11 reference photos and CREDITS.txt
+- `Scripts/ambient_audio.gd` — running-water layer near streams, softer at the lake (off without a terrain)
+- `Assets/Audio/stream.ogg` — CC0 mountain stream loop, credited in `Assets/Audio/CREDITS.txt`
+- `tools/capture/audio_check.gd` — measures the water layer at a stream, the lake shore and the plain
 
 ---
 

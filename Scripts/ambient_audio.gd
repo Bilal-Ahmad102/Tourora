@@ -10,6 +10,11 @@ extends Node
 @export var coast: CSGPolygon3D
 ## Off on maps without grass, such as the Bistro
 @export var grass_wind := true
+## Ground with streams and lakes: running water plays near them. Leave empty to mute the water.
+@export var terrain: BabusarTerrain
+## Water on ground lower than this counts as lakeshore and plays softer, as still water doesn't
+## babble like a stream. The default treats all water as streams.
+@export var river_min_height := -1000000.0
 
 ## Seconds for a layer to fade fully in or out
 const FADE = 4.0
@@ -18,6 +23,11 @@ const FADE = 4.0
 const NEAR_SEA = 5.0
 const FAR_SEA = 50.0
 const INLAND_VOLUME = 0.25
+## Running water is at full volume within NEAR_WATER metres, silent from FAR_WATER (the most
+## water distance the terrain stores), and at LAKE_VOLUME beside a lake
+const NEAR_WATER = 3.0
+const FAR_WATER = 25.0
+const LAKE_VOLUME = 0.3
 ## File and loudness offset in dB for each looping layer, so the recordings sit at similar levels
 const LAYERS = {
 	"ocean": ["ocean_cliff.ogg", -2.0],
@@ -27,6 +37,7 @@ const LAYERS = {
 	"birds": ["birds.ogg", 8.0],
 	"gulls": ["gulls.ogg", -4.0],
 	"night": ["night.ogg", -4.0],
+	"water": ["stream.ogg", 0.0],
 }
 const THUNDER = [
 	preload("res://Assets/Audio/thunder_1.ogg"),
@@ -78,6 +89,7 @@ func _process(delta: float) -> void:
 		"birds": day * (1.0 - wet) * (1.0 - 0.7 * strong_wind),
 		"gulls": day * (1.0 - wet) * 0.8 * sea,
 		"night": (1.0 - day) * (1.0 - wet),
+		"water": _water_nearness(),
 	}
 	for layer in LAYERS:
 		levels[layer] = move_toward(levels[layer], targets[layer], delta / FADE)
@@ -102,6 +114,19 @@ func _sea_nearness() -> float:
 		var edge := Geometry2D.get_closest_point_to_segment(point, outline[i], outline[(i + 1) % outline.size()])
 		distance = minf(distance, point.distance_to(edge))
 	return lerpf(1.0, INLAND_VOLUME, smoothstep(NEAR_SEA, FAR_SEA, distance))
+
+
+## 1 beside a stream, LAKE_VOLUME beside a lake, 0 away from water or without a terrain
+func _water_nearness() -> float:
+	if not terrain:
+		return 0.0
+	var camera := get_viewport().get_camera_3d()
+	if not camera:
+		return 0.0
+	var p := camera.global_position
+	var near := 1.0 - smoothstep(NEAR_WATER, FAR_WATER, terrain.ground_at(p.x, p.z).b)
+	var river := 1.0 if terrain.height_at(p.x, p.z) >= river_min_height else LAKE_VOLUME
+	return near * river
 
 
 func _on_lightning() -> void:

@@ -450,10 +450,12 @@ script = ExtResource("todui")
 sky = NodePath("../Sky3D")
 weather = NodePath("../WeatherManager")
 
-[node name="AmbientAudio" type="Node" parent="." node_paths=PackedStringArray("sky", "weather")]
+[node name="AmbientAudio" type="Node" parent="." node_paths=PackedStringArray("sky", "weather", "terrain")]
 script = ExtResource("ambient_audio")
 sky = NodePath("../Sky3D")
 weather = NodePath("../WeatherManager")
+terrain = NodePath("../Terrain")
+river_min_height = 1.0
 
 [node name="PauseMenu" type="CanvasLayer" parent="." node_paths=PackedStringArray("sky")]
 script = ExtResource("pause_menu")

@@ -15,7 +15,7 @@
 | 4 | Grass sway follows the weather | Met for bend amount (sunny upright, windy and storm low). The motion itself is DEFERRED to a playtest | `sway-sheet.png`, `29-sway-*.png` |
 | 5 | Sky and lighting at sunrise, noon, sunset, night | Met: deep blue noon, gold dawn, soft sunset, starry night | `22b-sunrise.png`, `20b-noon.png`, `23b-sunset.png`, `24c-night.png` |
 | 6 | Water and vegetation | Partly met: real river reaches have stony banks and continuous water. Lake reads pale at a distance (sky reflection). No streams near the spawn, because the map data has none | `08d-river-a-wide.png`, `27-lake-river.png` |
-| 7 | Audio | Not met: wind, birds, rain and night insects play, but there is no water sound. No stream or lake recording in the project and the network is down | none |
+| 7 | Audio | Met: wind, birds, rain and night insects, plus running water added 2026-11-08 (`Assets/Audio/stream.ogg`, CC0). Measured water level: 0.94 beside a stream, 0.30 at the lake shore, 0 on the open plain, 0 on maps without a terrain. How it sounds is DEFERRED to a playtest | `tools/capture/audio_check.gd` output |
 | 8 | 60 fps at the default view | Met: 72 fps at the default view with the denser grass (13.8 ms), measured while the GPU reported a hardware power brake. The fix was anisotropic filtering 16× → 4× on Deosai (no visible difference on this ground) | capture tool, 300 frames, `31-perf-grass-day.png` |
 | 9 | Day, dusk and storm screenshots, plus sign-off | Screenshots retained. Sign-off pending | `30-final-day.png`, `23b-sunset.png`, `25-storm.png` |
 
