@@ -20,9 +20,22 @@ Only `Scenes/babusar_top.tscn` changed (scene values). No shared shader, script 
 
 **Not done:** braided streams (the data has one line per stream), brighter cloud tops (set by the shared weather presets).
 
-## 2. Lighthouse Point
+## 2. Lighthouse Point (2026-11-08)
 
-Not started.
+Reference photos: `Reference/LighthousePoint/` (17, Wikimedia Commons, credited). Only `Scenes/lighthouse_point.tscn` changed; the shared grass and weather scripts are untouched.
+
+| Area | Change | Evidence |
+|---|---|---|
+| Spawn | Turned 180°: now faces the lighthouse across the lawn | `12-after-spawn.png` vs `11-before-spawn.png` |
+| Lawn | Tall grass layers removed (about 104k clumps); 20 flower and shrub spawns removed (ice plant and dandelion kept); bare-dirt ring and dirt patches turned to grass, matte | `12-after-lawn.png` vs `11-before-lawn.png` |
+| Trees | 23 trees removed from the open lawn; the southern belt kept as the inland grove | `12-after-cliff.png` vs `11-before-cliff.png` |
+| Sky | Story 001 sky values | `12-after-spawn.png` |
+| Walk | Dark asphalt swapped for the project's `concrete_floor_worn_001` | `12-after-cliff.png` |
+| Ice plant | Visible to 80 m (was 35 m) | still sparse; see Known issues |
+
+**fps** (same run, GPU power brake `0x400`): spawn 76 → 144, lawn view 106 → 147, cliff view 91 → 140.
+
+**Known issues:** the ice plant band along the cliff top is still barely visible; no Monterey cypress model exists (kept trees are the wrong species); the cliff is a flat extruded wall without the photos' strata and overhangs; the picket railing is two rails.
 
 ## 3. Bistro
 
