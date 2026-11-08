@@ -124,6 +124,34 @@ uniform float pass_elevation = 4167.7;
 uniform float slate_far_amount = 1.0;
 group_uniforms;
 
+group_uniforms far_grass;
+// Paints the meadow as wind-rippled grass seen from afar, where the grass blades have faded out.
+// 0 (the default) turns it all off, and the ground reads no extra texture. Paths, banks, water,
+// rock and snow are painted over it.
+uniform float far_grass : hint_range(0.0, 1.0) = 0.0;
+// The grass blades' wind: set far_wind_noise, far_wind_direction and far_gust_scale to the grass
+// material's wind_noise, wind_direction and gust_scale, and BabusarGrass.sync_terrain_wind feeds
+// far_gust_phase, so the gusts here line up with the blades.
+uniform sampler2D far_wind_noise : repeat_enable, filter_linear;
+uniform vec2 far_wind_direction = vec2(1.0, 0.35);
+uniform float far_gust_scale = 0.025;
+uniform float far_gust_phase = 0.0;
+// Distances from the camera over which the grass color takes over from the ground texture. It
+// should be fully in by the distance where the blades are gone.
+uniform float far_grass_start = 40.0;
+uniform float far_grass_end = 70.0;
+// Colors to match the blades' tip_color and dry_tip_color
+uniform vec3 far_grass_color : source_color = vec3(0.4, 0.55, 0.17);
+uniform vec3 far_grass_dry_color : source_color = vec3(0.66, 0.62, 0.32);
+// How much the dry color shows across the dry patches of the plain
+uniform float far_dryness = 0.6;
+// How much a gust brightens the grass, like the blades' gust_sheen
+uniform float far_gust_sheen = 0.12;
+// The gust bands fade out between these distances, where they would shrink to specks
+uniform float far_gust_fade_start = 300.0;
+uniform float far_gust_fade_end = 1500.0;
+group_uniforms;
+
 const float EARTH_RADIUS = 7.4e6;
 
 varying vec3 world_pos;
@@ -280,6 +308,16 @@ void fragment() {
 	earth *= 0.8 + 0.4 * macro;
 	float bare = arid * clamp(0.6 + slope * 1.4 + (macro - 0.5) * 0.6 - lush * 0.25, 0.0, 0.95);
 	meadow = mix(meadow * mix(vec3(1.0), dry_tint, arid * 0.6), earth, bare);
+	// Far grass: from far_grass_start the meadow turns to blade colors, with the same gusts as the
+	// near blades sweeping over it. Only where the ground is grass, as the blades are.
+	if (far_grass > 0.0) {
+		float gust = smoothstep(0.35, 0.8, texture(far_wind_noise, xz * far_gust_scale - normalize(far_wind_direction) * far_gust_phase).r);
+		gust *= 1.0 - smoothstep(far_gust_fade_start, far_gust_fade_end, dist);
+		vec3 blades = mix(far_grass_color, far_grass_dry_color, smoothstep(0.4, 0.7, macro) * far_dryness);
+		blades *= (0.85 + 0.3 * macro) * (1.0 + gust * far_gust_sheen);
+		float grass_t = smoothstep(far_grass_start, far_grass_end, dist) * clamp(lush * lush * 1.4, 0.0, 1.0) * far_grass;
+		meadow = mix(meadow, blades, grass_t);
+	}
 	vec3 albedo = meadow;
 	vec3 tn = meadow_n;
 	float rough = 0.95;

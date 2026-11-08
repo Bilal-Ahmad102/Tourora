@@ -26,6 +26,9 @@ const EARTH_RADIUS = 7.4e6
 @export var walk_limit := 990.0
 ## Ground textures and look, shared by all three grids. Each grid draws with its own copy.
 @export var surface: ShaderMaterial
+## Anisotropic filtering for the whole view. Higher keeps ground at a shallow angle from blurring
+## into streaks, but costs frame time on every textured pixel.
+@export var anisotropy := Viewport.ANISOTROPY_16X
 
 var meta: Dictionary
 var res := 1025
@@ -85,7 +88,7 @@ func _ready() -> void:
 		_build_collision()
 		# Most of this map is ground seen at a shallow angle, which blurs into streaks without
 		# strong anisotropic filtering
-		get_viewport().anisotropic_filtering_level = Viewport.ANISOTROPY_16X
+		get_viewport().anisotropic_filtering_level = anisotropy
 
 
 func _process(_delta: float) -> void:

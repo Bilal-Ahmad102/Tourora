@@ -47,6 +47,6 @@ Already built. Further work is realism and bug fixes (author).
 ---
 **Who it's for / what they feel:** Players who want to feel like they're visiting real tourist places.
 
-**Art & audio direction:** Realistic models and realistic audio.
+**Art & audio direction:** Realistic models and realistic audio. Deosai grass is knee-high, taller than the photos, for immersion.
 
 **Reference game:** Red Dead Redemption 2, for its realistic environments.

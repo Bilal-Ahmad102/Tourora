@@ -24,6 +24,21 @@ extends Node3D
 ## stores water distance only up to 25.5 m.
 @export var wet_reach := 0.0
 
+@export_group("Distance layers")
+## Coarser, wider clumps for the far ring, matching entries of meshes (an entry missing here
+## keeps that mesh near-only). Empty keeps the single layer: every plant is drawn from meshes.
+## With entries, each patch holds far_density_scale of its plants as these clumps out to radius,
+## and the rest as the full meshes while the patch is within near_full_radius.
+@export var far_meshes: Array[Mesh] = []
+## Share of the plants drawn as far clumps (0 to 1). Only used when far_meshes is set.
+@export_range(0.0, 1.0) var far_density_scale := 1.0
+## Meters from the camera within which patches also get the full near clumps and the stones
+@export var near_full_radius := 25.0
+## Also drives gust_phase and wind_strength on the terrain's materials, for the far grass layer
+## in the terrain shader (far_grass). Off leaves the terrain alone.
+@export var sync_terrain_wind := false
+@export_group("")
+
 @export_group("Stones")
 ## Small stones and grit scattered on bare ground and the parking area, from this model
 @export var pebble_model: PackedScene
@@ -45,6 +60,11 @@ var pebble_mesh: Mesh
 var gust_phase := 0.0
 var flutter_phase := 0.0
 var patches := {}
+## Patches that also have their near layer, by key. Only used with far_meshes.
+var near_patches := {}
+
+## Which plants a patch fill makes: all of them (single layer), the far clumps, or the rest
+enum Layer { ALL, FAR, NEAR }
 
 
 func _ready() -> void:
@@ -81,6 +101,9 @@ func _process(delta: float) -> void:
 			for node in patches[key]:
 				node.queue_free()
 			patches.erase(key)
+	var tiered := not far_meshes.is_empty()
+	if tiered:
+		_update_near(center)
 	var wanted := []
 	var r := ceili(reach / patch_size)
 	var c := Vector2i(floori(center.x / patch_size), floori(center.y / patch_size))
@@ -92,15 +115,45 @@ func _process(delta: float) -> void:
 				wanted.append([d, key])
 	wanted.sort_custom(func(a, b): return a[0] < b[0])
 	for i in mini(patches_per_frame, wanted.size()):
-		patches[wanted[i][1]] = _fill(wanted[i][1])
+		patches[wanted[i][1]] = _fill(wanted[i][1], Layer.FAR if tiered else Layer.ALL)
 
 
-func _fill(key: Vector2i) -> Array:
+## Adds the near layer to patches that came within near_full_radius, and drops it from those
+## that left, so walking never pops a whole patch at the edge
+func _update_near(center: Vector2) -> void:
+	var wanted := []
+	for key in patches.keys():
+		var d := center.distance_to((Vector2(key) + Vector2(0.5, 0.5)) * patch_size)
+		if near_patches.has(key):
+			if d > near_full_radius + patch_size:
+				_drop_near(key)
+		elif d < near_full_radius:
+			wanted.append([d, key])
+	wanted.sort_custom(func(a, b): return a[0] < b[0])
+	for i in mini(patches_per_frame, wanted.size()):
+		near_patches[wanted[i][1]] = _fill(wanted[i][1], Layer.NEAR)
+
+
+func _drop_near(key: Vector2i) -> void:
+	for node in near_patches.get(key, []):
+		node.queue_free()
+	near_patches.erase(key)
+
+
+## Fills a patch. With far_meshes set it is called twice per patch, once per layer, and both
+## calls walk the same candidate plants (a random sequence per mesh, always drawing the same
+## numbers) so each plant lands in exactly one layer.
+func _fill(key: Vector2i, layer := Layer.ALL) -> Array:
 	var nodes := []
 	var origin := Vector2(key) * patch_size
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(key)
 	for m in meshes.size():
+		var far_mesh: Mesh = far_meshes[m] if m < far_meshes.size() else null
+		if layer == Layer.FAR and far_mesh == null:
+			continue
+		if layer != Layer.ALL:
+			rng.seed = hash([key, m])
 		var tries := int(densities[m] * patch_size * patch_size)
 		var transforms: Array[Transform3D] = []
 		var wets: PackedFloat32Array = []
@@ -110,9 +163,13 @@ func _fill(key: Vector2i) -> Array:
 			# Thinner toward the edge of each meadow, none on rock, snow, road or gravel
 			if rng.randf() > cover.b * cover.b * 1.4:
 				continue
-			var y := terrain.height_at(p.x, p.y)
+			var is_far := layer != Layer.ALL and far_mesh != null and rng.randf() < far_density_scale
 			var s := rng.randf_range(0.7, 1.3)
-			var basis := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * s)
+			var angle := rng.randf() * TAU
+			if (layer == Layer.FAR and not is_far) or (layer == Layer.NEAR and is_far):
+				continue
+			var y := terrain.height_at(p.x, p.y)
+			var basis := Basis(Vector3.UP, angle).scaled(Vector3.ONE * s)
 			transforms.append(Transform3D(basis, Vector3(p.x - origin.x, y, p.y - origin.y)))
 			if wet_reach > 0.0:
 				wets.append(1.0 - clampf(terrain.ground_at(p.x, p.y).b / wet_reach, 0.0, 1.0))
@@ -121,7 +178,7 @@ func _fill(key: Vector2i) -> Array:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_custom_data = wet_reach > 0.0
-		mm.mesh = meshes[m]
+		mm.mesh = far_mesh if layer == Layer.FAR else meshes[m]
 		mm.instance_count = transforms.size()
 		for i in transforms.size():
 			mm.set_instance_transform(i, transforms[i])
@@ -133,7 +190,7 @@ func _fill(key: Vector2i) -> Array:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
 		nodes.append(mi)
-	if pebble_mesh:
+	if pebble_mesh and layer != Layer.FAR:
 		nodes.append_array(_fill_bare(key, rng))
 	return nodes
 

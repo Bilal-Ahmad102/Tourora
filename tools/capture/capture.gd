@@ -12,6 +12,7 @@ extends SceneTree
 ## cam/look: world positions; the player is moved under the camera so grass fills in around it.
 ## warmup: frames before measuring (lets weather, grass patches and shaders settle).
 ## measure: frames averaged for the FPS line printed before saving.
+## hide: comma-separated node names to remove before measuring. shadows=off: no sun shadows.
 
 var args := {}
 var scene: Node
@@ -40,6 +41,24 @@ func _run() -> void:
 		weather.set_weather(args["weather"], 0.0)
 	if args.has("cam"):
 		_place_camera(_vec(args["cam"]), _vec(args.get("look", "0,0,0")))
+	# hide=Grass,Rocks removes those nodes, to measure what each one costs
+	for node_name in args.get("hide", "").split(",", false):
+		var n := scene.find_child(node_name, true, false)
+		if n:
+			n.queue_free()
+		else:
+			print("CAPTURE hide: no node named ", node_name)
+	# shadows=off turns off the sun's shadows, to measure their cost
+	if args.get("shadows", "on") == "off":
+		var sun := scene.find_child("SunLight", true, false) as DirectionalLight3D
+		if sun:
+			sun.shadow_enabled = false
+	# scale3d=0.5 renders the 3D at half resolution: if fps scales with it, the cost is per pixel
+	if args.has("scale3d"):
+		root.scaling_3d_scale = float(args["scale3d"])
+	# aniso=4 sets the anisotropic filtering level (0-4 = off, 2x, 4x, 8x, 16x), to measure its cost
+	if args.has("aniso"):
+		root.anisotropic_filtering_level = int(args["aniso"]) as Viewport.AnisotropicFiltering
 
 	for i in int(args.get("warmup", "240")):
 		await process_frame

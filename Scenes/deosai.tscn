@@ -138,6 +138,16 @@ glow_enabled = false
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_uppaf"]
 
+[sub_resource type="FastNoiseLite" id="wind_noise_gen"]
+frequency = 0.015
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="wind_noise_tex"]
+width = 256
+height = 256
+noise = SubResource("wind_noise_gen")
+seamless = true
+
 [sub_resource type="FastNoiseLite" id="ground_noise_gen"]
 frequency = 0.02
 
@@ -180,16 +190,11 @@ shader_parameter/bank_reach = 4.5
 shader_parameter/bank_min_height = 1.0
 shader_parameter/stream_clarity = 0.15
 shader_parameter/stream_width = 2.5
-
-[sub_resource type="FastNoiseLite" id="wind_noise_gen"]
-frequency = 0.015
-fractal_octaves = 3
-
-[sub_resource type="NoiseTexture2D" id="wind_noise_tex"]
-width = 256
-height = 256
-noise = SubResource("wind_noise_gen")
-seamless = true
+shader_parameter/far_grass = 1.0
+shader_parameter/far_wind_noise = SubResource("wind_noise_tex")
+shader_parameter/far_grass_color = Color(0.47, 0.36, 0.15, 1)
+shader_parameter/far_grass_dry_color = Color(0.62, 0.41, 0.2, 1)
+shader_parameter/far_gust_sheen = 0.18
 
 [sub_resource type="ShaderMaterial" id="grass_mat"]
 shader = ExtResource("grass_shader")
@@ -201,8 +206,8 @@ shader_parameter/dead_amount = 0.15
 shader_parameter/dead_color = Color(0.55, 0.38, 0.2, 1)
 shader_parameter/petal_color = Color(0.95, 0.95, 0.92, 1)
 shader_parameter/center_color = Color(0.95, 0.75, 0.2, 1)
-shader_parameter/fade_start = 20.0
-shader_parameter/fade_end = 30.0
+shader_parameter/fade_start = 55.0
+shader_parameter/fade_end = 70.0
 shader_parameter/wind_noise = SubResource("wind_noise_tex")
 shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/wind_strength = 0.3
@@ -211,7 +216,7 @@ shader_parameter/clump_dryness = 0.8
 shader_parameter/root_ao = 0.55
 shader_parameter/translucency_tint = Color(1, 0.85, 0.5, 1)
 shader_parameter/gust_sheen = 0.18
-shader_parameter/bend_scale = 0.25
+shader_parameter/bend_scale = 0.5
 shader_parameter/wet_color = Color(0.32, 0.45, 0.14, 1)
 shader_parameter/wet_green = 0.8
 
@@ -254,13 +259,26 @@ shader_parameter/bend_scale = 0.25
 [sub_resource type="ArrayMesh" id="grass_clump"]
 script = ExtResource("grass_clump_script")
 blades = 16
-segments = 2
+segments = 3
 radius = 0.2
-min_height = 0.1
-max_height = 0.28
-min_width = 0.014
-max_width = 0.026
-max_lean = 0.1
+min_height = 0.35
+max_height = 0.6
+min_width = 0.02
+max_width = 0.035
+max_lean = 0.15
+material = SubResource("grass_mat")
+
+[sub_resource type="ArrayMesh" id="grass_clump_far"]
+script = ExtResource("grass_clump_script")
+blades = 8
+segments = 2
+radius = 0.3
+min_height = 0.35
+max_height = 0.6
+min_width = 0.06
+max_width = 0.1
+max_lean = 0.15
+seed = 5
 material = SubResource("grass_mat")
 
 [sub_resource type="ArrayMesh" id="buttercup_clump"]
@@ -382,13 +400,18 @@ utc = 5.0
 script = ExtResource("terrain")
 data_dir = "res://Assets/Deosai/Data/"
 surface = SubResource("ground_mat")
+anisotropy = 2
 
 [node name="Grass" type="Node3D" parent="." node_paths=PackedStringArray("terrain", "player")]
 script = ExtResource("grass_field")
 terrain = NodePath("../Terrain")
 meshes = Array[Mesh]([SubResource("grass_clump"), SubResource("buttercup_clump"), SubResource("primula_clump")])
-densities = PackedFloat32Array(3.5, 0.5, 0.2)
-radius = 28.0
+densities = PackedFloat32Array(10.5, 0.5, 0.2)
+radius = 70.0
+far_meshes = Array[Mesh]([SubResource("grass_clump_far")])
+far_density_scale = 0.3
+near_full_radius = 25.0
+sync_terrain_wind = true
 player = NodePath("../Player")
 wind_materials = Array[ShaderMaterial]([SubResource("grass_mat"), SubResource("buttercup_mat"), SubResource("primula_mat")])
 wet_reach = 12.0
