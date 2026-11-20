@@ -25,3 +25,4 @@ The MVP is already built (login, title screen and map picker, four maps, walk/ru
 | 002 | Realism pass on the other three maps | Visual/Feel | Ready | N/A |
 | 003 | Bug fixes | Logic | Ready | N/A |
 | 004 | Deosai knee-high grass to the horizon | Visual/Feel | Ready | N/A |
+| 005 | GodotGrass blade look | Visual/Feel | Ready | N/A |
