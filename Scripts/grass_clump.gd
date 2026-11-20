@@ -7,6 +7,16 @@ extends ArrayMesh
 ## bends it in the wind. UV.y runs from 0 at the root to 1 at the tip, and
 ## COLOR.r / COLOR.g hold a random value per blade for the shader to vary color.
 
+## CURVED: the original blade, bent in the mesh and read by Materials/grass.gdshader.
+## GODOT_HIGH / GODOT_LOW: GodotGrass's flat tapered blade (5 rows / a single triangle), drawn
+## without any lean. Materials/spatial_veg_grass_blade.gdshader turns and bends each blade around
+## its own root, which it finds in UV2.
+enum Shape { CURVED, GODOT_HIGH, GODOT_LOW }
+
+@export var blade_shape := Shape.CURVED:
+	set(v):
+		blade_shape = v
+		rebuild()
 @export var blades := 14:
 	set(v):
 		blades = v
@@ -57,13 +67,17 @@ func rebuild() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
 	for b in blades:
-		add_blade(st, rng)
+		if blade_shape == Shape.CURVED:
+			add_blade(st, rng)
+		else:
+			add_flat_blade(st, rng)
 	st.index()
 	st.commit(self)
 	if material:
 		surface_set_material(0, material)
-	# Wind bends blades past their rest shape, so keep them from being culled early
-	custom_aabb = get_aabb().grow(0.4)
+	# Wind bends blades past their rest shape, so keep them from being culled early. The
+	# GodotGrass blades can lie flat, so they may reach as far as they are tall.
+	custom_aabb = get_aabb().grow(maxf(0.4, max_height) if blade_shape != Shape.CURVED else 0.4)
 
 
 func add_blade(st: SurfaceTool, rng: RandomNumberGenerator) -> void:
@@ -102,8 +116,45 @@ func add_blade(st: SurfaceTool, rng: RandomNumberGenerator) -> void:
 			vert(st, b[1], b[3], 1.0, b[4], tint)
 
 
-func vert(st: SurfaceTool, pos: Vector3, normal: Vector3, u: float, v: float, tint: Color) -> void:
+## Half-width of a GodotGrass blade at each row, as a share of the base half-width (from
+## assets/grass/grass_high.obj in github.com/2Retr0/GodotGrass, MIT), root to tip
+const FLAT_PROFILE := [1.0, 0.95, 0.85, 0.6833, 0.4667, 0.0]
+
+
+## A flat blade standing at a random spot in the clump, facing +Z, with UV2 holding where its
+## root is so the shader can pivot it. The shader supplies all turn and bend.
+func add_flat_blade(st: SurfaceTool, rng: RandomNumberGenerator) -> void:
+	var root := Vector2.RIGHT.rotated(rng.randf() * TAU) * radius * sqrt(rng.randf())
+	var height := rng.randf_range(min_height, max_height)
+	var half_width := rng.randf_range(min_width, max_width) * 0.5
+	var tint := Color(rng.randf(), rng.randf(), 0.0)
+	var base := Vector3(root.x, 0.0, root.y)
+	var normal := Vector3(0.0, 0.0, 1.0)
+	if blade_shape == Shape.GODOT_LOW:
+		vert(st, base + Vector3(-half_width, 0.0, 0.0), normal, 0.0, 0.0, tint, root)
+		vert(st, base + Vector3(half_width, 0.0, 0.0), normal, 1.0, 0.0, tint, root)
+		vert(st, base + Vector3(0.0, height, 0.0), normal, 0.5, 1.0, tint, root)
+		return
+	var rows := FLAT_PROFILE.size()
+	for i in rows - 1:
+		var t0 := float(i) / (rows - 1)
+		var t1 := float(i + 1) / (rows - 1)
+		var w0: float = half_width * FLAT_PROFILE[i]
+		var w1: float = half_width * FLAT_PROFILE[i + 1]
+		vert(st, base + Vector3(-w0, height * t0, 0.0), normal, 0.0, t0, tint, root)
+		vert(st, base + Vector3(w0, height * t0, 0.0), normal, 1.0, t0, tint, root)
+		if i == rows - 2:
+			vert(st, base + Vector3(0.0, height * t1, 0.0), normal, 0.5, t1, tint, root)
+		else:
+			vert(st, base + Vector3(-w1, height * t1, 0.0), normal, 0.0, t1, tint, root)
+			vert(st, base + Vector3(-w1, height * t1, 0.0), normal, 0.0, t1, tint, root)
+			vert(st, base + Vector3(w0, height * t0, 0.0), normal, 1.0, t0, tint, root)
+			vert(st, base + Vector3(w1, height * t1, 0.0), normal, 1.0, t1, tint, root)
+
+
+func vert(st: SurfaceTool, pos: Vector3, normal: Vector3, u: float, v: float, tint: Color, root := Vector2.ZERO) -> void:
 	st.set_normal(normal)
 	st.set_uv(Vector2(u, v))
+	st.set_uv2(root)
 	st.set_color(tint)
 	st.add_vertex(pos)

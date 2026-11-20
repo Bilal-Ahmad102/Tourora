@@ -67,6 +67,10 @@ func _capture() -> void:
 	# Let the terrain, props and rocks build first
 	await get_tree().create_timer(1.0).timeout
 	var scene := get_tree().current_scene
+	# Grass fields that follow the player would paint the whole map with blades seen from above
+	var hidden := get_tree().get_nodes_in_group("hide_from_minimap")
+	for n in hidden:
+		n.hide()
 	var box := _bounds(scene)
 	var terrain := scene.get_node_or_null("Terrain")
 	if terrain and "walk_limit" in terrain:
@@ -95,6 +99,8 @@ func _capture() -> void:
 	add_child(view)
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
+	for n in hidden:
+		n.show()
 	var image := view.get_texture().get_image()
 	image.generate_mipmaps()
 	map_texture = ImageTexture.create_from_image(image)

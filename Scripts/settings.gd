@@ -21,6 +21,8 @@ var look_sensitivity := 1.0
 var fullscreen := false
 ## A key of QUALITY
 var quality := "high"
+## 0 to 1, how much of the full grass field is drawn on maps using GodotGrassField
+var grass_amount := 1.0
 
 
 func _ready() -> void:
@@ -71,12 +73,13 @@ func _from_account(user: Dictionary) -> void:
 
 
 func _to_dict() -> Dictionary:
-	return {"volume": volume, "look_sensitivity": look_sensitivity, "fullscreen": fullscreen, "quality": quality}
+	return {"volume": volume, "look_sensitivity": look_sensitivity, "fullscreen": fullscreen, "quality": quality, "grass_amount": grass_amount}
 
 
 func _from_dict(values: Dictionary) -> void:
 	volume = clampf(float(values.get("volume", volume)), 0.0, 1.0)
 	look_sensitivity = clampf(float(values.get("look_sensitivity", look_sensitivity)), 0.25, 2.0)
 	fullscreen = bool(values.get("fullscreen", fullscreen))
+	grass_amount = clampf(float(values.get("grass_amount", grass_amount)), 0.0, 1.0)
 	if QUALITY.has(values.get("quality")):
 		quality = values.quality

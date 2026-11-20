@@ -1,3 +1,7 @@
 [gd_scene format=3 uid="uid://bbro7lxc4vk0f"]
 
+[ext_resource type="Script" uid="uid://1gvcrfh4t2cp" path="res://Scripts/grass_test_area.gd" id="1_test"]
+
 [node name="Test_Area" type="Node3D" unique_id=1435237342]
+script = ExtResource("1_test")
+wind_strength = 0.8

@@ -11,6 +11,8 @@ var volume := HSlider.new()
 var volume_value := Style.label("", 18, false, 0.7)
 var look := HSlider.new()
 var look_value := Style.label("", 18, false, 0.7)
+var grass := HSlider.new()
+var grass_value := Style.label("", 18, false, 0.7)
 var fullscreen := Button.new()
 var quality_buttons := {}
 
@@ -35,6 +37,9 @@ func _ready() -> void:
 	_row(grid, "Volume", _with_value(volume, volume_value))
 	_slider(look, 0.25, 2.0, Settings.look_sensitivity, func(v): Settings.look_sensitivity = v)
 	_row(grid, "Look sensitivity", _with_value(look, look_value))
+
+	_slider(grass, 0.0, 1.0, Settings.grass_amount, func(v): Settings.grass_amount = v)
+	_row(grid, "Grass density", _with_value(grass, grass_value))
 
 	fullscreen.toggle_mode = true
 	fullscreen.button_pressed = Settings.fullscreen
@@ -123,4 +128,5 @@ func _row(grid: GridContainer, title: String, control: Control) -> void:
 func _refresh() -> void:
 	volume_value.text = "%d%%" % roundi(Settings.volume * 100)
 	look_value.text = "%.2fx" % Settings.look_sensitivity
+	grass_value.text = "%d%%" % roundi(Settings.grass_amount * 100)
 	fullscreen.text = "On" if Settings.fullscreen else "Off"

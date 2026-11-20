@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://Scripts/grass_clump.gd" id="grass_clump_script"]
 [ext_resource type="Script" path="res://Scripts/flower_clump.gd" id="flower_clump_script"]
 [ext_resource type="Shader" path="res://Materials/grass.gdshader" id="grass_shader"]
+[ext_resource type="Shader" uid="uid://b6gi1y8fqyaia" path="res://Materials/spatial_veg_grass_blade.gdshader" id="blade_shader"]
 [ext_resource type="Script" path="res://Scripts/babusar/top_props.gd" id="top_props"]
 [ext_resource type="Script" path="res://Scripts/babusar/rides.gd" id="rides"]
 [ext_resource type="PackedScene" path="res://Assets/Babusar/Models/plastic_monobloc_chair_01/plastic_monobloc_chair_01_1k.gltf" id="m_chair"]
@@ -235,21 +236,19 @@ shader_parameter/wet_reach = 16.0
 shader_parameter/wet_tint = Color(0.8, 1, 0.66, 1)
 
 [sub_resource type="ShaderMaterial" id="grass_mat"]
-shader = ExtResource("grass_shader")
+shader = ExtResource("blade_shader")
 shader_parameter/base_color = Color(0.14, 0.14, 0.05, 1)
 shader_parameter/tip_color = Color(0.6, 0.6, 0.24, 1)
 shader_parameter/dry_tip_color = Color(0.8, 0.72, 0.42, 1)
 shader_parameter/dry_amount = 0.45
 shader_parameter/dead_amount = 0.15
 shader_parameter/dead_color = Color(0.45, 0.37, 0.22, 1)
-shader_parameter/petal_color = Color(0.95, 0.95, 0.92, 1)
-shader_parameter/center_color = Color(0.95, 0.75, 0.2, 1)
 shader_parameter/fade_start = 20.0
 shader_parameter/fade_end = 30.0
 shader_parameter/wind_noise = SubResource("wind_noise_tex")
 shader_parameter/wind_direction = Vector2(1, 0.35)
 shader_parameter/wind_strength = 0.3
-shader_parameter/edge_thicken = 0.008
+shader_parameter/distance_widen = 0.0
 
 [sub_resource type="ShaderMaterial" id="buttercup_mat"]
 shader = ExtResource("grass_shader")
@@ -287,13 +286,14 @@ shader_parameter/edge_thicken = 0.008
 
 [sub_resource type="ArrayMesh" id="grass_clump"]
 script = ExtResource("grass_clump_script")
+blade_shape = 1
 blades = 10
 segments = 3
 radius = 0.16
 min_height = 0.1
 max_height = 0.28
-min_width = 0.012
-max_width = 0.022
+min_width = 0.018
+max_width = 0.033
 max_lean = 0.1
 material = SubResource("grass_mat")
 
