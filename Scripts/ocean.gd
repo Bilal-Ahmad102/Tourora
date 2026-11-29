@@ -64,6 +64,6 @@ func _add_horizon_ring() -> void:
 	var ring := MeshInstance3D.new()
 	ring.name = "HorizonRing"
 	ring.mesh = st.commit()
-	ring.material_override = WATER_MAT
+	ring.material_override = material_override  # the ocean's, or the lake's on Deosai
 	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(ring)

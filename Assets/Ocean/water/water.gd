@@ -108,6 +108,9 @@ func _update_scales_uniform() -> void:
 	# No global shader parameter for arrays :(
 	WATER_MAT.set_shader_parameter(&'map_scales', map_scales)
 	SPRAY_MAT.set_shader_parameter(&'map_scales', map_scales)
+	# Tourora: also a material of this node's own, such as the Deosai lake's
+	if material_override is ShaderMaterial and material_override != WATER_MAT:
+		material_override.set_shader_parameter(&'map_scales', map_scales)
 
 func _update_water(delta : float) -> void:
 	if wave_generator == null: _setup_wave_generator()
