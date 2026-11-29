@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://Scripts/LoginScreen.gd" id="1_login"]
 [ext_resource type="StyleBoxFlat" path="res://Materials/panel_dark_rounded.tres" id="2_panel"]
 [ext_resource type="StyleBoxFlat" path="res://Materials/field_dark_rounded.tres" id="3_field"]
 [ext_resource type="StyleBoxFlat" path="res://Materials/field_dark_rounded_focus.tres" id="4_field_focus"]
 [ext_resource type="StyleBoxFlat" path="res://Materials/field_dark_rounded_hover.tres" id="5_field_hover"]
+[ext_resource type="Texture2D" uid="uid://bfyw32sm1jtx4" path="res://Assets/UI/menu_background.jpg" id="6_background"]
 
 [node name="LoginScreen" type="Control" node_paths=PackedStringArray("email_label", "email_field", "password_label", "password_field", "confirm_password_label", "confirm_password_field", "display_name_label", "display_name_field", "status_label", "submit_button", "toggle_mode_button")]
 layout_mode = 3
@@ -26,6 +27,18 @@ display_name_field = NodePath("PanelContainer/Form/DisplayNameField")
 status_label = NodePath("PanelContainer/Form/StatusLabel")
 submit_button = NodePath("PanelContainer/Form/SubmitButton")
 toggle_mode_button = NodePath("PanelContainer/Form/ToggleModeButton")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_background")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Dim" type="ColorRect" parent="."]
 layout_mode = 1

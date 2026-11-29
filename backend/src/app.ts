@@ -2,6 +2,7 @@ import express, { Express } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { authRouter } from "./modules/auth/auth.routes";
+import { weatherRouter } from "./modules/weather/weather.routes";
 import { errorHandler } from "./middleware/errorHandler";
 
 export function createApp(): Express {
@@ -13,6 +14,7 @@ export function createApp(): Express {
 
   app.get("/health", (_req, res) => res.status(200).json({ status: "ok" }));
   app.use("/auth", authRouter);
+  app.use("/weather", weatherRouter);
 
   app.use(errorHandler);
 

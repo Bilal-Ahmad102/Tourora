@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Props/rocks/rock_09/rock_09.gltf" id="1_rock"]
+
+[node name="Rock" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_rock")]
+scale = Vector3(7.143, 7.143, 7.143)

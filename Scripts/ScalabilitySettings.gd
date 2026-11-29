@@ -2,6 +2,6 @@ extends Resource
 
 class_name ScalabilitySettings
 
-@export var low: Settings = null
-@export var normal: Settings = null
-@export var high: Settings = null
+@export var low: QualityTier = null
+@export var normal: QualityTier = null
+@export var high: QualityTier = null

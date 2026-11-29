@@ -1,0 +1,4 @@
+Reviewed-Content-Hash: Scenes/babusar_top.tscn 306b58564466c8112a69d99edb455e37510f61a6
+Reviewed-Content-Hash: Scenes/lighthouse_point.tscn 691087f61df1b753c8d88bdfa9ad032f0a680d75
+Reviewed-Content-Hash: Scenes/bistro.tscn 73695ec28606b4e15f03a4634dbc7c3163c30e6a
+Reviewed-Content-Hash: Scripts/ambient_audio.gd 2d6405527c81f8b3f90fc86e67a9e922bdaf0455

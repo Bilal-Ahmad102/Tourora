@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Props/rocks/namaqualand_boulder_02/namaqualand_boulder_02.gltf" id="1_rock"]
+
+[node name="Rock" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_rock")]
+scale = Vector3(0.395, 0.395, 0.395)

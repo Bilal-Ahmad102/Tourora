@@ -2,6 +2,9 @@ extends Control
 
 class_name LoginScreen
 
+## Scene opened once the player is logged in
+const DESTINATION := "res://Scenes/MainMenu.tscn"
+
 @export var email_label: Label
 @export var email_field: LineEdit
 @export var password_label: Label
@@ -41,6 +44,7 @@ func _ready() -> void:
 
 func _on_session_restored(_user: Dictionary) -> void:
 	_close_modal()
+	get_tree().change_scene_to_file(DESTINATION)
 
 
 func _on_session_restore_failed() -> void:
@@ -68,6 +72,7 @@ func _on_submit_pressed() -> void:
 
 func _on_login_succeeded(_user: Dictionary) -> void:
 	_close_modal()
+	get_tree().change_scene_to_file(DESTINATION)
 
 
 func _on_login_failed(code: String, message: String) -> void:

@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://d01lbb5vwe3r6"
+path="res://.godot/imported/spectrum_modulate.glsl-a675f32c53276a1796301a63d38b453a.res"
+
+[deps]
+
+source_file="res://Assets/Ocean/shaders/compute/spectrum_modulate.glsl"
+dest_files=["res://.godot/imported/spectrum_modulate.glsl-a675f32c53276a1796301a63d38b453a.res"]
+
+[params]
+

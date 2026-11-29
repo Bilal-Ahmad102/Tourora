@@ -1,0 +1,18 @@
+All sounds by Joseph SARDIN, BigSoundBank / LaSonotheque (https://bigsoundbank.com), CC0 public domain.
+The looping files were trimmed with a 3 second crossfade so they loop without a seam.
+
+ocean_cliff.ogg  - Cliff #1 (2570)
+wind_grass.ogg   - Wind in tall grass (0908)
+wind_strong.ogg  - Strong wind #1 (0146)
+rain.ogg         - Rain on puddle (1290)
+thunder_1.ogg    - Thunder (2718)
+thunder_2.ogg    - Thunder #2 (3113)
+thunder_3.ogg    - Thunder #3 (3114)
+thunder_4.ogg    - Thunder #4 (3115)
+birds.ogg        - Countryside (0097)
+night.ogg        - Campaign at night #4 (1880)
+gulls.ogg        - Sea waves with tern calls (0267)
+whoosh.ogg       - Whoosh #4 (1796)
+
+stream.ogg       - Mountain stream #1 (2754), by Pierre SIBANARCO, BigSoundBank, CC0.
+                   A 90 s cut with the next 3 s crossfaded into its start, so it loops without a seam.
