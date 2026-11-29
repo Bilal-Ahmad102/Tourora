@@ -16,3 +16,7 @@ whoosh.ogg       - Whoosh #4 (1796)
 
 stream.ogg       - Mountain stream #1 (2754), by Pierre SIBANARCO, BigSoundBank, CC0.
                    A 90 s cut with the next 3 s crossfaded into its start, so it loops without a seam.
+
+thunder_storm_1.ogg and thunder_storm_2.ogg are the two thunderclaps of "Heavy_Thunderstorm_with_Rain.wav"
+by Audeption (https://freesound.org/people/Audeption/sounds/698811/), CC0 public domain, cut at 6 s
+with short fades and leveled to the other thunder files.

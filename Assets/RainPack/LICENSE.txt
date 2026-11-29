@@ -1,0 +1,4 @@
+rain-particles.gdshader is from the "Godot Rainy Weather Shader Pack" by GameIdea Studio
+(https://gameidea-studio.itch.io/godot-rainy-weather-shader-pack), a paid asset.
+License: use in commercial or non-commercial projects is allowed without credit.
+Redistributing the asset, original or modified, is NOT allowed. Keep this repository private.

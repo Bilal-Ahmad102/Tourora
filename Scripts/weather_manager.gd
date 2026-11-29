@@ -3,6 +3,7 @@ extends Node3D
 
 ## Seconds to blend from one weather to the next
 const BLEND_TIME = 4.0
+const RAIN_SHADER := preload("res://Assets/RainPack/rain-particles.gdshader")
 
 ## cumulus/cirrus: cloud coverage, fog: fog density, sun: sun light energy, wind: wind speed,
 ## sky: sky dome brightness (also the ambient light), clouds: cloud brightness,
@@ -54,14 +55,17 @@ var live_request := HTTPRequest.new()
 
 
 func _ready() -> void:
-	# Thin, short, fast streaks, many of them: heavy rain without sticks
-	rain = _make_particles(8000, 0.8, Vector3(15, 2, 15), 26.0, 32.0, 0.0, Vector3(0, -9.8, 0),
-		QuadMesh.new(), Vector2(0.01, 0.3), Color(0.7, 0.8, 1.0, 0.4), BaseMaterial3D.BILLBOARD_FIXED_Y)
-	# Drops right at the camera would be fat as fingers, so they fade in over 1 to 3 m
-	var rain_material: BaseMaterial3D = rain.draw_pass_1.material
-	rain_material.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
-	rain_material.distance_fade_min_distance = 1.0
-	rain_material.distance_fade_max_distance = 3.0
+	# GameIdea Studio's refractive drops (Assets/RainPack), with its demo's size, speed, spread and
+	# density per square meter. Lifetime is cut to 0.6 s because the drops start 10 m above the camera
+	# here, not 50 m as in the demo, so they die just below it instead of deep underground.
+	rain = _make_particles(2000, 0.6, Vector3(22, 1, 22), 20.0, 30.0, 21.0, Vector3(0, -25, 0),
+		QuadMesh.new(), Vector2(0.12, 1.0), Color.WHITE, BaseMaterial3D.BILLBOARD_DISABLED)
+	var drops := ShaderMaterial.new()
+	drops.shader = RAIN_SHADER  # billboards itself around Y
+	drops.set_shader_parameter("edge_softness", 1.0)
+	drops.set_shader_parameter("backlight_intensity", 3.0)
+	rain.draw_pass_1.material = drops
+	rain.draw_pass_1.flip_faces = true
 	snow = _make_particles(12000, 8.0, Vector3(20, 5, 20), 1.0, 2.0, 20.0, Vector3.ZERO,
 		QuadMesh.new(), Vector2(0.025, 0.025), Color(1, 1, 1, 0.9), BaseMaterial3D.BILLBOARD_ENABLED)
 	# Soft round flakes instead of squares

@@ -45,11 +45,10 @@ const LAYERS = {
 	"night": ["night.ogg", -4.0],
 	"water": ["stream.ogg", 0.0],
 }
+## The two thunderclaps of Audeption's "Heavy thunderstorm with rain" (Freesound 698811, CC0)
 const THUNDER = [
-	preload("res://Assets/Audio/thunder_1.ogg"),
-	preload("res://Assets/Audio/thunder_2.ogg"),
-	preload("res://Assets/Audio/thunder_3.ogg"),
-	preload("res://Assets/Audio/thunder_4.ogg"),
+	preload("res://Assets/Audio/thunder_storm_1.ogg"),
+	preload("res://Assets/Audio/thunder_storm_2.ogg"),
 ]
 
 var players := {}
