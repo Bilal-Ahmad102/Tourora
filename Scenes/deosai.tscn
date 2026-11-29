@@ -334,6 +334,8 @@ shader = ExtResource("lake_shader")
 shader_parameter/roughness = 0.5
 shader_parameter/deep_color = Color(0.03, 0.08, 0.14, 1)
 shader_parameter/shore_noise = SubResource("shore_noise")
+shader_parameter/foam_depth = 0.1
+shader_parameter/lap_frequency = 50.0
 
 [sub_resource type="Resource" id="lake_cascade_chop"]
 script = ExtResource("lake_cascade")

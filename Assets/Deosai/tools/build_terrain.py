@@ -102,13 +102,22 @@ def main():
     # Lake: the bed shelves down from the shore. The source data blurs the shore into a bank a
     # few meters high, so the last 50 m of ground eases down to just above the water.
     bank = base + 0.3 + shore_d * 0.02
-    H = np.where(~inside, bank + (np.maximum(H, bank) - bank) * bt.smoothstep(0.0, 50.0, shore_d), H)
-    H = np.where(inside, base - np.clip(0.4 + shore_d * 0.08, 0.4, 8.0), H)
+    land = bank + (np.maximum(H, bank) - bank) * bt.smoothstep(0.0, 50.0, shore_d)
+    bed = base - np.clip(0.4 + shore_d * 0.08, 0.4, 8.0)
+    # Near the shore, one continuous beach slope through the water line instead of the bank and bed
+    # meeting in a 0.7 m step on the OSM outline, which drew the waterline as that outline's
+    # straight segments and corners, stair-stepped by the 2 m grid. Noise moves the line up to
+    # 2 m either way so it wanders like a real shore.
+    shore_sd = np.where(inside, -shore_d, shore_d) + bt.fbm(X, Z, [(18.0, 0.7), (6.0, 0.3)], 31) * 2.0
+    beach = base + shore_sd * 0.08
+    H = bt.smoothstep(4.0, 12.0, shore_d) * (np.where(inside, bed, land) - beach) + beach
+    wet = shore_sd < 0.0
     near_elev = H
     snow, rock = bt.snow_and_rock(H, H, NEAR, X, Z)
-    rock *= ~inside
+    rock *= ~wet
     dirt_d = np.minimum(track_d, np.maximum(road_d - ROAD_GRAVEL, 0.0))
-    water_d = np.where(inside, 0.0, np.minimum(shore_d, 25.5))
+    # Distance from the wandering waterline, so grass and the wet bank follow it, not the outline
+    water_d = np.clip(shore_sd, 0.0, 25.5)
     for line, w in feats["water_lines"]:
         pts = bt.resample(line, 1.0)
         if np.any(np.max(np.abs(pts), axis=1) < 1100):
