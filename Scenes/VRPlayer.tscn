@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/VRPlayer.gd" id="1_vrp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vrp"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_hand"]
+size = Vector3(0.08, 0.06, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_laser"]
+size = Vector3(0.004, 0.004, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_laser"]
+shading_mode = 0
+albedo_color = Color(0.4, 0.8, 1, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_menu"]
+size = Vector2(0.48, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_menu"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_menu"]
+size = Vector3(0.48, 0.4, 0.01)
+
+[node name="VRPlayer" type="CharacterBody3D"]
+script = ExtResource("1_vrp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_vrp")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="LeftHand" type="XRController3D" parent="XROrigin3D"]
+tracker = &"left_hand"
+
+[node name="HandMesh" type="MeshInstance3D" parent="XROrigin3D/LeftHand"]
+mesh = SubResource("BoxMesh_hand")
+
+[node name="RightHand" type="XRController3D" parent="XROrigin3D"]
+tracker = &"right_hand"
+
+[node name="HandMesh" type="MeshInstance3D" parent="XROrigin3D/RightHand"]
+mesh = SubResource("BoxMesh_hand")
+
+[node name="Pointer" type="RayCast3D" parent="XROrigin3D/RightHand"]
+enabled = false
+target_position = Vector3(0, 0, -3)
+collision_mask = 524288
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Laser" type="MeshInstance3D" parent="XROrigin3D/RightHand/Pointer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_laser")
+surface_material_override/0 = SubResource("StandardMaterial3D_laser")
+
+[node name="Menu" type="Node3D" parent="XROrigin3D"]
+visible = false
+
+[node name="SubViewport" type="SubViewport" parent="XROrigin3D/Menu"]
+disable_3d = true
+transparent_bg = true
+gui_embed_subwindows = true
+size = Vector2i(480, 400)
+render_target_update_mode = 0
+
+[node name="Screen" type="MeshInstance3D" parent="XROrigin3D/Menu"]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_menu")
+surface_material_override/0 = SubResource("StandardMaterial3D_menu")
+
+[node name="Area3D" type="Area3D" parent="XROrigin3D/Menu"]
+collision_layer = 524288
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XROrigin3D/Menu/Area3D"]
+shape = SubResource("BoxShape3D_menu")

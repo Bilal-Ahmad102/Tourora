@@ -16,7 +16,9 @@ Key design points worth knowing before touching this code:
 - Sessions are **not** stateless JWT-only: each login/refresh creates a row in the `Session` table (`backend/prisma/schema.prisma`) storing only a sha256 hash of the refresh token, never the raw value.
 - Refresh tokens rotate on every use (`backend/src/modules/auth/session.service.ts`) — presenting an already-used (revoked) refresh token is treated as a compromise signal and revokes every session for that user, not just the one token.
 - An expired access token returns `401 { "error": "TOKEN_EXPIRED" }` specifically (distinct from `TOKEN_INVALID`) so a client knows to call `/auth/refresh` rather than immediately bouncing to login.
-- Commands: `cd backend && npm run dev` (server), `npm test` (vitest + supertest integration tests against a real Postgres via `docker compose up -d`), `npx prisma migrate dev` (schema changes), `npm run seed` (creates `admin@example.com` / `user@example.com` dev accounts).
+- Commands: `cd backend && npm run dev` (server), `npm test` (vitest + supertest integration tests against a real Postgres via `docker compose up -d`), `npx prisma migrate dev` (schema changes), `npm run seed` (creates `admin@example.com` / `user@example.com` dev accounts), `npm run build` (tsc to `dist/`).
+- Single test: `npx vitest run tests/auth.integration.test.ts -t "<test name>"`. Copy `.env.example` to `.env` first.
+- The Godot client reaches the API through `AuthManager.BASE_URL` (hardcoded to `http://localhost:4000` in `Scripts/AuthManager.gd`). If you change the backend port, change it there too.
 
 ## Running the project
 
@@ -66,10 +68,17 @@ Impact loudness is derived from `_integrate_forces` contact impulse relative to 
 ### Player character
 The player is the third-party `Godot-Human-For-Scale/Human-For-Scale.tscn` addon (drag-and-drop character controller, first/third person, sprint/jump/noclip/flashlight/physics-gun) — it is not custom code in this repo; see `Godot-Human-For-Scale/README.md` for its controls. Don't modify it in place for project-specific behavior; prefer composing around it.
 
+### VR mode (`VRPlayer`)
+`Scenes/VRPlayer.tscn` + `Scripts/VRPlayer.gd` is an OpenXR rig (XROrigin3D, camera, two controllers) instanced next to `Human-For-Scale` in `MainScene.tscn`. OpenXR is enabled in `project.godot` (`[xr]`). If no runtime is running, the rig frees itself on `_ready`. When a runtime is present, it waits for an `AuthManager` login or session restore, because the 2D login modal can't be seen in a headset. It then frees the desktop player, sets `use_xr`, and replaces FSR2 with bilinear scaling. Movement: left stick walks relative to the head, right stick snap-turns, and arrow keys stand in for the stick on simulated runtimes.
+
+In VR the `UI` node is reparented into a SubViewport on a 3D panel. The left menu or B/Y button toggles the panel. A laser on the right hand turns its hit point into mouse events pushed into that SubViewport, and the trigger clicks. Because of this move, `UIController` targets `main_viewport` (the root) and never `get_viewport()`, and it skips 3D scaling changes while `use_xr` is on. Logging out or a session expiring turns `use_xr` off so the 2D login screen shows on the desktop window, and logging in again re-enters VR.
+
 ### Auth UI (`AuthManager` + `LoginScreen`)
 `Scripts/AuthManager.gd` is the project's first autoload singleton (registered in `project.godot`) — the only code that talks to the `backend/` API or touches local session state. It owns the access/refresh tokens, the current user dict, an `HTTPRequest` + `Timer` pair (both `PROCESS_MODE_ALWAYS` so they keep working while the game is paused), and persists only the refresh token (never the access token or password) to `user://session.cfg` via `ConfigFile`. Refresh tokens rotate on every use, mirroring the backend's session design — `AuthManager` overwrites its stored token with the rotated value from every `/auth/refresh` response.
 
 `Scenes/LoginScreen.tscn` + `Scripts/LoginScreen.gd` is a modal gate instanced as a sibling of `UI` in `MainScene.tscn`. It drives itself purely off `AuthManager` signals (`session_restored`, `login_succeeded`, `session_expired`, etc.) and blocks the game via `get_tree().paused = true` — since no other node in the project overrides `process_mode`, pausing alone freezes the player controller and `UIController` by inheritance, with no changes needed to either. It sets `Input.mouse_mode = MOUSE_MODE_VISIBLE` on open but deliberately does **not** restore it on close — the Human-For-Scale controller re-captures the mouse on its own next unpaused tick, which is how the modal coexists with that addon without editing it. On launch it attempts a silent `/auth/refresh` before showing the login form, so a returning player skips straight past it.
+
+The modal's dark rounded look comes from shared `StyleBox` resources in `Materials/` (`panel_dark_rounded.tres`, `field_dark_rounded{,_hover,_focus}.tres`). Reuse them for new auth UI rather than styling inline. Each register-only field has a matching `*_label` export, and `_apply_mode()` toggles the label and the field together.
 
 `UIController.gd` has a small `account_label`/`logout_button` pair wired to the same `AuthManager` signals, proving the round-trip end-to-end in the existing HUD rather than just closing the modal.
 

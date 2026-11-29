@@ -46,6 +46,8 @@ var draw_calls
 var memory
 var vram
 
+# The game viewport, not get_viewport(): in VR this node is moved into a SubViewport panel.
+@onready var main_viewport: Viewport = get_tree().root
 @onready var sun_orig_res = ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/size")
 @onready var sun_shadow_bits = ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/16_bits")
 
@@ -56,7 +58,7 @@ func _ready():
 	_on_quality_selected(1)
 	_on_time_selected(2)
 	
-	get_viewport().connect("size_changed", _on_viewport_resize)
+	main_viewport.connect("size_changed", _on_viewport_resize)
 
 	if !enable_profiler:
 		for control in profiler:
@@ -84,18 +86,20 @@ func _process(delta):
 	pass
 
 func _on_viewport_resize():
+	if main_viewport.use_xr:
+		return
 	if renderTargetVertical == 0.0:
-		RenderingServer.viewport_set_scaling_3d_scale(get_viewport().get_viewport_rid(), 1)
+		RenderingServer.viewport_set_scaling_3d_scale(main_viewport.get_viewport_rid(), 1)
 		return
 	
-	RenderingServer.viewport_set_scaling_3d_scale(get_viewport().get_viewport_rid(), renderTargetVertical/float(get_resolution_actual()))
+	RenderingServer.viewport_set_scaling_3d_scale(main_viewport.get_viewport_rid(), renderTargetVertical/float(get_resolution_actual()))
 
 func get_resolution_actual():
 	var yToUse
 	var project_width = float(ProjectSettings.get_setting("display/window/size/viewport_width"))
 	var project_height = float(ProjectSettings.get_setting("display/window/size/viewport_height"))
-	var viewport_width = float(get_viewport().size.x)
-	var viewport_height = float(get_viewport().size.y)
+	var viewport_width = float(main_viewport.size.x)
+	var viewport_height = float(main_viewport.size.y)
 	if viewport_width/viewport_height < project_width/project_height:
 		yToUse = (viewport_width/project_width) * project_height
 	else:
@@ -176,9 +180,10 @@ func apply_settings(settings):
 	environment.environment.ssao_enabled = settings.ssao
 	environment.environment.ssil_enabled = settings.ssil
 	environment.environment.sdfgi_enabled = settings.sdfgi
-	RenderingServer.viewport_set_msaa_3d(get_viewport().get_viewport_rid(), settings.msaa)
-	RenderingServer.viewport_set_screen_space_aa(get_viewport().get_viewport_rid(), settings.fxaa)
-	RenderingServer.viewport_set_scaling_3d_mode(get_viewport().get_viewport_rid(), settings.scaling)
+	RenderingServer.viewport_set_msaa_3d(main_viewport.get_viewport_rid(), settings.msaa)
+	RenderingServer.viewport_set_screen_space_aa(main_viewport.get_viewport_rid(), settings.fxaa)
+	if !main_viewport.use_xr:
+		RenderingServer.viewport_set_scaling_3d_mode(main_viewport.get_viewport_rid(), settings.scaling)
 	for light in scalable_night_lights.get_children():
 		if light is Light3D:
 			light.shadow_enabled = settings.night_shadows
