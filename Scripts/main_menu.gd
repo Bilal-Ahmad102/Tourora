@@ -5,16 +5,19 @@ extends Control
 
 const Style = preload("res://Scripts/ui/menu_style.gd")
 const SettingsPanel = preload("res://Scripts/ui/settings_panel.gd")
+const AnalyticsReport = preload("res://Scripts/ui/analytics_report.gd")
+## id is the destination id the analytics backend knows (backend/src/config/constants.ts)
 const MAPS = [
-	{"name": "Lighthouse Point", "scene": "res://Scenes/lighthouse_point.tscn", "picture": "res://Assets/UI/menu_background.jpg"},
-	{"name": "Bistro", "scene": "res://Scenes/bistro.tscn", "picture": "res://Assets/UI/map_bistro.jpg"},
-	{"name": "Babusar Top", "scene": "res://Scenes/babusar_top.tscn", "picture": "res://Assets/UI/map_babusar.jpg"},
-	{"name": "Deosai", "scene": "res://Scenes/deosai.tscn", "picture": "res://Assets/UI/map_deosai.jpg"},
+	{"id": "lighthouse_point", "name": "Lighthouse Point", "scene": "res://Scenes/lighthouse_point.tscn", "picture": "res://Assets/UI/menu_background.jpg"},
+	{"id": "bistro", "name": "Bistro", "scene": "res://Scenes/bistro.tscn", "picture": "res://Assets/UI/map_bistro.jpg"},
+	{"id": "babusar_top", "name": "Babusar Top", "scene": "res://Scenes/babusar_top.tscn", "picture": "res://Assets/UI/map_babusar.jpg"},
+	{"id": "deosai", "name": "Deosai", "scene": "res://Scenes/deosai.tscn", "picture": "res://Assets/UI/map_deosai.jpg"},
 ]
 const LOGIN = "res://Main.tscn"
 
 var buttons := VBoxContainer.new()
 var settings := SettingsPanel.new()
+var report := AnalyticsReport.new()
 var picker := VBoxContainer.new()
 var cards := HBoxContainer.new()
 var play: Button
@@ -60,11 +63,15 @@ func _ready() -> void:
 	play = Style.button("Play", _on_play)
 	buttons.add_child(play)
 	buttons.add_child(Style.button("Settings", _open_settings))
-	buttons.add_child(Style.button("Log out", _on_log_out))
+	if AuthManager.current_user.get("role") == "ADMIN":
+		buttons.add_child(Style.button("Analytics", _open_report))
+	buttons.add_child(Style.button("Log out" if AuthManager.is_logged_in() else "Sign in", _on_log_out))
 	buttons.add_child(Style.button("Quit", get_tree().quit))
 
 	add_child(settings)
 	settings.closed.connect(_close_settings)
+	add_child(report)
+	report.closed.connect(_close_settings)
 
 	picker.set_anchors_preset(PRESET_CENTER)
 	picker.grow_horizontal = GROW_DIRECTION_BOTH
@@ -78,7 +85,8 @@ func _ready() -> void:
 		var card := Button.new()
 		card.custom_minimum_size = Vector2(256, 176)
 		Style.style_button(card)
-		card.pressed.connect(_load_map.bind(map.scene, card))
+		card.name = map.id
+		card.pressed.connect(_load_map.bind(map, card))
 		var content := VBoxContainer.new()
 		content.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 		content.offset_left = 14
@@ -97,7 +105,17 @@ func _ready() -> void:
 		var title := Style.label(map.name, 22, true)
 		title.mouse_filter = MOUSE_FILTER_IGNORE
 		content.add_child(title)
+		# Shown on the top recommendation (FR6.3)
+		var badge := Style.label("Recommended", 15, true)
+		badge.add_theme_color_override("font_color", Style.ACCENT)
+		badge.position = Vector2(22, 20)
+		badge.mouse_filter = MOUSE_FILTER_IGNORE
+		badge.hide()
+		card.add_child(badge)
 		cards.add_child(card)
+	Analytics.recommendations_changed.connect(_order_cards)
+	_order_cards()
+	Analytics.fetch_recommendations()
 	var back := Style.button("Back", _close_picker)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	back.custom_minimum_size.x = 160
@@ -111,6 +129,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if settings.visible:
 		settings.close()
+	elif report.visible:
+		report.close()
 	elif picker.visible:
 		_close_picker()
 	else:
@@ -121,6 +141,11 @@ func _unhandled_input(event: InputEvent) -> void:
 func _open_settings() -> void:
 	buttons.get_parent().hide()
 	settings.open()
+
+
+func _open_report() -> void:
+	buttons.get_parent().hide()
+	report.open()
 
 
 func _close_settings() -> void:
@@ -140,7 +165,19 @@ func _close_picker() -> void:
 	play.grab_focus()
 
 
-func _load_map(scene: String, card: Button) -> void:
+## Puts the cards in the user's recommendation order and marks the first one.
+func _order_cards() -> void:
+	for i in Analytics.recommended.size():
+		var card := cards.get_node_or_null(NodePath(Analytics.recommended[i]))
+		if card:
+			cards.move_child(card, i)
+	for card in cards.get_children():
+		card.get_child(1).visible = not Analytics.recommended.is_empty() and card.name == Analytics.recommended[0]
+
+
+func _load_map(map: Dictionary, card: Button) -> void:
+	var scene: String = map.scene
+	Analytics.start_session(map.id)
 	card.get_child(0).get_child(1).text = "Loading..."
 	for c in cards.get_children():
 		c.disabled = true

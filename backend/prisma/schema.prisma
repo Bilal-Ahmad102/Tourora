@@ -13,15 +13,17 @@ enum Role {
 }
 
 model User {
-  id           String    @id @default(uuid())
-  email        String    @unique
-  passwordHash String
-  role         Role      @default(USER)
-  displayName  String?
-  preferences  Json      @default("{}")
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
-  sessions     Session[]
+  id            String            @id @default(uuid())
+  email         String            @unique
+  passwordHash  String
+  role          Role              @default(USER)
+  displayName   String?
+  preferences   Json              @default("{}")
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  sessions      Session[]
+  analyticsLogs AnalyticsLog[]
+  likes         DestinationLike[]
 
   @@map("users")
 }
@@ -45,4 +47,35 @@ model Session {
 
   @@index([userId])
   @@map("sessions")
+}
+
+// One row per finished tour (Module 11, analytics_logs). Sessions under
+// 10 seconds are never stored.
+model AnalyticsLog {
+  id               String   @id @default(uuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  destinationId    String
+  // Whether the user liked the destination when the session ended
+  liked            Boolean  @default(false)
+  timeSpentSeconds Int
+  visitedPois      String[] @default([])
+  navigationMode   String
+  device           String
+  createdAt        DateTime @default(now())
+
+  @@index([destinationId])
+  @@index([userId])
+  @@map("analytics_logs")
+}
+
+// One like per user per destination (FR1.7, FR6.2)
+model DestinationLike {
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  destinationId String
+  createdAt     DateTime @default(now())
+
+  @@id([userId, destinationId])
+  @@map("destination_likes")
 }

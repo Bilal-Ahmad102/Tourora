@@ -14,6 +14,8 @@ var root := Control.new()
 var card := PanelContainer.new()
 var settings := SettingsPanel.new()
 var resume: Button
+## Likes the map being toured (FR1.7). Hidden for guests.
+var like: Button
 var previous_mouse_mode := Input.MOUSE_MODE_CAPTURED
 
 
@@ -39,8 +41,11 @@ func _ready() -> void:
 	resume = Style.button("Resume", close)
 	column.add_child(resume)
 	column.add_child(Style.button("Settings", _open_settings))
+	like = Style.button("Like", func(): Analytics.toggle_like(Analytics.destination))
+	column.add_child(like)
+	Analytics.like_changed.connect(func(_d, _l): _update_like())
 	column.add_child(Style.button("Main Menu", _to_main_menu))
-	column.add_child(Style.button("Quit", get_tree().quit))
+	column.add_child(Style.button("Quit", _quit))
 
 	root.add_child(settings)
 	settings.closed.connect(_close_settings)
@@ -66,6 +71,7 @@ func open() -> void:
 	sky.pause()
 	root.show()
 	card.show()
+	_update_like()
 	resume.grab_focus()
 
 
@@ -87,6 +93,17 @@ func _close_settings() -> void:
 	card.get_child(0).get_child(2).grab_focus()
 
 
+func _update_like() -> void:
+	like.visible = AuthManager.is_logged_in() and Analytics.destination != ""
+	like.text = tr("Liked") + "  ♥" if Analytics.is_liked(Analytics.destination) else tr("Like") + "  ♡"
+
+
+func _quit() -> void:
+	Analytics.end_session(false)
+	get_tree().quit()
+
+
 func _to_main_menu() -> void:
+	Analytics.end_session()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(MAIN_MENU)
