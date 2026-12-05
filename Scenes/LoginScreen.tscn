@@ -7,7 +7,7 @@
 [ext_resource type="StyleBoxFlat" path="res://Materials/field_dark_rounded_hover.tres" id="5_field_hover"]
 [ext_resource type="Texture2D" uid="uid://bfyw32sm1jtx4" path="res://Assets/UI/menu_background.jpg" id="6_background"]
 
-[node name="LoginScreen" type="Control" node_paths=PackedStringArray("email_label", "email_field", "password_label", "password_field", "confirm_password_label", "confirm_password_field", "display_name_label", "display_name_field", "status_label", "submit_button", "toggle_mode_button")]
+[node name="LoginScreen" type="Control" node_paths=PackedStringArray("email_label", "email_field", "password_label", "password_field", "confirm_password_label", "confirm_password_field", "display_name_label", "display_name_field", "status_label", "submit_button", "toggle_mode_button", "guest_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,6 +27,7 @@ display_name_field = NodePath("PanelContainer/Form/DisplayNameField")
 status_label = NodePath("PanelContainer/Form/StatusLabel")
 submit_button = NodePath("PanelContainer/Form/SubmitButton")
 toggle_mode_button = NodePath("PanelContainer/Form/ToggleModeButton")
+guest_button = NodePath("PanelContainer/Form/GuestButton")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
@@ -161,5 +162,14 @@ theme_override_colors/font_hover_color = Color(0.694118, 0.72549, 0.882353, 1)
 flat = true
 text = "Need an account? Register"
 
+[node name="GuestButton" type="Button" parent="PanelContainer/Form"]
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.560784, 0.6, 0.792157, 1)
+theme_override_colors/font_hover_color = Color(0.694118, 0.72549, 0.882353, 1)
+flat = true
+text = "Play as Guest"
+
 [connection signal="pressed" from="PanelContainer/Form/SubmitButton" to="." method="_on_submit_pressed"]
 [connection signal="pressed" from="PanelContainer/Form/ToggleModeButton" to="." method="_on_toggle_mode"]
+[connection signal="pressed" from="PanelContainer/Form/GuestButton" to="." method="_on_guest_pressed"]

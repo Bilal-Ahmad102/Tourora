@@ -16,6 +16,7 @@ const DESTINATION := "res://Scenes/MainMenu.tscn"
 @export var status_label: Label
 @export var submit_button: Button
 @export var toggle_mode_button: Button
+@export var guest_button: Button
 
 var _mode_is_register := false
 
@@ -112,6 +113,12 @@ func _on_logged_out() -> void:
 	_show_form()
 
 
+## Plays without an account. Live weather and synced settings need a login, so they stay off.
+func _on_guest_pressed() -> void:
+	_close_modal()
+	get_tree().change_scene_to_file(DESTINATION)
+
+
 func _on_toggle_mode() -> void:
 	_mode_is_register = !_mode_is_register
 	status_label.text = ""
@@ -144,6 +151,7 @@ func _close_modal() -> void:
 
 func _set_busy(busy: bool) -> void:
 	submit_button.disabled = busy
+	guest_button.disabled = busy
 	toggle_mode_button.disabled = busy
 
 
@@ -155,6 +163,7 @@ func _show_form() -> void:
 	password_field.visible = true
 	submit_button.visible = true
 	toggle_mode_button.visible = true
+	guest_button.visible = true
 	_apply_mode()
 
 
@@ -169,6 +178,7 @@ func _hide_form() -> void:
 	display_name_field.visible = false
 	submit_button.visible = false
 	toggle_mode_button.visible = false
+	guest_button.visible = false
 
 
 func _error_text_for(code: String, message: String) -> String:
