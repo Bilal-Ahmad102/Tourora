@@ -18,6 +18,9 @@ const FLY_BOOST = 6.0
 var flying := false
 ## Fly speed in m/s before the run boost. The mouse wheel changes it while flying.
 var fly_speed := FLY_SPEED
+## Half width of the walkable square on terrain maps (their walls), which flying also keeps to;
+## 0 on maps without one
+var fly_limit := 0.0
 
 
 func _ready() -> void:
@@ -87,6 +90,9 @@ func set_flying(enabled: bool) -> void:
 	flying = enabled
 	collision.disabled = enabled
 	velocity = Vector3.ZERO
+	# Past the walls there's no map, no ground collision and no detailed terrain to fly over
+	var terrain := get_tree().current_scene.get_node_or_null("Terrain")
+	fly_limit = terrain.walk_limit if terrain and "walk_limit" in terrain else 0.0
 
 
 func handle_flying(delta: float) -> void:
@@ -101,6 +107,9 @@ func handle_flying(delta: float) -> void:
 	if flat.length() > 0.1:
 		model.global_rotation.y = lerp_angle(model.global_rotation.y, atan2(flat.x, flat.z), TURN_SPEED * delta)
 	global_position += velocity * delta
+	if fly_limit > 0.0:
+		global_position.x = clampf(global_position.x, -fly_limit, fly_limit)
+		global_position.z = clampf(global_position.z, -fly_limit, fly_limit)
 
 
 func handle_movements(delta:float) -> void:

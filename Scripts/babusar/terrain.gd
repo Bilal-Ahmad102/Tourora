@@ -101,6 +101,12 @@ func _process(_delta: float) -> void:
 		mat.set_shader_parameter("view_origin", camera.global_position)
 
 
+## True where the near grid has data. Outside it, height_at, cover_at and ground_at repeat the edge.
+func on_near_grid(x: float, z: float) -> bool:
+	var half := near_spacing * (res - 1) * 0.5
+	return absf(x) <= half and absf(z) <= half
+
+
 ## Ground height at a point on the near grid, bilinear like the shader
 func height_at(x: float, z: float) -> float:
 	var half := near_spacing * (res - 1) * 0.5

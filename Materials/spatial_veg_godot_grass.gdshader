@@ -85,11 +85,17 @@ float terrain_height(vec2 xz) {
 		mix(fetch_height(c + ivec2(0, 1)), fetch_height(c + ivec2(1, 1)), f.x), f.y);
 }
 
-// Grass density of the terrain under a world position, 0 to 1
+// Meters over which grass fades out before the edge of the height data
+const float DATA_EDGE_FADE = 20.0;
+
+// Grass density of the terrain under a world position, 0 to 1. Zero past the edge of the height
+// data, where the clamped lookups would repeat the edge row and leave blades floating in the air.
 float terrain_grass(vec2 xz) {
 	float res = float(height_res);
-	vec2 uv = ((xz + height_spacing * (res - 1.0) * 0.5) / height_spacing + 0.5) / res;
-	return texture(near_splat_b, uv).b;
+	float half_size = height_spacing * (res - 1.0) * 0.5;
+	vec2 uv = ((xz + half_size) / height_spacing + 0.5) / res;
+	vec2 to_edge = half_size - abs(xz);
+	return texture(near_splat_b, uv).b * smoothstep(0.0, DATA_EDGE_FADE, min(to_edge.x, to_edge.y));
 }
 
 void vertex() {

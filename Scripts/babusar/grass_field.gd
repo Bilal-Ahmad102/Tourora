@@ -111,7 +111,10 @@ func _process(delta: float) -> void:
 		for x in range(c.x - r, c.x + r + 1):
 			var key := Vector2i(x, z)
 			var d := center.distance_to((Vector2(key) + Vector2(0.5, 0.5)) * patch_size)
-			if d < reach and not patches.has(key):
+			var corner := Vector2(key) * patch_size
+			# Past the near grid the terrain's heights and cover repeat its edge, so plants would float
+			var on_grid := terrain.on_near_grid(corner.x, corner.y) and terrain.on_near_grid(corner.x + patch_size, corner.y + patch_size)
+			if d < reach and on_grid and not patches.has(key):
 				wanted.append([d, key])
 	wanted.sort_custom(func(a, b): return a[0] < b[0])
 	for i in mini(patches_per_frame, wanted.size()):
