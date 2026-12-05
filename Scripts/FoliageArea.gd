@@ -53,7 +53,7 @@ func set_atten(phys_obj, audio, get_vol := false):
 		audio.volume_db = vol
 
 func _on_body_entered(body):
-	if body is RigidBody3D or CharacterBody3D:
+	if body is RigidBody3D or body is CharacterBody3D:
 		var rustle_sounds = rustle_sounds_loaded.instantiate()
 		get_tree().root.get_child(0).add_child(rustle_sounds)
 		
