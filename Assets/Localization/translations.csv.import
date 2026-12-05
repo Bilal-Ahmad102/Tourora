@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ca5mu5wnq2yo6"
+
+[deps]
+
+files=["res://Assets/Localization/translations.en.translation", "res://Assets/Localization/translations.fr.translation", "res://Assets/Localization/translations.es.translation", "res://Assets/Localization/translations.ja.translation", "res://Assets/Localization/translations.zh.translation"]
+
+source_file="res://Assets/Localization/translations.csv"
+dest_files=["res://Assets/Localization/translations.en.translation", "res://Assets/Localization/translations.fr.translation", "res://Assets/Localization/translations.es.translation", "res://Assets/Localization/translations.ja.translation", "res://Assets/Localization/translations.zh.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

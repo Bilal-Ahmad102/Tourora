@@ -1,0 +1,87 @@
+keys,en,fr,es,ja,zh
+Sign In,Sign In,Connexion,Iniciar sesión,サインイン,登录
+EMAIL,EMAIL,E-MAIL,CORREO ELECTRÓNICO,メールアドレス,电子邮箱
+PASSWORD,PASSWORD,MOT DE PASSE,CONTRASEÑA,パスワード,密码
+CONFIRM PASSWORD,CONFIRM PASSWORD,CONFIRMER LE MOT DE PASSE,CONFIRMAR CONTRASEÑA,パスワード（確認）,确认密码
+DISPLAY NAME (OPTIONAL),DISPLAY NAME (OPTIONAL),NOM AFFICHÉ (FACULTATIF),NOMBRE VISIBLE (OPCIONAL),表示名（任意）,显示名称（可选）
+Traveler,Traveler,Voyageur,Viajero,旅人,旅行者
+Log In,Log In,Se connecter,Entrar,ログイン,登录
+Register,Register,S'inscrire,Registrarse,登録,注册
+Need an account? Register,Need an account? Register,Pas de compte ? Inscrivez-vous,¿No tienes cuenta? Regístrate,アカウントがない場合は登録,还没有账号？注册
+Have an account? Log In,Have an account? Log In,Déjà un compte ? Connectez-vous,¿Ya tienes cuenta? Entra,アカウントをお持ちの場合はログイン,已有账号？登录
+Play as Guest,Play as Guest,Jouer en invité,Jugar como invitado,ゲストとしてプレイ,以游客身份游玩
+Checking session...,Checking session...,Vérification de la session...,Comprobando la sesión...,セッションを確認中...,正在检查会话...
+Password required,Password required,Mot de passe requis,Se requiere contraseña,パスワードを入力してください,请输入密码
+Passwords do not match,Passwords do not match,Les mots de passe ne correspondent pas,Las contraseñas no coinciden,パスワードが一致しません,两次输入的密码不一致
+Account created -- please log in.,Account created -- please log in.,Compte créé. Veuillez vous connecter.,Cuenta creada. Inicia sesión.,アカウントを作成しました。ログインしてください。,账号已创建，请登录。
+Cannot reach server. Is the backend running?,Cannot reach server. Is the backend running?,Impossible de joindre le serveur. Le backend est-il lancé ?,No se puede conectar con el servidor. ¿Está en marcha el backend?,サーバーに接続できません。バックエンドは起動していますか？,无法连接服务器。后端是否正在运行？
+Your session expired. Please log in again.,Your session expired. Please log in again.,Votre session a expiré. Veuillez vous reconnecter.,Tu sesión ha caducado. Vuelve a iniciar sesión.,セッションの有効期限が切れました。もう一度ログインしてください。,会话已过期，请重新登录。
+Session expired. Please log in again.,Session expired. Please log in again.,Session expirée. Veuillez vous reconnecter.,Sesión caducada. Vuelve a iniciar sesión.,セッションの有効期限が切れました。もう一度ログインしてください。,会话已过期，请重新登录。
+Incorrect email or password.,Incorrect email or password.,E-mail ou mot de passe incorrect.,Correo o contraseña incorrectos.,メールアドレスまたはパスワードが正しくありません。,邮箱或密码错误。
+An account with that email already exists.,An account with that email already exists.,Un compte existe déjà avec cet e-mail.,Ya existe una cuenta con ese correo.,このメールアドレスのアカウントは既に存在します。,该邮箱已注册账号。
+Please check your input.,Please check your input.,Veuillez vérifier votre saisie.,Revisa los datos introducidos.,入力内容を確認してください。,请检查您的输入。
+Something went wrong.,Something went wrong.,Une erreur s'est produite.,Algo salió mal.,問題が発生しました。,出现了问题。
+Play,Play,Jouer,Jugar,プレイ,开始游戏
+Settings,Settings,Paramètres,Ajustes,設定,设置
+Log out,Log out,Se déconnecter,Cerrar sesión,ログアウト,退出登录
+Sign in,Sign in,Se connecter,Iniciar sesión,サインイン,登录
+Quit,Quit,Quitter,Salir,終了,退出
+Choose a map,Choose a map,Choisissez une carte,Elige un mapa,マップを選択,选择地图
+Back,Back,Retour,Volver,戻る,返回
+Loading...,Loading...,Chargement...,Cargando...,読み込み中...,加载中...
+Paused,Paused,Pause,En pausa,一時停止中,已暂停
+Resume,Resume,Reprendre,Continuar,再開,继续
+Main Menu,Main Menu,Menu principal,Menú principal,メインメニュー,主菜单
+Volume,Volume,Volume,Volumen,音量,音量
+Look sensitivity,Look sensitivity,Sensibilité de la vue,Sensibilidad de la cámara,視点感度,视角灵敏度
+Grass density,Grass density,Densité de l'herbe,Densidad de la hierba,草の密度,草地密度
+Fullscreen,Fullscreen,Plein écran,Pantalla completa,フルスクリーン,全屏
+Graphics,Graphics,Graphismes,Gráficos,グラフィック,画质
+Language,Language,Langue,Idioma,言語,语言
+Auto,Auto,Auto,Automático,自動,自动
+Low,Low,Bas,Bajo,低,低
+Medium,Medium,Moyen,Medio,中,中
+High,High,Élevé,Alto,高,高
+On,On,Activé,Activado,オン,开
+Off,Off,Désactivé,Desactivado,オフ,关
+Grass amount changes the next time the map loads,Grass amount changes the next time the map loads,La quantité d'herbe change au prochain chargement de la carte,La cantidad de hierba cambia la próxima vez que se cargue el mapa,草の量は次にマップを読み込んだときに反映されます,草量将在下次加载地图时生效
+WEATHER,WEATHER,MÉTÉO,TIEMPO,天気,天气
+Sunny,Sunny,Ensoleillé,Soleado,晴れ,晴天
+Cloudy,Cloudy,Nuageux,Nublado,曇り,多云
+Rain,Rain,Pluie,Lluvia,雨,雨天
+Storm,Storm,Orage,Tormenta,嵐,暴风雨
+Snow,Snow,Neige,Nieve,雪,雪天
+Windy,Windy,Venteux,Ventoso,強風,大风
+Live,Live,En direct,En directo,ライブ,实时
+Night,Night,Nuit,Noche,夜,夜晚
+Dawn,Dawn,Aube,Amanecer,夜明け,黎明
+Morning,Morning,Matin,Mañana,朝,上午
+Afternoon,Afternoon,Après-midi,Tarde,午後,下午
+Evening,Evening,Soir,Atardecer,夕方,傍晚
+Hold TAB for weather,Hold TAB for weather,Maintenez TAB pour la météo,Mantén TAB para el tiempo,TAB長押しで天気,按住 TAB 切换天气
+Map,Map,Carte,Mapa,マップ,地图
+N,N,N,N,北,北
+N is up   ·   M to close,N is up   ·   M to close,Le nord est en haut   ·   M pour fermer,El norte está arriba   ·   M para cerrar,上が北   ·   Mで閉じる,上方为北   ·   按 M 关闭
+Flying  %d m/s,Flying  %d m/s,En vol  %d m/s,Volando  %d m/s,飛行中  %d m/s,飞行中  %d 米/秒
+E   Stop narration,E   Stop narration,E   Arrêter la narration,E   Detener la narración,E   ナレーションを停止,E   停止讲解
+E   Hear about the lighthouse,E   Hear about the lighthouse,E   Écouter l'histoire du phare,E   Escuchar la historia del faro,E   灯台について聞く,E   收听灯塔介绍
+"Welcome to Lighthouse Point in Santa Cruz, California.","Welcome to Lighthouse Point in Santa Cruz, California.","Bienvenue à Lighthouse Point, à Santa Cruz, en Californie.","Bienvenido a Lighthouse Point, en Santa Cruz, California.",カリフォルニア州サンタクルーズのライトハウス・ポイントへようこそ。,欢迎来到加利福尼亚州圣克鲁斯的灯塔角。
+"The first lighthouse here was a wooden keeper's house with a tower on its roof, first lit in 1870.","The first lighthouse here was a wooden keeper's house with a tower on its roof, first lit in 1870.","Le premier phare était une maison de gardien en bois surmontée d'une tour, allumée pour la première fois en 1870.","El primer faro fue una casa de madera para el farero con una torre en el tejado, encendida por primera vez en 1870.",最初の灯台は屋根に塔を載せた木造の灯台守の家で、1870年に初めて灯りがともりました。,这里的第一座灯塔是一座屋顶带塔楼的木制守塔人小屋，于1870年首次点亮。
+Laura Hecox took over from her father in 1883 and kept the light for thirty-three years.,Laura Hecox took over from her father in 1883 and kept the light for thirty-three years.,Laura Hecox a succédé à son père en 1883 et a gardé le phare pendant trente-trois ans.,Laura Hecox sucedió a su padre en 1883 y cuidó el faro durante treinta y tres años.,ローラ・ヒーコックスは1883年に父の跡を継ぎ、33年間灯りを守りました。,劳拉·赫科克斯于1883年接替父亲，守护灯塔长达三十三年。
+That old lighthouse was torn down in 1948.,That old lighthouse was torn down in 1948.,Ce vieux phare a été démoli en 1948.,Ese viejo faro fue derribado en 1948.,その古い灯台は1948年に取り壊されました。,那座旧灯塔于1948年被拆除。
+"In 1965, an eighteen-year-old named Mark Abbott drowned while bodysurfing a few miles from here, and his parents built this red brick lighthouse in his memory.","In 1965, an eighteen-year-old named Mark Abbott drowned while bodysurfing a few miles from here, and his parents built this red brick lighthouse in his memory.","En 1965, Mark Abbott, 18 ans, s'est noyé en faisant du bodysurf à quelques kilomètres d'ici, et ses parents ont construit ce phare en brique rouge à sa mémoire.","En 1965, Mark Abbott, de dieciocho años, se ahogó haciendo bodysurf a pocos kilómetros de aquí, y sus padres construyeron este faro de ladrillo rojo en su memoria.",1965年、18歳のマーク・アボットがここから数マイルの海でボディサーフィン中に溺れ、両親が彼をしのんでこの赤レンガの灯台を建てました。,1965年，十八岁的马克·阿博特在离这里几英里的海中徒手冲浪时溺亡，他的父母建造了这座红砖灯塔来纪念他。
+It was finished in 1967.,It was finished in 1967.,Il a été achevé en 1967.,Se terminó en 1967.,灯台は1967年に完成しました。,灯塔于1967年建成。
+"Since 1986 it has housed the Santa Cruz Surfing Museum, the first surfing museum in the world.","Since 1986 it has housed the Santa Cruz Surfing Museum, the first surfing museum in the world.","Depuis 1986, il abrite le Santa Cruz Surfing Museum, le premier musée du surf au monde.","Desde 1986 alberga el Santa Cruz Surfing Museum, el primer museo del surf del mundo.",1986年からは、世界初のサーフィン博物館であるサンタクルーズ・サーフィン博物館になっています。,自1986年起，这里成为圣克鲁斯冲浪博物馆，也是世界上第一座冲浪博物馆。
+"Just offshore is Steamer Lane, one of the best-known surf breaks in California.","Just offshore is Steamer Lane, one of the best-known surf breaks in California.","Juste au large se trouve Steamer Lane, l'un des spots de surf les plus connus de Californie.","Justo frente a la costa está Steamer Lane, una de las olas más famosas de California.",沖合にはカリフォルニアで最も有名なサーフポイントの一つ、スティーマー・レーンがあります。,近海处就是斯蒂默巷，加利福尼亚最著名的冲浪点之一。
+Like,Like,J'aime,Me gusta,いいね,点赞
+Liked,Liked,Aimé,Te gusta,いいね済み,已点赞
+Recommended,Recommended,Recommandé,Recomendado,おすすめ,推荐
+Analytics,Analytics,Statistiques,Estadísticas,分析,数据分析
+Analytics report,Analytics report,Rapport statistique,Informe de estadísticas,分析レポート,数据分析报告
+Administrators only,Administrators only,Réservé aux administrateurs,Solo para administradores,管理者のみ,仅限管理员
+"Most popular destinations, from likes and time spent","Most popular destinations, from likes and time spent","Destinations les plus populaires, selon les j'aime et le temps passé","Destinos más populares, según los me gusta y el tiempo dedicado",いいねと滞在時間による人気の目的地,按点赞数和停留时间排列的热门目的地
+Destination,Destination,Destination,Destino,目的地,目的地
+Likes,Likes,J'aime,Me gusta,いいね数,点赞数
+Time spent,Time spent,Temps passé,Tiempo dedicado,滞在時間,停留时间
+Sessions,Sessions,Sessions,Sesiones,セッション数,访问次数
+Popularity,Popularity,Popularité,Popularidad,人気度,热度

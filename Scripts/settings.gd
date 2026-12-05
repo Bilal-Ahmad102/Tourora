@@ -23,6 +23,11 @@ var fullscreen := false
 var quality := "high"
 ## 0 to 1, how much of the full grass field is drawn on maps using GodotGrassField
 var grass_amount := 1.0
+## A key of LANGUAGES, or "" to follow the system language
+var language := ""
+
+## Locale code and the name shown for it in its own language
+const LANGUAGES = {"en": "English", "fr": "Français", "es": "Español", "zh": "简体中文", "ja": "日本語"}
 
 
 func _ready() -> void:
@@ -52,6 +57,7 @@ func apply() -> void:
 		root.scaling_3d_scale = preset.scale
 	root.msaa_3d = preset.msaa
 	RenderingServer.directional_soft_shadow_filter_set_quality(preset.shadows)
+	TranslationServer.set_locale(language if language != "" else OS.get_locale_language())
 	changed.emit()
 
 
@@ -75,7 +81,7 @@ func _from_account(user: Dictionary) -> void:
 
 
 func _to_dict() -> Dictionary:
-	return {"volume": volume, "look_sensitivity": look_sensitivity, "fullscreen": fullscreen, "quality": quality, "grass_amount": grass_amount}
+	return {"volume": volume, "look_sensitivity": look_sensitivity, "fullscreen": fullscreen, "quality": quality, "grass_amount": grass_amount, "language": language}
 
 
 func _from_dict(values: Dictionary) -> void:
@@ -83,5 +89,7 @@ func _from_dict(values: Dictionary) -> void:
 	look_sensitivity = clampf(float(values.get("look_sensitivity", look_sensitivity)), 0.25, 2.0)
 	fullscreen = bool(values.get("fullscreen", fullscreen))
 	grass_amount = clampf(float(values.get("grass_amount", grass_amount)), 0.0, 1.0)
+	if values.get("language") == "" or LANGUAGES.has(values.get("language")):
+		language = values.get("language")
 	if QUALITY.has(values.get("quality")):
 		quality = values.quality

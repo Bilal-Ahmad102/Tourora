@@ -52,7 +52,7 @@ func _process(_delta: float) -> void:
 	speed_panel.visible = player.flying and not full.visible
 	if player.flying:
 		var boost: float = player.FLY_BOOST if Input.is_action_pressed("run") else 1.0
-		speed_label.text = "Flying  %d m/s" % roundi(player.fly_speed * boost)
+		speed_label.text = tr("Flying  %d m/s") % roundi(player.fly_speed * boost)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -139,7 +139,7 @@ func _draw_mini() -> void:
 			Rect2(inner.position + (shown.position - view.position) * to_screen, shown.size * to_screen),
 			Rect2((shown.position - area.position) * to_texture, shown.size * to_texture))
 	_draw_arrow(mini, inner.get_center(), 8.0)
-	mini.draw_string(Style.BOLD, Vector2(inner.position.x, inner.position.y + 18), "N", HORIZONTAL_ALIGNMENT_CENTER, inner.size.x, 16, Style.ACCENT)
+	mini.draw_string(Style.BOLD, Vector2(inner.position.x, inner.position.y + 18), tr("N"), HORIZONTAL_ALIGNMENT_CENTER, inner.size.x, 16, Style.ACCENT)
 
 
 func _draw_full() -> void:
@@ -151,8 +151,8 @@ func _draw_full() -> void:
 	full.draw_texture_rect(map_texture, dest, false)
 	var here := Vector2(player.global_position.x, player.global_position.z)
 	_draw_arrow(full, dest.position + (here - area.position) * scale, 11.0)
-	full.draw_string(Style.BOLD, Vector2(0, 52), "Map", HORIZONTAL_ALIGNMENT_CENTER, full.size.x, 30)
-	full.draw_string(Style.LIGHT, Vector2(0, full.size.y - 14), "N is up   ·   M to close", HORIZONTAL_ALIGNMENT_CENTER, full.size.x, 16, Color(1, 1, 1, 0.8))
+	full.draw_string(Style.BOLD, Vector2(0, 52), tr("Map"), HORIZONTAL_ALIGNMENT_CENTER, full.size.x, 30)
+	full.draw_string(Style.LIGHT, Vector2(0, full.size.y - 14), tr("N is up   ·   M to close"), HORIZONTAL_ALIGNMENT_CENTER, full.size.x, 16, Color(1, 1, 1, 0.8))
 
 
 ## Gold arrow at the player, pointing where the camera looks

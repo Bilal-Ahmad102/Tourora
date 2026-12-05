@@ -188,9 +188,9 @@ func _draw() -> void:
 
 	var minutes := int(display_time * 60.0) % 1440
 	draw_string(BOLD, c + Vector2(-RADIUS, 10), "%02d:%02d" % [minutes / 60, minutes % 60], HORIZONTAL_ALIGNMENT_CENTER, RADIUS * 2, 34)
-	draw_string(LIGHT, c + Vector2(-RADIUS, 32), _period(display_time), HORIZONTAL_ALIGNMENT_CENTER, RADIUS * 2, 15, Color(1, 1, 1, 0.7))
+	draw_string(LIGHT, c + Vector2(-RADIUS, 32), tr(_period(display_time)), HORIZONTAL_ALIGNMENT_CENTER, RADIUS * 2, 15, Color(1, 1, 1, 0.7))
 	draw_style_box(_style(PANEL), Rect2(size.x / 2 - 85, size.y - 28, 170, 26))
-	draw_string(LIGHT, Vector2(0, size.y - 10), "Hold TAB for weather", HORIZONTAL_ALIGNMENT_CENTER, size.x, 14, Color(1, 1, 1, 0.8))
+	draw_string(LIGHT, Vector2(0, size.y - 10), tr("Hold TAB for weather"), HORIZONTAL_ALIGNMENT_CENTER, size.x, 14, Color(1, 1, 1, 0.8))
 
 
 func _period(hour: float) -> String:

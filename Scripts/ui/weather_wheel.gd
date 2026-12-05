@@ -150,8 +150,8 @@ func _draw() -> void:
 	draw_circle(center, hub, Color(BASE, 0.9 * progress), true, -1.0, true)
 	draw_circle(center, hub, Color(1, 1, 1, 0.12 * progress), false, 1.5, true)
 	var title: String = ITEMS[hovered][1] if hovered >= 0 else _name(current)
-	draw_string(LIGHT, center + Vector2(-INNER, -12), "WEATHER", HORIZONTAL_ALIGNMENT_CENTER, INNER * 2, 13, Color(1, 1, 1, 0.55 * progress))
-	draw_string(BOLD, center + Vector2(-INNER, 18), title, HORIZONTAL_ALIGNMENT_CENTER, INNER * 2, 28, Color(1, 1, 1, progress))
+	draw_string(LIGHT, center + Vector2(-INNER, -12), tr("WEATHER"), HORIZONTAL_ALIGNMENT_CENTER, INNER * 2, 13, Color(1, 1, 1, 0.55 * progress))
+	draw_string(BOLD, center + Vector2(-INNER, 18), tr(title), HORIZONTAL_ALIGNMENT_CENTER, INNER * 2, 28, Color(1, 1, 1, progress))
 
 
 func _name(weather: String) -> String:

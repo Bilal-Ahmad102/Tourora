@@ -71,6 +71,20 @@ func _ready() -> void:
 		presets.add_child(b)
 		quality_buttons[key] = b
 	_row(grid, "Graphics", presets)
+
+	var language := OptionButton.new()
+	language.custom_minimum_size = Vector2(220, 44)
+	language.add_theme_font_override("font", Style.BOLD)
+	Style.style_button(language)
+	var codes := [""] + Settings.LANGUAGES.keys()
+	language.add_item("Auto")
+	for code in Settings.LANGUAGES:
+		language.add_item(Settings.LANGUAGES[code])
+	language.selected = codes.find(Settings.language)
+	language.item_selected.connect(func(i):
+		Settings.language = codes[i]
+		Settings.apply())
+	_row(grid, "Language", language)
 	grid.add_child(Control.new())
 	grid.add_child(Style.label("Grass amount changes the next time the map loads", 15, false, 0.55))
 
