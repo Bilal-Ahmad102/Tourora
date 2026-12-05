@@ -34,7 +34,7 @@
 [ext_resource type="Shader" uid="uid://kgg2qn7g46rp" path="res://Materials/headland_ground.gdshader" id="ground_shader"]
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/info_sign.tscn" id="info_sign"]
 [ext_resource type="PackedScene" path="res://Scenes/LighthouseProps/lantern.tscn" id="lantern"]
-[ext_resource type="Script" uid="uid://by7r1rerskric" path="res://Scripts/lighthouse_narration.gd" id="narration"]
+[ext_resource type="Script" uid="uid://by7r1rerskric" path="res://Scripts/narration_point.gd" id="narration"]
 [ext_resource type="Script" uid="uid://bryglhpt6ayai" path="res://Scripts/nature_materials.gd" id="nature_materials"]
 [ext_resource type="Script" uid="uid://bm5mnbob21wbu" path="res://Scripts/night_lights.gd" id="night_lights"]
 [ext_resource type="Script" uid="uid://b6j13u1kvao85" path="res://Assets/Ocean/water/wave_cascade_parameters.gd" id="ocean_cascade"]

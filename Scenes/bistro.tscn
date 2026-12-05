@@ -33,6 +33,11 @@
 [ext_resource type="Material" path="res://Materials/Lights/HangingLight_Emissive.tres" id="glow_10"]
 [ext_resource type="Material" path="res://Materials/Miscellaneous/Bistro_Sign_Letters.tres" id="glow_11"]
 [ext_resource type="Material" path="res://Materials/windowlight.tres" id="glow_12"]
+[ext_resource type="Script" uid="uid://by7r1rerskric" path="res://Scripts/narration_point.gd" id="narration"]
+
+[sub_resource type="CylinderShape3D" id="narration_zone"]
+height = 6.0
+radius = 4.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tg7tt"]
 shader = ExtResource("29_7dd64")
@@ -239,3 +244,12 @@ city_night = ExtResource("city_night")
 [node name="PauseMenu" type="CanvasLayer" parent="." node_paths=PackedStringArray("sky")]
 script = ExtResource("pause_menu")
 sky = NodePath("../Sky3D")
+
+[node name="AudioGuide" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.85, 0.0, -0.41)
+script = ExtResource("narration")
+poi_id = "bistro"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AudioGuide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("narration_zone")

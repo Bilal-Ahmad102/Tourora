@@ -1,26 +1,21 @@
 extends Area3D
 
-## Audio guide by the lighthouse door. Standing here shows a prompt, and pressing E plays the
-## narration with subtitles. Walking away fades it out.
+## Point of interest with an audio guide (Module 13). Standing in the area shows a prompt, and
+## pressing E plays the narration with subtitles. Walking away fades it out. A floating marker
+## shows where it is. Audio, prompt and subtitles come from Scripts/narrations.gd under poi_id.
 
-const NARRATION = preload("res://Assets/Audio/narration/lighthouse.mp3")
+const Narrations = preload("res://Scripts/narrations.gd")
 const BOLD = preload("res://Assets/UI/fonts/outfit-600.woff2")
 const LIGHT = preload("res://Assets/UI/fonts/outfit-300.woff2")
 const PANEL = Color(0.07, 0.09, 0.13, 0.78)
 const ACCENT = Color(1.0, 0.78, 0.35)
 ## Seconds to fade out after the player leaves
 const FADE = 1.5
-## Start time in seconds and text of each subtitle line, from the Edge TTS subtitle file
-const LINES = [
-	[0.05, "Welcome to Lighthouse Point in Santa Cruz, California."],
-	[3.64, "The first lighthouse here was a wooden keeper's house with a tower on its roof, first lit in 1870."],
-	[10.33, "Laura Hecox took over from her father in 1883 and kept the light for thirty-three years."],
-	[16.16, "That old lighthouse was torn down in 1948."],
-	[19.56, "In 1965, an eighteen-year-old named Mark Abbott drowned while bodysurfing a few miles from here, and his parents built this red brick lighthouse in his memory."],
-	[29.41, "It was finished in 1967."],
-	[31.76, "Since 1986 it has housed the Santa Cruz Surfing Museum, the first surfing museum in the world."],
-	[38.23, "Just offshore is Steamer Lane, one of the best-known surf breaks in California."],
-]
+
+## Key in Narrations.DATA, also the POI id sent to analytics
+@export var poi_id := "lighthouse"
+## Metres above this node for the floating "Audio guide" marker; 0 hides it
+@export var marker_height := 4.2
 
 var audio := AudioStreamPlayer.new()
 var prompt := Label.new()
@@ -29,15 +24,39 @@ var subtitle := Label.new()
 var subtitle_panel := PanelContainer.new()
 var inside := false
 var fade: Tween
+var data: Dictionary
 
 
 func _ready() -> void:
-	audio.stream = NARRATION
+	data = Narrations.DATA[poi_id]
+	audio.stream = load(data.audio)
 	audio.finished.connect(_stopped)
 	add_child(audio)
 	_make_ui()
+	if marker_height > 0.0:
+		_make_marker()
 	body_entered.connect(func(body): if body is CharacterBody3D: _set_inside(true))
 	body_exited.connect(func(body): if body is CharacterBody3D: _set_inside(false))
+
+
+func _make_marker() -> void:
+	var marker := Label3D.new()
+	marker.text = "♪  " + tr("Audio guide")
+	marker.font = BOLD
+	marker.font_size = 96
+	marker.pixel_size = 0.006
+	marker.modulate = ACCENT
+	marker.outline_size = 20
+	marker.outline_modulate = Color(0.05, 0.04, 0.02, 0.9)
+	marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	# Opaque, so a bright sky behind it does not wash the colour out
+	marker.alpha_cut = Label3D.ALPHA_CUT_OPAQUE_PREPASS
+	marker.position.y = marker_height
+	add_child(marker)
+	# Bobs gently so it reads as something to walk to
+	var bob := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	bob.tween_property(marker, "position:y", marker_height + 0.15, 1.2)
+	bob.tween_property(marker, "position:y", marker_height, 1.2)
 
 
 func _make_ui() -> void:
@@ -75,7 +94,7 @@ func _process(_delta: float) -> void:
 	if not audio.playing:
 		return
 	var t := audio.get_playback_position()
-	for line in LINES:
+	for line in data.lines:
 		if t >= line[0]:
 			subtitle.text = line[1]
 	subtitle_panel.visible = true
@@ -110,6 +129,8 @@ func _stopped() -> void:
 
 func _set_inside(value: bool) -> void:
 	inside = value
+	if inside:
+		Analytics.visit_poi(poi_id)
 	if not inside and audio.playing:
 		fade = create_tween()
 		fade.tween_property(audio, "volume_db", -40.0, FADE)
@@ -121,6 +142,6 @@ func _set_inside(value: bool) -> void:
 
 func _update_prompt() -> void:
 	prompt_panel.visible = inside
-	prompt.text = "E   Stop narration" if audio.playing and fade == null else "E   Hear about the lighthouse"
+	prompt.text = "E   Stop narration" if audio.playing and fade == null else data.prompt
 	prompt_panel.reset_size()
 	prompt_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, 170)
