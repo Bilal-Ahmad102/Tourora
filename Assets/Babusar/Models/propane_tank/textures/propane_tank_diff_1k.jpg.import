@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsj37p1ykdjgr"
 path.s3tc="res://.godot/imported/propane_tank_diff_1k.jpg-f9dac71d7f3a449419842d4a1889baeb.s3tc.ctex"
+path.etc2="res://.godot/imported/propane_tank_diff_1k.jpg-f9dac71d7f3a449419842d4a1889baeb.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Models/propane_tank/textures/propane_tank_diff_1k.jpg"
-dest_files=["res://.godot/imported/propane_tank_diff_1k.jpg-f9dac71d7f3a449419842d4a1889baeb.s3tc.ctex"]
+dest_files=["res://.godot/imported/propane_tank_diff_1k.jpg-f9dac71d7f3a449419842d4a1889baeb.s3tc.ctex", "res://.godot/imported/propane_tank_diff_1k.jpg-f9dac71d7f3a449419842d4a1889baeb.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://8eqyluvdsucx"
 path.s3tc="res://.godot/imported/dirt_rough_2k.jpg-8af74c5a74e5722aa703165cab504f00.s3tc.ctex"
+path.etc2="res://.godot/imported/dirt_rough_2k.jpg-8af74c5a74e5722aa703165cab504f00.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/dirt/dirt_rough_2k.jpg"
-dest_files=["res://.godot/imported/dirt_rough_2k.jpg-8af74c5a74e5722aa703165cab504f00.s3tc.ctex"]
+dest_files=["res://.godot/imported/dirt_rough_2k.jpg-8af74c5a74e5722aa703165cab504f00.s3tc.ctex", "res://.godot/imported/dirt_rough_2k.jpg-8af74c5a74e5722aa703165cab504f00.etc2.ctex"]
 
 [params]
 

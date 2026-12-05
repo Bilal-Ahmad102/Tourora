@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3gsq7n16ev56"
 path.s3tc="res://.godot/imported/dandelion_01_nor_gl_2k.jpg-661005df452e2cc7527aa41d55b9ad6e.s3tc.ctex"
+path.etc2="res://.godot/imported/dandelion_01_nor_gl_2k.jpg-661005df452e2cc7527aa41d55b9ad6e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Plants/dandelion_01/textures/dandelion_01_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/dandelion_01_nor_gl_2k.jpg-661005df452e2cc7527aa41d55b9ad6e.s3tc.ctex"]
+dest_files=["res://.godot/imported/dandelion_01_nor_gl_2k.jpg-661005df452e2cc7527aa41d55b9ad6e.s3tc.ctex", "res://.godot/imported/dandelion_01_nor_gl_2k.jpg-661005df452e2cc7527aa41d55b9ad6e.etc2.ctex"]
 
 [params]
 

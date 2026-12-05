@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh764rsitkbg"
 path.s3tc="res://.godot/imported/coast_distance.png-d9f0e074e16de03162ee55bf52ec9cd7.s3tc.ctex"
+path.etc2="res://.godot/imported/coast_distance.png-d9f0e074e16de03162ee55bf52ec9cd7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Ocean/coast/coast_distance.png"
-dest_files=["res://.godot/imported/coast_distance.png-d9f0e074e16de03162ee55bf52ec9cd7.s3tc.ctex"]
+dest_files=["res://.godot/imported/coast_distance.png-d9f0e074e16de03162ee55bf52ec9cd7.s3tc.ctex", "res://.godot/imported/coast_distance.png-d9f0e074e16de03162ee55bf52ec9cd7.etc2.ctex"]
 
 [params]
 

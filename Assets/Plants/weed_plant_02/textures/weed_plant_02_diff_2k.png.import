@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://br514vv1snegh"
 path.s3tc="res://.godot/imported/weed_plant_02_diff_2k.png-966e3697c630a825ed67b612afaee1fc.s3tc.ctex"
+path.etc2="res://.godot/imported/weed_plant_02_diff_2k.png-966e3697c630a825ed67b612afaee1fc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Plants/weed_plant_02/textures/weed_plant_02_diff_2k.png"
-dest_files=["res://.godot/imported/weed_plant_02_diff_2k.png-966e3697c630a825ed67b612afaee1fc.s3tc.ctex"]
+dest_files=["res://.godot/imported/weed_plant_02_diff_2k.png-966e3697c630a825ed67b612afaee1fc.s3tc.ctex", "res://.godot/imported/weed_plant_02_diff_2k.png-966e3697c630a825ed67b612afaee1fc.etc2.ctex"]
 
 [params]
 

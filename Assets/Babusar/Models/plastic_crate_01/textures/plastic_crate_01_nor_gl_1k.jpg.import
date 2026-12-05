@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dvci470cn27mp"
 path.s3tc="res://.godot/imported/plastic_crate_01_nor_gl_1k.jpg-c43d4524448f45487d298cc3262da5db.s3tc.ctex"
+path.etc2="res://.godot/imported/plastic_crate_01_nor_gl_1k.jpg-c43d4524448f45487d298cc3262da5db.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Models/plastic_crate_01/textures/plastic_crate_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/plastic_crate_01_nor_gl_1k.jpg-c43d4524448f45487d298cc3262da5db.s3tc.ctex"]
+dest_files=["res://.godot/imported/plastic_crate_01_nor_gl_1k.jpg-c43d4524448f45487d298cc3262da5db.s3tc.ctex", "res://.godot/imported/plastic_crate_01_nor_gl_1k.jpg-c43d4524448f45487d298cc3262da5db.etc2.ctex"]
 
 [params]
 

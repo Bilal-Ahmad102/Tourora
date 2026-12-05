@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dba104fb0557k"
 path.s3tc="res://.godot/imported/pizza_king.png-af76d582deed6c51315bacca279d0d04.s3tc.ctex"
+path.etc2="res://.godot/imported/pizza_king.png-af76d582deed6c51315bacca279d0d04.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Textures/pizza_king.png"
-dest_files=["res://.godot/imported/pizza_king.png-af76d582deed6c51315bacca279d0d04.s3tc.ctex"]
+dest_files=["res://.godot/imported/pizza_king.png-af76d582deed6c51315bacca279d0d04.s3tc.ctex", "res://.godot/imported/pizza_king.png-af76d582deed6c51315bacca279d0d04.etc2.ctex"]
 
 [params]
 

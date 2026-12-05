@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8gpbj7ir07uo"
 path.s3tc="res://.godot/imported/modular_electricity_poles_pieces_arm_1k.jpg-fba9d88cb42f564d70eca0f3a72a9db1.s3tc.ctex"
+path.etc2="res://.godot/imported/modular_electricity_poles_pieces_arm_1k.jpg-fba9d88cb42f564d70eca0f3a72a9db1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Models/modular_electricity_poles/textures/modular_electricity_poles_pieces_arm_1k.jpg"
-dest_files=["res://.godot/imported/modular_electricity_poles_pieces_arm_1k.jpg-fba9d88cb42f564d70eca0f3a72a9db1.s3tc.ctex"]
+dest_files=["res://.godot/imported/modular_electricity_poles_pieces_arm_1k.jpg-fba9d88cb42f564d70eca0f3a72a9db1.s3tc.ctex", "res://.godot/imported/modular_electricity_poles_pieces_arm_1k.jpg-fba9d88cb42f564d70eca0f3a72a9db1.etc2.ctex"]
 
 [params]
 

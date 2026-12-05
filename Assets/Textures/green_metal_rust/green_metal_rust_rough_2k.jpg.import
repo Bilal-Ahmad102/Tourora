@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cas4wnhjvrxti"
 path.s3tc="res://.godot/imported/green_metal_rust_rough_2k.jpg-e50d151d0e7b42482450bd5ab8c87a39.s3tc.ctex"
+path.etc2="res://.godot/imported/green_metal_rust_rough_2k.jpg-e50d151d0e7b42482450bd5ab8c87a39.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/green_metal_rust/green_metal_rust_rough_2k.jpg"
-dest_files=["res://.godot/imported/green_metal_rust_rough_2k.jpg-e50d151d0e7b42482450bd5ab8c87a39.s3tc.ctex"]
+dest_files=["res://.godot/imported/green_metal_rust_rough_2k.jpg-e50d151d0e7b42482450bd5ab8c87a39.s3tc.ctex", "res://.godot/imported/green_metal_rust_rough_2k.jpg-e50d151d0e7b42482450bd5ab8c87a39.etc2.ctex"]
 
 [params]
 

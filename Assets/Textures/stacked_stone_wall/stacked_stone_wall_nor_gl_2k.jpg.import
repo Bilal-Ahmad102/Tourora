@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqk4oboa0dbsf"
 path.s3tc="res://.godot/imported/stacked_stone_wall_nor_gl_2k.jpg-ae685b210ea8c913c28484e49d8620ba.s3tc.ctex"
+path.etc2="res://.godot/imported/stacked_stone_wall_nor_gl_2k.jpg-ae685b210ea8c913c28484e49d8620ba.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/stacked_stone_wall/stacked_stone_wall_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/stacked_stone_wall_nor_gl_2k.jpg-ae685b210ea8c913c28484e49d8620ba.s3tc.ctex"]
+dest_files=["res://.godot/imported/stacked_stone_wall_nor_gl_2k.jpg-ae685b210ea8c913c28484e49d8620ba.s3tc.ctex", "res://.godot/imported/stacked_stone_wall_nor_gl_2k.jpg-ae685b210ea8c913c28484e49d8620ba.etc2.ctex"]
 
 [params]
 

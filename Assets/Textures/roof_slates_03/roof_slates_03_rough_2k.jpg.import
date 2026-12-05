@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dldrjdg7hovfm"
 path.s3tc="res://.godot/imported/roof_slates_03_rough_2k.jpg-7bf6a3820511c3319ff516e55eaba52b.s3tc.ctex"
+path.etc2="res://.godot/imported/roof_slates_03_rough_2k.jpg-7bf6a3820511c3319ff516e55eaba52b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/roof_slates_03/roof_slates_03_rough_2k.jpg"
-dest_files=["res://.godot/imported/roof_slates_03_rough_2k.jpg-7bf6a3820511c3319ff516e55eaba52b.s3tc.ctex"]
+dest_files=["res://.godot/imported/roof_slates_03_rough_2k.jpg-7bf6a3820511c3319ff516e55eaba52b.s3tc.ctex", "res://.godot/imported/roof_slates_03_rough_2k.jpg-7bf6a3820511c3319ff516e55eaba52b.etc2.ctex"]
 
 [params]
 

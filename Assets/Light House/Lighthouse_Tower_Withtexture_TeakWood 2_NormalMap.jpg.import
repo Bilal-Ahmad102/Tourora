@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cn0hs8dq7f5gk"
 path.s3tc="res://.godot/imported/Lighthouse_Tower_Withtexture_TeakWood 2_NormalMap.jpg-051514ac570ce64358812405754b4a62.s3tc.ctex"
+path.etc2="res://.godot/imported/Lighthouse_Tower_Withtexture_TeakWood 2_NormalMap.jpg-051514ac570ce64358812405754b4a62.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Light House/Lighthouse_Tower_Withtexture_TeakWood 2_NormalMap.jpg"
-dest_files=["res://.godot/imported/Lighthouse_Tower_Withtexture_TeakWood 2_NormalMap.jpg-051514ac570ce64358812405754b4a62.s3tc.ctex"]
+dest_files=["res://.godot/imported/Lighthouse_Tower_Withtexture_TeakWood 2_NormalMap.jpg-051514ac570ce64358812405754b4a62.s3tc.ctex", "res://.godot/imported/Lighthouse_Tower_Withtexture_TeakWood 2_NormalMap.jpg-051514ac570ce64358812405754b4a62.etc2.ctex"]
 
 [params]
 

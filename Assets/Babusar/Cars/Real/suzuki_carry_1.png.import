@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccur3lk0d6lt3"
 path.s3tc="res://.godot/imported/suzuki_carry_1.png-40ca6a1ed45b44c7c6d6f1c92ad19f36.s3tc.ctex"
+path.etc2="res://.godot/imported/suzuki_carry_1.png-40ca6a1ed45b44c7c6d6f1c92ad19f36.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Babusar/Cars/Real/suzuki_carry_1.png"
-dest_files=["res://.godot/imported/suzuki_carry_1.png-40ca6a1ed45b44c7c6d6f1c92ad19f36.s3tc.ctex"]
+dest_files=["res://.godot/imported/suzuki_carry_1.png-40ca6a1ed45b44c7c6d6f1c92ad19f36.s3tc.ctex", "res://.godot/imported/suzuki_carry_1.png-40ca6a1ed45b44c7c6d6f1c92ad19f36.etc2.ctex"]
 
 [params]
 

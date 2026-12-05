@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx20oemwtd135"
 path.s3tc="res://.godot/imported/Lighthouse_Tower_Withtexture_xevkfgos_8K_Roughness.png-baff8dfa1de8b551a4a754657098a497.s3tc.ctex"
+path.etc2="res://.godot/imported/Lighthouse_Tower_Withtexture_xevkfgos_8K_Roughness.png-baff8dfa1de8b551a4a754657098a497.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Light House/Lighthouse_Tower_Withtexture_xevkfgos_8K_Roughness.png"
-dest_files=["res://.godot/imported/Lighthouse_Tower_Withtexture_xevkfgos_8K_Roughness.png-baff8dfa1de8b551a4a754657098a497.s3tc.ctex"]
+dest_files=["res://.godot/imported/Lighthouse_Tower_Withtexture_xevkfgos_8K_Roughness.png-baff8dfa1de8b551a4a754657098a497.s3tc.ctex", "res://.godot/imported/Lighthouse_Tower_Withtexture_xevkfgos_8K_Roughness.png-baff8dfa1de8b551a4a754657098a497.etc2.ctex"]
 
 [params]
 

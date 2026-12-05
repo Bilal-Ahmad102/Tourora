@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0ty7etfyhj4x"
 path.s3tc="res://.godot/imported/island_tree_01_leaves_diff_2k.png-c605b63a89e5cf218e9e82d5839af9dc.s3tc.ctex"
+path.etc2="res://.godot/imported/island_tree_01_leaves_diff_2k.png-c605b63a89e5cf218e9e82d5839af9dc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Props/island_tree_01/textures/island_tree_01_leaves_diff_2k.png"
-dest_files=["res://.godot/imported/island_tree_01_leaves_diff_2k.png-c605b63a89e5cf218e9e82d5839af9dc.s3tc.ctex"]
+dest_files=["res://.godot/imported/island_tree_01_leaves_diff_2k.png-c605b63a89e5cf218e9e82d5839af9dc.s3tc.ctex", "res://.godot/imported/island_tree_01_leaves_diff_2k.png-c605b63a89e5cf218e9e82d5839af9dc.etc2.ctex"]
 
 [params]
 

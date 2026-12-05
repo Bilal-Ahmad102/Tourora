@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bn02vvt4scvkl"
 path.s3tc="res://.godot/imported/brick_pavement_02_nor_gl_2k.jpg-8592d2b52e03050a9b33e293bcc9339e.s3tc.ctex"
+path.etc2="res://.godot/imported/brick_pavement_02_nor_gl_2k.jpg-8592d2b52e03050a9b33e293bcc9339e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/brick_pavement_02/brick_pavement_02_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/brick_pavement_02_nor_gl_2k.jpg-8592d2b52e03050a9b33e293bcc9339e.s3tc.ctex"]
+dest_files=["res://.godot/imported/brick_pavement_02_nor_gl_2k.jpg-8592d2b52e03050a9b33e293bcc9339e.s3tc.ctex", "res://.godot/imported/brick_pavement_02_nor_gl_2k.jpg-8592d2b52e03050a9b33e293bcc9339e.etc2.ctex"]
 
 [params]
 

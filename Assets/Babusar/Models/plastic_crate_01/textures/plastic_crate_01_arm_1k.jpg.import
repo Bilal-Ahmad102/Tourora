@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0vcraj8s021l"
 path.s3tc="res://.godot/imported/plastic_crate_01_arm_1k.jpg-5c604d005c66c92187ff1a26044c9172.s3tc.ctex"
+path.etc2="res://.godot/imported/plastic_crate_01_arm_1k.jpg-5c604d005c66c92187ff1a26044c9172.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Models/plastic_crate_01/textures/plastic_crate_01_arm_1k.jpg"
-dest_files=["res://.godot/imported/plastic_crate_01_arm_1k.jpg-5c604d005c66c92187ff1a26044c9172.s3tc.ctex"]
+dest_files=["res://.godot/imported/plastic_crate_01_arm_1k.jpg-5c604d005c66c92187ff1a26044c9172.s3tc.ctex", "res://.godot/imported/plastic_crate_01_arm_1k.jpg-5c604d005c66c92187ff1a26044c9172.etc2.ctex"]
 
 [params]
 

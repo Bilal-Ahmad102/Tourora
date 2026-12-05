@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://erfwdr1py2sa"
 path.s3tc="res://.godot/imported/honda_city_0.jpg-604bb7797a3d516d9a948c4e7c358a9f.s3tc.ctex"
+path.etc2="res://.godot/imported/honda_city_0.jpg-604bb7797a3d516d9a948c4e7c358a9f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Babusar/Cars/Real/honda_city_0.jpg"
-dest_files=["res://.godot/imported/honda_city_0.jpg-604bb7797a3d516d9a948c4e7c358a9f.s3tc.ctex"]
+dest_files=["res://.godot/imported/honda_city_0.jpg-604bb7797a3d516d9a948c4e7c358a9f.s3tc.ctex", "res://.godot/imported/honda_city_0.jpg-604bb7797a3d516d9a948c4e7c358a9f.etc2.ctex"]
 
 [params]
 

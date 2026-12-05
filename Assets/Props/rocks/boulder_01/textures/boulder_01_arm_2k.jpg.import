@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2xt7tmu8rdsh"
 path.s3tc="res://.godot/imported/boulder_01_arm_2k.jpg-f5d964d3a9975808a31338d9c6911ccd.s3tc.ctex"
+path.etc2="res://.godot/imported/boulder_01_arm_2k.jpg-f5d964d3a9975808a31338d9c6911ccd.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Props/rocks/boulder_01/textures/boulder_01_arm_2k.jpg"
-dest_files=["res://.godot/imported/boulder_01_arm_2k.jpg-f5d964d3a9975808a31338d9c6911ccd.s3tc.ctex"]
+dest_files=["res://.godot/imported/boulder_01_arm_2k.jpg-f5d964d3a9975808a31338d9c6911ccd.s3tc.ctex", "res://.godot/imported/boulder_01_arm_2k.jpg-f5d964d3a9975808a31338d9c6911ccd.etc2.ctex"]
 
 [params]
 

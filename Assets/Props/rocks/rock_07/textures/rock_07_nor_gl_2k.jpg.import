@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bs272ytj01yl0"
 path.s3tc="res://.godot/imported/rock_07_nor_gl_2k.jpg-082b4f3b0cf34b4c85e13bc4cf3743d1.s3tc.ctex"
+path.etc2="res://.godot/imported/rock_07_nor_gl_2k.jpg-082b4f3b0cf34b4c85e13bc4cf3743d1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Props/rocks/rock_07/textures/rock_07_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/rock_07_nor_gl_2k.jpg-082b4f3b0cf34b4c85e13bc4cf3743d1.s3tc.ctex"]
+dest_files=["res://.godot/imported/rock_07_nor_gl_2k.jpg-082b4f3b0cf34b4c85e13bc4cf3743d1.s3tc.ctex", "res://.godot/imported/rock_07_nor_gl_2k.jpg-082b4f3b0cf34b4c85e13bc4cf3743d1.etc2.ctex"]
 
 [params]
 

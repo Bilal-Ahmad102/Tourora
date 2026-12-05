@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://rsk25ktncwjn"
 path.s3tc="res://.godot/imported/quilt.png-bd7f5126326af8e24cabd06425536f31.s3tc.ctex"
+path.etc2="res://.godot/imported/quilt.png-bd7f5126326af8e24cabd06425536f31.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Textures/quilt.png"
-dest_files=["res://.godot/imported/quilt.png-bd7f5126326af8e24cabd06425536f31.s3tc.ctex"]
+dest_files=["res://.godot/imported/quilt.png-bd7f5126326af8e24cabd06425536f31.s3tc.ctex", "res://.godot/imported/quilt.png-bd7f5126326af8e24cabd06425536f31.etc2.ctex"]
 
 [params]
 

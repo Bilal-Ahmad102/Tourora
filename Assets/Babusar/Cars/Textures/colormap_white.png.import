@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cu0isqobrvf3a"
 path.s3tc="res://.godot/imported/colormap_white.png-d45a893554e067dbf200ced5a96e3f6d.s3tc.ctex"
+path.etc2="res://.godot/imported/colormap_white.png-d45a893554e067dbf200ced5a96e3f6d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Cars/Textures/colormap_white.png"
-dest_files=["res://.godot/imported/colormap_white.png-d45a893554e067dbf200ced5a96e3f6d.s3tc.ctex"]
+dest_files=["res://.godot/imported/colormap_white.png-d45a893554e067dbf200ced5a96e3f6d.s3tc.ctex", "res://.godot/imported/colormap_white.png-d45a893554e067dbf200ced5a96e3f6d.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcom3f2tcgx5d"
 path.s3tc="res://.godot/imported/metal_trash_can_rust_nor_gl_1k.jpg-f42f5cc8a5e2b524751c9ebcdf91e9f0.s3tc.ctex"
+path.etc2="res://.godot/imported/metal_trash_can_rust_nor_gl_1k.jpg-f42f5cc8a5e2b524751c9ebcdf91e9f0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Models/metal_trash_can/textures/metal_trash_can_rust_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/metal_trash_can_rust_nor_gl_1k.jpg-f42f5cc8a5e2b524751c9ebcdf91e9f0.s3tc.ctex"]
+dest_files=["res://.godot/imported/metal_trash_can_rust_nor_gl_1k.jpg-f42f5cc8a5e2b524751c9ebcdf91e9f0.s3tc.ctex", "res://.godot/imported/metal_trash_can_rust_nor_gl_1k.jpg-f42f5cc8a5e2b524751c9ebcdf91e9f0.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bhtxntfcj4fba"
 path.s3tc="res://.godot/imported/searsia_lucida_diff_2k.png-6435cc339a135a541042267db8d31939.s3tc.ctex"
+path.etc2="res://.godot/imported/searsia_lucida_diff_2k.png-6435cc339a135a541042267db8d31939.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Plants/searsia_lucida/textures/searsia_lucida_diff_2k.png"
-dest_files=["res://.godot/imported/searsia_lucida_diff_2k.png-6435cc339a135a541042267db8d31939.s3tc.ctex"]
+dest_files=["res://.godot/imported/searsia_lucida_diff_2k.png-6435cc339a135a541042267db8d31939.s3tc.ctex", "res://.godot/imported/searsia_lucida_diff_2k.png-6435cc339a135a541042267db8d31939.etc2.ctex"]
 
 [params]
 

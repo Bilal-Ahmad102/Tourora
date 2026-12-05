@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7l742srcu2uw"
 path.s3tc="res://.godot/imported/white_plaster_02_rough_2k.jpg-38146aef36938dd2e31d0e87a4c961f3.s3tc.ctex"
+path.etc2="res://.godot/imported/white_plaster_02_rough_2k.jpg-38146aef36938dd2e31d0e87a4c961f3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/white_plaster_02/white_plaster_02_rough_2k.jpg"
-dest_files=["res://.godot/imported/white_plaster_02_rough_2k.jpg-38146aef36938dd2e31d0e87a4c961f3.s3tc.ctex"]
+dest_files=["res://.godot/imported/white_plaster_02_rough_2k.jpg-38146aef36938dd2e31d0e87a4c961f3.s3tc.ctex", "res://.godot/imported/white_plaster_02_rough_2k.jpg-38146aef36938dd2e31d0e87a4c961f3.etc2.ctex"]
 
 [params]
 

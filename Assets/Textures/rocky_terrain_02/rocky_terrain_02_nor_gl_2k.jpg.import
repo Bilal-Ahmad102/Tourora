@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dandjdcqh1w4w"
 path.s3tc="res://.godot/imported/rocky_terrain_02_nor_gl_2k.jpg-811bb01b5fb25f60b68358e29a90d0ab.s3tc.ctex"
+path.etc2="res://.godot/imported/rocky_terrain_02_nor_gl_2k.jpg-811bb01b5fb25f60b68358e29a90d0ab.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/rocky_terrain_02/rocky_terrain_02_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/rocky_terrain_02_nor_gl_2k.jpg-811bb01b5fb25f60b68358e29a90d0ab.s3tc.ctex"]
+dest_files=["res://.godot/imported/rocky_terrain_02_nor_gl_2k.jpg-811bb01b5fb25f60b68358e29a90d0ab.s3tc.ctex", "res://.godot/imported/rocky_terrain_02_nor_gl_2k.jpg-811bb01b5fb25f60b68358e29a90d0ab.etc2.ctex"]
 
 [params]
 

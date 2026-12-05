@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwjri6wnmogey"
 path.s3tc="res://.godot/imported/honda_cb125_5.png-cc181147de75c7d176bd5c6df487c95f.s3tc.ctex"
+path.etc2="res://.godot/imported/honda_cb125_5.png-cc181147de75c7d176bd5c6df487c95f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Babusar/Cars/Real/honda_cb125_5.png"
-dest_files=["res://.godot/imported/honda_cb125_5.png-cc181147de75c7d176bd5c6df487c95f.s3tc.ctex"]
+dest_files=["res://.godot/imported/honda_cb125_5.png-cc181147de75c7d176bd5c6df487c95f.s3tc.ctex", "res://.godot/imported/honda_cb125_5.png-cc181147de75c7d176bd5c6df487c95f.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccec6loopqvm2"
 path.s3tc="res://.godot/imported/aerial_rocks_02_diff_2k.jpg-22c43cdc22cf7affa712750c555a7ef4.s3tc.ctex"
+path.etc2="res://.godot/imported/aerial_rocks_02_diff_2k.jpg-22c43cdc22cf7affa712750c555a7ef4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/aerial_rocks_02/aerial_rocks_02_diff_2k.jpg"
-dest_files=["res://.godot/imported/aerial_rocks_02_diff_2k.jpg-22c43cdc22cf7affa712750c555a7ef4.s3tc.ctex"]
+dest_files=["res://.godot/imported/aerial_rocks_02_diff_2k.jpg-22c43cdc22cf7affa712750c555a7ef4.s3tc.ctex", "res://.godot/imported/aerial_rocks_02_diff_2k.jpg-22c43cdc22cf7affa712750c555a7ef4.etc2.ctex"]
 
 [params]
 

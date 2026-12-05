@@ -157,7 +157,7 @@ func _draw_full() -> void:
 
 ## Gold arrow at the player, pointing where the camera looks
 func _draw_arrow(canvas: Control, at: Vector2, s: float) -> void:
-	var cam := get_viewport().get_camera_3d()
+	var cam := get_tree().root.get_camera_3d()  # in VR this HUD sits in the panel's SubViewport
 	var basis: Basis = cam.global_basis if cam else player.global_basis
 	var dir := Vector2(-basis.z.x, -basis.z.z)
 	if dir.length() < 0.1:

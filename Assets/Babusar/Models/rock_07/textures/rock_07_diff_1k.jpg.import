@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://vj77dea3tvvv"
 path.s3tc="res://.godot/imported/rock_07_diff_1k.jpg-7c6e8d7615ebb50e48b9772b46ac8ef3.s3tc.ctex"
+path.etc2="res://.godot/imported/rock_07_diff_1k.jpg-7c6e8d7615ebb50e48b9772b46ac8ef3.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Models/rock_07/textures/rock_07_diff_1k.jpg"
-dest_files=["res://.godot/imported/rock_07_diff_1k.jpg-7c6e8d7615ebb50e48b9772b46ac8ef3.s3tc.ctex"]
+dest_files=["res://.godot/imported/rock_07_diff_1k.jpg-7c6e8d7615ebb50e48b9772b46ac8ef3.s3tc.ctex", "res://.godot/imported/rock_07_diff_1k.jpg-7c6e8d7615ebb50e48b9772b46ac8ef3.etc2.ctex"]
 
 [params]
 

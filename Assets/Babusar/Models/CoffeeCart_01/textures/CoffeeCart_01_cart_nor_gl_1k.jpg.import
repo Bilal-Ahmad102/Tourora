@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3htqfmv2vl53"
 path.s3tc="res://.godot/imported/CoffeeCart_01_cart_nor_gl_1k.jpg-9d67d716790606a514250bb9b2973f6f.s3tc.ctex"
+path.etc2="res://.godot/imported/CoffeeCart_01_cart_nor_gl_1k.jpg-9d67d716790606a514250bb9b2973f6f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Models/CoffeeCart_01/textures/CoffeeCart_01_cart_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/CoffeeCart_01_cart_nor_gl_1k.jpg-9d67d716790606a514250bb9b2973f6f.s3tc.ctex"]
+dest_files=["res://.godot/imported/CoffeeCart_01_cart_nor_gl_1k.jpg-9d67d716790606a514250bb9b2973f6f.s3tc.ctex", "res://.godot/imported/CoffeeCart_01_cart_nor_gl_1k.jpg-9d67d716790606a514250bb9b2973f6f.etc2.ctex"]
 
 [params]
 

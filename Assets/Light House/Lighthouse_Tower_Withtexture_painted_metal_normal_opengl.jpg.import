@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg02dds6virkf"
 path.s3tc="res://.godot/imported/Lighthouse_Tower_Withtexture_painted_metal_normal_opengl.jpg-8a993d97e86b5c1f48b08505f649b96a.s3tc.ctex"
+path.etc2="res://.godot/imported/Lighthouse_Tower_Withtexture_painted_metal_normal_opengl.jpg-8a993d97e86b5c1f48b08505f649b96a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Light House/Lighthouse_Tower_Withtexture_painted_metal_normal_opengl.jpg"
-dest_files=["res://.godot/imported/Lighthouse_Tower_Withtexture_painted_metal_normal_opengl.jpg-8a993d97e86b5c1f48b08505f649b96a.s3tc.ctex"]
+dest_files=["res://.godot/imported/Lighthouse_Tower_Withtexture_painted_metal_normal_opengl.jpg-8a993d97e86b5c1f48b08505f649b96a.s3tc.ctex", "res://.godot/imported/Lighthouse_Tower_Withtexture_painted_metal_normal_opengl.jpg-8a993d97e86b5c1f48b08505f649b96a.etc2.ctex"]
 
 [params]
 

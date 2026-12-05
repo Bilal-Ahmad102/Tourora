@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://6j52135cr8ex"
 path.s3tc="res://.godot/imported/snow_02_diff_2k.jpg-3b1e4413d2b17a032def50957159bcef.s3tc.ctex"
+path.etc2="res://.godot/imported/snow_02_diff_2k.jpg-3b1e4413d2b17a032def50957159bcef.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/snow/snow_02_diff_2k.jpg"
-dest_files=["res://.godot/imported/snow_02_diff_2k.jpg-3b1e4413d2b17a032def50957159bcef.s3tc.ctex"]
+dest_files=["res://.godot/imported/snow_02_diff_2k.jpg-3b1e4413d2b17a032def50957159bcef.s3tc.ctex", "res://.godot/imported/snow_02_diff_2k.jpg-3b1e4413d2b17a032def50957159bcef.etc2.ctex"]
 
 [params]
 

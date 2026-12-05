@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjpgtwqa6rwo2"
 path.s3tc="res://.godot/imported/weathered_planks_rough_2k.jpg-b7ff1f39e885095796537e6bbf430d18.s3tc.ctex"
+path.etc2="res://.godot/imported/weathered_planks_rough_2k.jpg-b7ff1f39e885095796537e6bbf430d18.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/weathered_planks/weathered_planks_rough_2k.jpg"
-dest_files=["res://.godot/imported/weathered_planks_rough_2k.jpg-b7ff1f39e885095796537e6bbf430d18.s3tc.ctex"]
+dest_files=["res://.godot/imported/weathered_planks_rough_2k.jpg-b7ff1f39e885095796537e6bbf430d18.s3tc.ctex", "res://.godot/imported/weathered_planks_rough_2k.jpg-b7ff1f39e885095796537e6bbf430d18.etc2.ctex"]
 
 [params]
 

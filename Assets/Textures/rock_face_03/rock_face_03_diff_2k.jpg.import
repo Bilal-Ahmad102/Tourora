@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://5tb1b87ntry8"
 path.s3tc="res://.godot/imported/rock_face_03_diff_2k.jpg-906b0a1a7a7725cb3bb49eef404d256e.s3tc.ctex"
+path.etc2="res://.godot/imported/rock_face_03_diff_2k.jpg-906b0a1a7a7725cb3bb49eef404d256e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Textures/rock_face_03/rock_face_03_diff_2k.jpg"
-dest_files=["res://.godot/imported/rock_face_03_diff_2k.jpg-906b0a1a7a7725cb3bb49eef404d256e.s3tc.ctex"]
+dest_files=["res://.godot/imported/rock_face_03_diff_2k.jpg-906b0a1a7a7725cb3bb49eef404d256e.s3tc.ctex", "res://.godot/imported/rock_face_03_diff_2k.jpg-906b0a1a7a7725cb3bb49eef404d256e.etc2.ctex"]
 
 [params]
 

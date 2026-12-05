@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8tbotl7kjcen"
 path.s3tc="res://.godot/imported/flower_gazania_diff_2k.png-fa569327137deeb7726fdeb8a9799f23.s3tc.ctex"
+path.etc2="res://.godot/imported/flower_gazania_diff_2k.png-fa569327137deeb7726fdeb8a9799f23.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Plants/flower_gazania/textures/flower_gazania_diff_2k.png"
-dest_files=["res://.godot/imported/flower_gazania_diff_2k.png-fa569327137deeb7726fdeb8a9799f23.s3tc.ctex"]
+dest_files=["res://.godot/imported/flower_gazania_diff_2k.png-fa569327137deeb7726fdeb8a9799f23.s3tc.ctex", "res://.godot/imported/flower_gazania_diff_2k.png-fa569327137deeb7726fdeb8a9799f23.etc2.ctex"]
 
 [params]
 

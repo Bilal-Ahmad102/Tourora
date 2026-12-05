@@ -2,7 +2,7 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cuhaae8v0umi6"
+uid="uid://b35otlu5mm4yi"
 path="res://.godot/imported/outfit-300.woff2-40269329b8e56c5127cd96e9115a6edb.fontdata"
 
 [deps]
@@ -27,7 +27,7 @@ subpixel_positioning=4
 keep_rounding_remainders=true
 oversampling=0.0
 Fallbacks=null
-fallbacks=[]
+fallbacks=[Resource("uid://bapvjxrndwuos", "res://Assets/UI/fonts/NotoSansJP-Regular.ttf"), Resource("uid://brv250wjwyh5e", "res://Assets/UI/fonts/NotoSansSC-Regular.ttf")]
 Compress=null
 compress=true
 preload=[]

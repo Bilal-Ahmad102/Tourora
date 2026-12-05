@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://disjoulv36ivq"
 path.s3tc="res://.godot/imported/searsia_burchellii_arm_2k.jpg-0893982bf56addf505318c089c2640d7.s3tc.ctex"
+path.etc2="res://.godot/imported/searsia_burchellii_arm_2k.jpg-0893982bf56addf505318c089c2640d7.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Props/searsia_medium/textures/searsia_burchellii_arm_2k.jpg"
-dest_files=["res://.godot/imported/searsia_burchellii_arm_2k.jpg-0893982bf56addf505318c089c2640d7.s3tc.ctex"]
+dest_files=["res://.godot/imported/searsia_burchellii_arm_2k.jpg-0893982bf56addf505318c089c2640d7.s3tc.ctex", "res://.godot/imported/searsia_burchellii_arm_2k.jpg-0893982bf56addf505318c089c2640d7.etc2.ctex"]
 
 [params]
 

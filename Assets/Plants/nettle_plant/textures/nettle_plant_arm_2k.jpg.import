@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://chn7iew5d6g6e"
 path.s3tc="res://.godot/imported/nettle_plant_arm_2k.jpg-8df8b227938e186e95aae24d5a94e5af.s3tc.ctex"
+path.etc2="res://.godot/imported/nettle_plant_arm_2k.jpg-8df8b227938e186e95aae24d5a94e5af.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Plants/nettle_plant/textures/nettle_plant_arm_2k.jpg"
-dest_files=["res://.godot/imported/nettle_plant_arm_2k.jpg-8df8b227938e186e95aae24d5a94e5af.s3tc.ctex"]
+dest_files=["res://.godot/imported/nettle_plant_arm_2k.jpg-8df8b227938e186e95aae24d5a94e5af.s3tc.ctex", "res://.godot/imported/nettle_plant_arm_2k.jpg-8df8b227938e186e95aae24d5a94e5af.etc2.ctex"]
 
 [params]
 

@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 AuthManager="*res://Scripts/AuthManager.gd"
 Settings="*res://Scripts/settings.gd"
+VR="*res://Scenes/VRPlayer.tscn"
 
 [display]
 
@@ -152,6 +153,7 @@ toggle_cursor={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=2
 
 [shader_globals]
@@ -188,3 +190,10 @@ num_cascades={
 "type": "uint",
 "value": 0
 }
+
+[xr]
+
+openxr/enabled=true
+openxr/startup_alert=false
+shaders/enabled=true
+openxr/render_target_size_multiplier=0.8

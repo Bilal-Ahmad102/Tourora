@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ibd1lnea0fna"
 path.s3tc="res://.godot/imported/crystalline_iceplant_nor_gl_2k.jpg-b2c93365cfdfb5bf1bf81928a5d84437.s3tc.ctex"
+path.etc2="res://.godot/imported/crystalline_iceplant_nor_gl_2k.jpg-b2c93365cfdfb5bf1bf81928a5d84437.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Plants/crystalline_iceplant/textures/crystalline_iceplant_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/crystalline_iceplant_nor_gl_2k.jpg-b2c93365cfdfb5bf1bf81928a5d84437.s3tc.ctex"]
+dest_files=["res://.godot/imported/crystalline_iceplant_nor_gl_2k.jpg-b2c93365cfdfb5bf1bf81928a5d84437.s3tc.ctex", "res://.godot/imported/crystalline_iceplant_nor_gl_2k.jpg-b2c93365cfdfb5bf1bf81928a5d84437.etc2.ctex"]
 
 [params]
 

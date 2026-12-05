@@ -41,3 +41,9 @@ production/session-state/
 .scratch/
 .claude/agent-memory/
 .claude/worktrees/
+
+# Quest build output and Android Gradle template build dirs
+Build/Quest/*
+android/build/build/
+android/build/.gradle/
+android/.build_version

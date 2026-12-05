@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7j1vw3lttbko"
 path.s3tc="res://.godot/imported/suzuki_wagon_r_12.png-e94406f6f163cf3fe8a93afe352c1e46.s3tc.ctex"
+path.etc2="res://.godot/imported/suzuki_wagon_r_12.png-e94406f6f163cf3fe8a93afe352c1e46.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Babusar/Cars/Real/suzuki_wagon_r_12.png"
-dest_files=["res://.godot/imported/suzuki_wagon_r_12.png-e94406f6f163cf3fe8a93afe352c1e46.s3tc.ctex"]
+dest_files=["res://.godot/imported/suzuki_wagon_r_12.png-e94406f6f163cf3fe8a93afe352c1e46.s3tc.ctex", "res://.godot/imported/suzuki_wagon_r_12.png-e94406f6f163cf3fe8a93afe352c1e46.etc2.ctex"]
 
 [params]
 

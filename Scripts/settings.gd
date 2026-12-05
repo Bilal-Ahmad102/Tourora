@@ -46,8 +46,10 @@ func apply() -> void:
 		DisplayServer.window_set_mode(mode)
 	var preset: Dictionary = QUALITY[quality]
 	var root := get_tree().root
-	root.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if preset.scale < 1.0 else Viewport.SCALING_3D_MODE_BILINEAR
-	root.scaling_3d_scale = preset.scale
+	# FSR breaks headset rendering (black screen); VR scales with xr/openxr/render_target_size_multiplier.
+	if not root.use_xr:
+		root.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if preset.scale < 1.0 else Viewport.SCALING_3D_MODE_BILINEAR
+		root.scaling_3d_scale = preset.scale
 	root.msaa_3d = preset.msaa
 	RenderingServer.directional_soft_shadow_filter_set_quality(preset.shadows)
 	changed.emit()

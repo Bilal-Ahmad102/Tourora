@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0hxaellenq5i"
 path.s3tc="res://.godot/imported/stall_goods.png-64f2d95bc7538a1bc01d23ad9a7c228f.s3tc.ctex"
+path.etc2="res://.godot/imported/stall_goods.png-64f2d95bc7538a1bc01d23ad9a7c228f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Textures/stall_goods.png"
-dest_files=["res://.godot/imported/stall_goods.png-64f2d95bc7538a1bc01d23ad9a7c228f.s3tc.ctex"]
+dest_files=["res://.godot/imported/stall_goods.png-64f2d95bc7538a1bc01d23ad9a7c228f.s3tc.ctex", "res://.godot/imported/stall_goods.png-64f2d95bc7538a1bc01d23ad9a7c228f.etc2.ctex"]
 
 [params]
 

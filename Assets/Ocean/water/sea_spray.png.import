@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://0ovklfl86xbl"
 path.s3tc="res://.godot/imported/sea_spray.png-0d883ae26f16283c1e704df9c953d629.s3tc.ctex"
+path.etc2="res://.godot/imported/sea_spray.png-0d883ae26f16283c1e704df9c953d629.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Ocean/water/sea_spray.png"
-dest_files=["res://.godot/imported/sea_spray.png-0d883ae26f16283c1e704df9c953d629.s3tc.ctex"]
+dest_files=["res://.godot/imported/sea_spray.png-0d883ae26f16283c1e704df9c953d629.s3tc.ctex", "res://.godot/imported/sea_spray.png-0d883ae26f16283c1e704df9c953d629.etc2.ctex"]
 
 [params]
 

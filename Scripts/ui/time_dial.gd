@@ -47,12 +47,15 @@ func _ready() -> void:
 	display_time = sky.current_time
 	_make_buttons()
 
-	# Slide in from the right on start
+	# Slide in from the right on start. Animates the offsets, not position, so it still lands
+	# in the corner if the dial moves to a different-sized viewport (the VR HUD) mid-slide.
 	modulate.a = 0.0
-	position.x += 60.0
+	offset_left += 60.0
+	offset_right += 60.0
 	var intro := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	intro.tween_property(self, "modulate:a", 1.0, 0.6).set_delay(0.3)
-	intro.tween_property(self, "position:x", position.x - 60.0, 0.7).set_delay(0.3)
+	intro.tween_property(self, "offset_left", offset_left - 60.0, 0.7).set_delay(0.3)
+	intro.tween_property(self, "offset_right", offset_right - 60.0, 0.7).set_delay(0.3)
 
 
 func _make_buttons() -> void:

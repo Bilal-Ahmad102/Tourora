@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmwydq5n63r1x"
 path.s3tc="res://.godot/imported/rock_09_arm_1k.jpg-67ad553d382cdcd22f7b1068beebe508.s3tc.ctex"
+path.etc2="res://.godot/imported/rock_09_arm_1k.jpg-67ad553d382cdcd22f7b1068beebe508.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Models/rock_09/textures/rock_09_arm_1k.jpg"
-dest_files=["res://.godot/imported/rock_09_arm_1k.jpg-67ad553d382cdcd22f7b1068beebe508.s3tc.ctex"]
+dest_files=["res://.godot/imported/rock_09_arm_1k.jpg-67ad553d382cdcd22f7b1068beebe508.s3tc.ctex", "res://.godot/imported/rock_09_arm_1k.jpg-67ad553d382cdcd22f7b1068beebe508.etc2.ctex"]
 
 [params]
 

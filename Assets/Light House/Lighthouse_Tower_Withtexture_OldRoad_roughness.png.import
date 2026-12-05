@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://basapvccmiexm"
 path.s3tc="res://.godot/imported/Lighthouse_Tower_Withtexture_OldRoad_roughness.png-68bf6bc6b6ecd51849d869aea55aa407.s3tc.ctex"
+path.etc2="res://.godot/imported/Lighthouse_Tower_Withtexture_OldRoad_roughness.png-68bf6bc6b6ecd51849d869aea55aa407.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Light House/Lighthouse_Tower_Withtexture_OldRoad_roughness.png"
-dest_files=["res://.godot/imported/Lighthouse_Tower_Withtexture_OldRoad_roughness.png-68bf6bc6b6ecd51849d869aea55aa407.s3tc.ctex"]
+dest_files=["res://.godot/imported/Lighthouse_Tower_Withtexture_OldRoad_roughness.png-68bf6bc6b6ecd51849d869aea55aa407.s3tc.ctex", "res://.godot/imported/Lighthouse_Tower_Withtexture_OldRoad_roughness.png-68bf6bc6b6ecd51849d869aea55aa407.etc2.ctex"]
 
 [params]
 

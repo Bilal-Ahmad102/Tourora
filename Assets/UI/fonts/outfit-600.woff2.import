@@ -2,7 +2,7 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://btwiroj5o2ckm"
+uid="uid://bvunj5bxu4lqe"
 path="res://.godot/imported/outfit-600.woff2-61fbac1668941285ffa33d6cd57ae4fd.fontdata"
 
 [deps]
@@ -27,7 +27,7 @@ subpixel_positioning=4
 keep_rounding_remainders=true
 oversampling=0.0
 Fallbacks=null
-fallbacks=[]
+fallbacks=[Resource("uid://bmktr13wy0snm", "res://Assets/UI/fonts/NotoSansJP-SemiBold.ttf"), Resource("uid://c8voehqarb3qg", "res://Assets/UI/fonts/NotoSansSC-SemiBold.ttf")]
 Compress=null
 compress=true
 preload=[]

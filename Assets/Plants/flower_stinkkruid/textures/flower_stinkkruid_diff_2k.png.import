@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bblmq0umsgkjs"
 path.s3tc="res://.godot/imported/flower_stinkkruid_diff_2k.png-95d1ce0932e9ab3133f6a55b61805d0e.s3tc.ctex"
+path.etc2="res://.godot/imported/flower_stinkkruid_diff_2k.png-95d1ce0932e9ab3133f6a55b61805d0e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Plants/flower_stinkkruid/textures/flower_stinkkruid_diff_2k.png"
-dest_files=["res://.godot/imported/flower_stinkkruid_diff_2k.png-95d1ce0932e9ab3133f6a55b61805d0e.s3tc.ctex"]
+dest_files=["res://.godot/imported/flower_stinkkruid_diff_2k.png-95d1ce0932e9ab3133f6a55b61805d0e.s3tc.ctex", "res://.godot/imported/flower_stinkkruid_diff_2k.png-95d1ce0932e9ab3133f6a55b61805d0e.etc2.ctex"]
 
 [params]
 

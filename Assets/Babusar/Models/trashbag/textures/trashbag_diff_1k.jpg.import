@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c872kaxom7rm1"
 path.s3tc="res://.godot/imported/trashbag_diff_1k.jpg-8b6c80480b3d1824852368152c801ddf.s3tc.ctex"
+path.etc2="res://.godot/imported/trashbag_diff_1k.jpg-8b6c80480b3d1824852368152c801ddf.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Babusar/Models/trashbag/textures/trashbag_diff_1k.jpg"
-dest_files=["res://.godot/imported/trashbag_diff_1k.jpg-8b6c80480b3d1824852368152c801ddf.s3tc.ctex"]
+dest_files=["res://.godot/imported/trashbag_diff_1k.jpg-8b6c80480b3d1824852368152c801ddf.s3tc.ctex", "res://.godot/imported/trashbag_diff_1k.jpg-8b6c80480b3d1824852368152c801ddf.etc2.ctex"]
 
 [params]
 

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://hy5470p8wt2a"
 path.s3tc="res://.godot/imported/toyota_corolla_21.png-3496b4ab6717c6c67c722fab8832ebc5.s3tc.ctex"
+path.etc2="res://.godot/imported/toyota_corolla_21.png-3496b4ab6717c6c67c722fab8832ebc5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Babusar/Cars/Real/toyota_corolla_21.png"
-dest_files=["res://.godot/imported/toyota_corolla_21.png-3496b4ab6717c6c67c722fab8832ebc5.s3tc.ctex"]
+dest_files=["res://.godot/imported/toyota_corolla_21.png-3496b4ab6717c6c67c722fab8832ebc5.s3tc.ctex", "res://.godot/imported/toyota_corolla_21.png-3496b4ab6717c6c67c722fab8832ebc5.etc2.ctex"]
 
 [params]
 

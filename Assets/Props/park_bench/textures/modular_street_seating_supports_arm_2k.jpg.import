@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://47lkn1olu4vx"
 path.s3tc="res://.godot/imported/modular_street_seating_supports_arm_2k.jpg-ae37dd1564253bca77f7aeb7a7896d4d.s3tc.ctex"
+path.etc2="res://.godot/imported/modular_street_seating_supports_arm_2k.jpg-ae37dd1564253bca77f7aeb7a7896d4d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Props/park_bench/textures/modular_street_seating_supports_arm_2k.jpg"
-dest_files=["res://.godot/imported/modular_street_seating_supports_arm_2k.jpg-ae37dd1564253bca77f7aeb7a7896d4d.s3tc.ctex"]
+dest_files=["res://.godot/imported/modular_street_seating_supports_arm_2k.jpg-ae37dd1564253bca77f7aeb7a7896d4d.s3tc.ctex", "res://.godot/imported/modular_street_seating_supports_arm_2k.jpg-ae37dd1564253bca77f7aeb7a7896d4d.etc2.ctex"]
 
 [params]
 

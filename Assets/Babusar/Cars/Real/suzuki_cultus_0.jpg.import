@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwdu2uty8c1ri"
 path.s3tc="res://.godot/imported/suzuki_cultus_0.jpg-8128ee2086d5bb08076d3d3136a53a13.s3tc.ctex"
+path.etc2="res://.godot/imported/suzuki_cultus_0.jpg-8128ee2086d5bb08076d3d3136a53a13.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assets/Babusar/Cars/Real/suzuki_cultus_0.jpg"
-dest_files=["res://.godot/imported/suzuki_cultus_0.jpg-8128ee2086d5bb08076d3d3136a53a13.s3tc.ctex"]
+dest_files=["res://.godot/imported/suzuki_cultus_0.jpg-8128ee2086d5bb08076d3d3136a53a13.s3tc.ctex", "res://.godot/imported/suzuki_cultus_0.jpg-8128ee2086d5bb08076d3d3136a53a13.etc2.ctex"]
 
 [params]
 

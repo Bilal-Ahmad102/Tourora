@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://yvcwxsnj2ri6"
 path.s3tc="res://.godot/imported/island_tree_02_branches_nor_gl_2k.jpg-35c108e94a69de648b1e2f6bfc7d189c.s3tc.ctex"
+path.etc2="res://.godot/imported/island_tree_02_branches_nor_gl_2k.jpg-35c108e94a69de648b1e2f6bfc7d189c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Props/island_tree_02/textures/island_tree_02_branches_nor_gl_2k.jpg"
-dest_files=["res://.godot/imported/island_tree_02_branches_nor_gl_2k.jpg-35c108e94a69de648b1e2f6bfc7d189c.s3tc.ctex"]
+dest_files=["res://.godot/imported/island_tree_02_branches_nor_gl_2k.jpg-35c108e94a69de648b1e2f6bfc7d189c.s3tc.ctex", "res://.godot/imported/island_tree_02_branches_nor_gl_2k.jpg-35c108e94a69de648b1e2f6bfc7d189c.etc2.ctex"]
 
 [params]
 

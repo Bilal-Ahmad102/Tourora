@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://w7ie7qd5bf5w"
 path.s3tc="res://.godot/imported/flower_heliophila_diff_2k.png-7b4ec0549ccb3134cf58bc60bf86e8d9.s3tc.ctex"
+path.etc2="res://.godot/imported/flower_heliophila_diff_2k.png-7b4ec0549ccb3134cf58bc60bf86e8d9.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Plants/flower_heliophila/textures/flower_heliophila_diff_2k.png"
-dest_files=["res://.godot/imported/flower_heliophila_diff_2k.png-7b4ec0549ccb3134cf58bc60bf86e8d9.s3tc.ctex"]
+dest_files=["res://.godot/imported/flower_heliophila_diff_2k.png-7b4ec0549ccb3134cf58bc60bf86e8d9.s3tc.ctex", "res://.godot/imported/flower_heliophila_diff_2k.png-7b4ec0549ccb3134cf58bc60bf86e8d9.etc2.ctex"]
 
 [params]
 

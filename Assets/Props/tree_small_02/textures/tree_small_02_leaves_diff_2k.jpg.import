@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cpc1qbeno28hg"
 path.s3tc="res://.godot/imported/tree_small_02_leaves_diff_2k.jpg-5d24829086ef74af9acbea5100e1d0fa.s3tc.ctex"
+path.etc2="res://.godot/imported/tree_small_02_leaves_diff_2k.jpg-5d24829086ef74af9acbea5100e1d0fa.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Props/tree_small_02/textures/tree_small_02_leaves_diff_2k.jpg"
-dest_files=["res://.godot/imported/tree_small_02_leaves_diff_2k.jpg-5d24829086ef74af9acbea5100e1d0fa.s3tc.ctex"]
+dest_files=["res://.godot/imported/tree_small_02_leaves_diff_2k.jpg-5d24829086ef74af9acbea5100e1d0fa.s3tc.ctex", "res://.godot/imported/tree_small_02_leaves_diff_2k.jpg-5d24829086ef74af9acbea5100e1d0fa.etc2.ctex"]
 
 [params]
 
