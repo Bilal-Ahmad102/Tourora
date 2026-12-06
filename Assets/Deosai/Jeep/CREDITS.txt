@@ -1,0 +1,3 @@
+jeep.glb: "Jeep" by Zsky, CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+Source: https://poly.pizza/m/AcSdGGrgYP
+Used unchanged, as the open jeep driven round the Deosai Plains.

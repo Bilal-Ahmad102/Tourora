@@ -1,0 +1,15 @@
+All characters by Quaternius, CC0 1.0 public domain, downloaded from Poly Pizza (https://poly.pizza).
+Clothes and skin are recoloured per map by Scripts/npc.gd.
+
+man.glb                - "Man"  https://poly.pizza/m/HMnuH5geEG
+man_suit.glb           - "Man in Suit"  https://poly.pizza/m/mQnGoME1ez
+woman.glb              - "Woman"  https://poly.pizza/m/AQsd9ngvKU
+woman_casual.glb       - "Woman Casual"  https://poly.pizza/m/jpKRgGDxhk
+woman_dress.glb        - "Woman in Dress"  https://poly.pizza/m/zMyPlQXBzq
+casual.glb             - "Casual Character"  https://poly.pizza/m/kZ3DmIoGip
+beach.glb              - "Beach Character"  https://poly.pizza/m/DojKLcO34E
+hoodie.glb             - "Hoodie Character"  https://poly.pizza/m/gKLBoRsyKe
+woman_long_hair.glb    - "Animated Woman"  https://poly.pizza/m/qJ2gsTUBHL
+worker.glb             - "Worker"  https://poly.pizza/m/Yg2bQZO6Hj
+farmer.glb             - "Farmer"  https://poly.pizza/m/7pn3R6hPvE
+business_man.glb       - "Business Man"  https://poly.pizza/m/JFrLIKqvCH

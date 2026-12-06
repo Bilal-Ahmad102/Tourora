@@ -52,6 +52,12 @@
 [ext_resource type="Texture2D" path="res://Assets/Textures/rocky_trail/rocky_trail_nor_gl_2k.jpg" id="trail_nor"]
 [ext_resource type="Script" uid="uid://by7r1rerskric" path="res://Scripts/narration_point.gd" id="narration"]
 
+[ext_resource type="Script" path="res://Scripts/npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/man.glb" id="npc_man"]
+[ext_resource type="PackedScene" path="res://Assets/Deosai/Jeep/jeep.glb" id="npc_jeep"]
+[sub_resource type="BoxShape3D" id="npc_jeep_box"]
+size = Vector3(1.6, 1.2, 3.6)
+
 [sub_resource type="CylinderShape3D" id="narration_zone"]
 height = 6.0
 radius = 4.0
@@ -517,3 +523,29 @@ poi_id = "deosai"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AudioGuide"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("narration_zone")
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Jeep" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, 735.00, 13.00, -162.00)
+script = ExtResource("npc")
+model = ExtResource("npc_jeep")
+mode = "walk"
+route = PackedVector3Array(0.00, 0, 20.00, -6.00, 0, 25.00, -18.00, 0, 25.00, -24.00, 0, 20.00, -24.00, 0, 0.00, -18.00, 0, -5.00, -6.00, 0, -5.00)
+loop = true
+speed = 5.0
+pause = 0.0
+height = 1.85
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCs/Jeep"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("npc_jeep_box")
+
+[node name="Driver" type="AnimatableBody3D" parent="NPCs/Jeep"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -0.33, 0.22, 0.12)
+script = ExtResource("npc")
+model = ExtResource("npc_man")
+mode = "sit"
+colors = {"Shirt": Color(0.48, 0.40, 0.30, 1), "Pants": Color(0.48, 0.40, 0.30, 1), "Socks": Color(0.48, 0.40, 0.30, 1), "Skin": Color(0.70, 0.50, 0.36, 1), "Hair": Color(0.08, 0.06, 0.05, 1)}
+on_ground = false
+solid = false

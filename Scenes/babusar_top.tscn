@@ -88,6 +88,12 @@
 [ext_resource type="Texture2D" path="res://Assets/Babusar/Textures/canvas.png" id="canvas_tex"]
 [ext_resource type="Script" uid="uid://by7r1rerskric" path="res://Scripts/narration_point.gd" id="narration"]
 
+[ext_resource type="Script" path="res://Scripts/npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/casual.glb" id="npc_casual"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/farmer.glb" id="npc_farmer"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/man.glb" id="npc_man"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/woman_long_hair.glb" id="npc_woman_long_hair"]
+
 [sub_resource type="CylinderShape3D" id="narration_zone"]
 height = 6.0
 radius = 4.0
@@ -541,3 +547,41 @@ poi_id = "babusar_top"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AudioGuide"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("narration_zone")
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Vendor" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, 40.00, -1.30, -1.60)
+script = ExtResource("npc")
+model = ExtResource("npc_farmer")
+colors = {"LightBlue": Color(0.90, 0.88, 0.80, 1), "Brown": Color(0.90, 0.88, 0.80, 1), "Brown2": Color(0.30, 0.20, 0.12, 1), "Skin": Color(0.70, 0.50, 0.36, 1)}
+
+[node name="Customer" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 40.00, -1.30, -3.00)
+script = ExtResource("npc")
+model = ExtResource("npc_casual")
+colors = {"White": Color(0.62, 0.72, 0.82, 1), "LightBlue": Color(0.62, 0.72, 0.82, 1), "Red_Dark": Color(0.30, 0.20, 0.12, 1), "Skin": Color(0.55, 0.37, 0.25, 1), "Hair": Color(0.08, 0.06, 0.05, 1)}
+
+[node name="ChaiDrinker" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(0.9982, 0, 0.0600, 0, 1, 0, -0.0600, 0, 0.9982, 41.71, -1.22, 13.64)
+script = ExtResource("npc")
+model = ExtResource("npc_man")
+mode = "sit"
+colors = {"Shirt": Color(0.55, 0.52, 0.45, 1), "Pants": Color(0.55, 0.52, 0.45, 1), "Socks": Color(0.55, 0.52, 0.45, 1), "Skin": Color(0.78, 0.58, 0.43, 1), "Hair": Color(0.08, 0.06, 0.05, 1)}
+on_ground = false
+
+[node name="Shopper" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 44.00, -1.50, 6.00)
+script = ExtResource("npc")
+model = ExtResource("npc_woman_long_hair")
+mode = "walk"
+route = PackedVector3Array(13.00, 0.00, 0.00)
+colors = {"White": Color(0.85, 0.35, 0.55, 1), "Orange": Color(0.85, 0.35, 0.55, 1), "Skin": Color(0.78, 0.58, 0.43, 1), "Hair_Blond": Color(0.08, 0.06, 0.05, 1), "Hair_Brown": Color(0.08, 0.06, 0.05, 1)}
+
+[node name="Traveller" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 30.00, -1.00, -4.50)
+script = ExtResource("npc")
+model = ExtResource("npc_casual")
+mode = "walk"
+route = PackedVector3Array(25.00, 0.00, 0.00)
+colors = {"White": Color(0.95, 0.95, 0.93, 1), "LightBlue": Color(0.95, 0.95, 0.93, 1), "Red_Dark": Color(0.30, 0.20, 0.12, 1), "Skin": Color(0.70, 0.50, 0.36, 1), "Hair": Color(0.08, 0.06, 0.05, 1)}

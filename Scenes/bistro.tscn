@@ -35,6 +35,13 @@
 [ext_resource type="Material" path="res://Materials/windowlight.tres" id="glow_12"]
 [ext_resource type="Script" uid="uid://by7r1rerskric" path="res://Scripts/narration_point.gd" id="narration"]
 
+[ext_resource type="Script" path="res://Scripts/npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/business_man.glb" id="npc_business_man"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/man.glb" id="npc_man"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/man_suit.glb" id="npc_man_suit"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/woman_casual.glb" id="npc_woman_casual"]
+[ext_resource type="PackedScene" path="res://Assets/Characters/woman_dress.glb" id="npc_woman_dress"]
+
 [sub_resource type="CylinderShape3D" id="narration_zone"]
 height = 6.0
 radius = 4.0
@@ -254,3 +261,43 @@ poi_id = "bistro"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AudioGuide"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("narration_zone")
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Diner" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(0.0000, 0, -1.0000, 0, 1, 0, 1.0000, 0, 0.0000, -8.70, 0.00, -1.80)
+script = ExtResource("npc")
+model = ExtResource("npc_man_suit")
+mode = "sit"
+colors = {"Skin": Color(0.96, 0.80, 0.69, 1), "Shirt": Color(0.16, 0.19, 0.30, 1), "Pants": Color(0.20, 0.20, 0.22, 1), "Hair": Color(0.30, 0.22, 0.15, 1)}
+on_ground = false
+
+[node name="DinerFriend" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -10.40, 0.00, -1.80)
+script = ExtResource("npc")
+model = ExtResource("npc_woman_dress")
+mode = "sit"
+colors = {"Skin": Color(0.89, 0.70, 0.56, 1), "Dress": Color(0.45, 0.07, 0.12, 1), "Hair": Color(0.20, 0.12, 0.06, 1)}
+on_ground = false
+
+[node name="Waiter" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -12.00, 0.00, -0.50)
+script = ExtResource("npc")
+model = ExtResource("npc_business_man")
+colors = {"Skin": Color(0.78, 0.58, 0.43, 1), "Suit": Color(0.05, 0.05, 0.05, 1), "White": Color(0.95, 0.95, 0.95, 1), "Tie": Color(0.05, 0.05, 0.05, 1)}
+
+[node name="Stroller" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.00, 0.00, 2.00)
+script = ExtResource("npc")
+model = ExtResource("npc_woman_casual")
+mode = "walk"
+route = PackedVector3Array(0.00, 0.00, -17.00)
+colors = {"Skin": Color(0.96, 0.80, 0.69, 1), "Shirt": Color(0.85, 0.82, 0.74, 1), "Pants": Color(0.16, 0.22, 0.36, 1), "Hair": Color(0.40, 0.25, 0.12, 1)}
+
+[node name="Passerby" type="AnimatableBody3D" parent="NPCs"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -14.00, 0.00, 2.50)
+script = ExtResource("npc")
+model = ExtResource("npc_man")
+mode = "walk"
+route = PackedVector3Array(-14.00, 0.00, 0.00)
+colors = {"Skin": Color(0.55, 0.37, 0.25, 1), "Shirt": Color(0.20, 0.30, 0.50, 1), "Pants": Color(0.75, 0.68, 0.55, 1), "Socks": Color(0.75, 0.68, 0.55, 1), "Hair": Color(0.08, 0.06, 0.05, 1)}
