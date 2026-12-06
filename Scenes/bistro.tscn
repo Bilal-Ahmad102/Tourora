@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://b4tkplvh7fq40" path="res://addons/sky_3d/src/SkyDome.gd" id="37_m62fh"]
 [ext_resource type="Script" uid="uid://cjmkcj8hwm7ts" path="res://addons/sky_3d/src/TimeOfDay.gd" id="38_ol86x"]
 [ext_resource type="Script" uid="uid://nyr3s0x4q58p" path="res://Scripts/ambient_audio.gd" id="ambient_audio"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/bistro_cafe.ogg" id="local_day"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/bistro_night.ogg" id="local_night"]
 [ext_resource type="PackedScene" uid="uid://dyyxe0wfb6oyr" path="res://Player/Player.tscn" id="player"]
 [ext_resource type="Script" uid="uid://deo0gxkmk2ahd" path="res://addons/sky_3d/src/Sky3D.gd" id="sky"]
 [ext_resource type="Script" uid="uid://d165lmmxkrq2q" path="res://Scripts/time_of_day_ui.gd" id="todui"]
@@ -17,8 +19,6 @@
 [ext_resource type="Script" path="res://Scripts/night_lights.gd" id="night_lights"]
 [ext_resource type="Script" path="res://Scripts/ui/pause_menu.gd" id="pause_menu"]
 [ext_resource type="PackedScene" path="res://Scenes/BistroLevel.tscn" id="level"]
-[ext_resource type="AudioStream" path="res://Audio/day_bg.ogg" id="city_day"]
-[ext_resource type="AudioStream" path="res://Audio/night_bg.ogg" id="city_night"]
 [ext_resource type="PackedScene" path="res://Scenes/BistroProps/wall_flag.tscn" id="wall_flag"]
 [ext_resource type="Material" path="res://Materials/Miscellaneous/Shopsign_Pharmacy_Emissive.tres" id="glow_0"]
 [ext_resource type="Material" path="res://Materials/Miscellaneous/Shopsign_Book_Store_Emissive.tres" id="glow_1"]
@@ -238,8 +238,9 @@ script = ExtResource("ambient_audio")
 sky = NodePath("../Sky3D")
 weather = NodePath("../WeatherManager")
 grass_wind = false
-city_day = ExtResource("city_day")
-city_night = ExtResource("city_night")
+countryside = false
+local_day = ExtResource("local_day")
+local_night = ExtResource("local_night")
 
 [node name="PauseMenu" type="CanvasLayer" parent="." node_paths=PackedStringArray("sky")]
 script = ExtResource("pause_menu")

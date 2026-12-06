@@ -20,3 +20,20 @@ stream.ogg       - Mountain stream #1 (2754), by Pierre SIBANARCO, BigSoundBank,
 thunder_storm_1.ogg and thunder_storm_2.ogg are the two thunderclaps of "Heavy_Thunderstorm_with_Rain.wav"
 by Audeption (https://freesound.org/people/Audeption/sounds/698811/), CC0 public domain, cut at 6 s
 with short fades and leveled to the other thunder files.
+
+Per-map backgrounds, all CC0 public domain from Freesound (128 kbps previews). Each is cut into a
+loop whose first 3 s crossfade with the 3 s after its end, made mono, limited to -6 dB peak and
+levelled to about -31 dB mean like the layers above. They were picked to be led by voices, clinks,
+birds and animals rather than steady noise, which sounds like surf.
+
+bistro_cafe.ogg    - "OUTSIDE QUIET CAFE : RESTAURANT, CROCKERY Stereo atmos" by Anya_Media, 100 s loop
+                     https://freesound.org/people/Anya_Media/sounds/437462/
+bistro_night.ogg   - Audio/night_bg.ogg from the Bistro demo, made mono and raised 16.5 dB.
+babusar_bazaar.ogg - "ambience street Pakistan Thar Desert Town Horns cars crowds" by ghettodrone
+                     (https://freesound.org/people/ghettodrone/sounds/132073/), a 40 s loop, with
+                     babusar_flags.ogg 3 dB quieter under it.
+babusar_flags.ogg  - "A flag flapping in the wind, at the small village of Assem Souk, in the High
+                     Atlas" by felix.blume (https://freesound.org/people/felix.blume/sounds/154794/),
+                     a 40 s loop.
+deosai_meadow.ogg  - "Marmot and black grouse in the Devoluy mountain" by Sacha.Julien, 120 s loop
+                     https://freesound.org/people/Sacha.Julien/sounds/740057/

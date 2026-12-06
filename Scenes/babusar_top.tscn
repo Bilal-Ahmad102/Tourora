@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://b4tkplvh7fq40" path="res://addons/sky_3d/src/SkyDome.gd" id="37_m62fh"]
 [ext_resource type="Script" uid="uid://cjmkcj8hwm7ts" path="res://addons/sky_3d/src/TimeOfDay.gd" id="38_ol86x"]
 [ext_resource type="Script" uid="uid://nyr3s0x4q58p" path="res://Scripts/ambient_audio.gd" id="ambient_audio"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/babusar_bazaar.ogg" id="local_day"]
+[ext_resource type="AudioStream" path="res://Assets/Audio/babusar_flags.ogg" id="local_night"]
 [ext_resource type="PackedScene" uid="uid://dyyxe0wfb6oyr" path="res://Player/Player.tscn" id="player"]
 [ext_resource type="Script" uid="uid://deo0gxkmk2ahd" path="res://addons/sky_3d/src/Sky3D.gd" id="sky"]
 [ext_resource type="Script" uid="uid://d165lmmxkrq2q" path="res://Scripts/time_of_day_ui.gd" id="todui"]
@@ -522,6 +524,10 @@ weather = NodePath("../WeatherManager")
 script = ExtResource("ambient_audio")
 sky = NodePath("../Sky3D")
 weather = NodePath("../WeatherManager")
+grass_wind = false
+countryside = false
+local_day = ExtResource("local_day")
+local_night = ExtResource("local_night")
 
 [node name="PauseMenu" type="CanvasLayer" parent="." node_paths=PackedStringArray("sky")]
 script = ExtResource("pause_menu")

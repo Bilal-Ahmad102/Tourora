@@ -15,9 +15,12 @@ extends Node
 ## Water on ground lower than this counts as lakeshore and plays softer, as still water doesn't
 ## babble like a stream. The default treats all water as streams.
 @export var river_min_height := -1000000.0
-## City background by day and by night, for street maps such as the Bistro. Leave empty to mute.
-@export var city_day: AudioStream
-@export var city_night: AudioStream
+## Countryside birds by day and crickets by night. Off for streets and high mountains, where they don't belong.
+@export var countryside := true
+## The map's own background by day and by night: a street, a bazaar, marmots. Leave empty to mute.
+## Recordings are levelled to the layers above (Assets/Audio/CREDITS.txt), so they play at 0 dB.
+@export var local_day: AudioStream
+@export var local_night: AudioStream
 
 ## Seconds for a layer to fade fully in or out
 const FADE = 4.0
@@ -31,9 +34,6 @@ const INLAND_VOLUME = 0.25
 const NEAR_WATER = 3.0
 const FAR_WATER = 25.0
 const LAKE_VOLUME = 0.3
-## Loudness offset in dB for the city layers. The Bistro pack mixes its backgrounds to -48 dB,
-## about 16 dB quieter than the birds and night layers here.
-const CITY_VOLUME = 16.0
 ## File and loudness offset in dB for each looping layer, so the recordings sit at similar levels
 const LAYERS = {
 	"ocean": ["ocean_cliff.ogg", -2.0],
@@ -67,8 +67,8 @@ func _ready() -> void:
 		player.play(randf() * player.stream.get_length())
 		players[layer] = player
 		levels[layer] = 0.0
-	_add_city("city_day", city_day)
-	_add_city("city_night", city_night)
+	_add_local("local_day", local_day)
+	_add_local("local_night", local_night)
 	# Picks one of the thunder recordings at a slightly random pitch on each play
 	var thunders := AudioStreamRandomizer.new()
 	for clip in THUNDER:
@@ -93,22 +93,22 @@ func _process(delta: float) -> void:
 		"wind_grass": (0.4 + 0.6 * clampf(preset.wind / 5.0, 0.0, 1.0)) if grass_wind else 0.0,
 		"wind_strong": strong_wind,
 		"rain": sqrt(preset.rain),
-		"birds": day * (1.0 - wet) * (1.0 - 0.7 * strong_wind),
+		"birds": day * (1.0 - wet) * (1.0 - 0.7 * strong_wind) if countryside else 0.0,
 		"gulls": day * (1.0 - wet) * 0.8 * sea,
-		"night": (1.0 - day) * (1.0 - wet),
+		"night": (1.0 - day) * (1.0 - wet) if countryside else 0.0,
 		"water": _water_nearness(),
-		# Rain masks the street a little but doesn't silence it
-		"city_day": day * (1.0 - 0.5 * wet),
-		"city_night": (1.0 - day) * (1.0 - 0.5 * wet),
+		# Rain masks the place a little but doesn't silence it
+		"local_day": day * (1.0 - 0.5 * wet),
+		"local_night": (1.0 - day) * (1.0 - 0.5 * wet),
 	}
 	for layer in players:
-		var offset: float = LAYERS[layer][1] if LAYERS.has(layer) else CITY_VOLUME
+		var offset: float = LAYERS[layer][1] if LAYERS.has(layer) else 0.0
 		levels[layer] = move_toward(levels[layer], targets[layer], delta / FADE)
 		players[layer].volume_db = maxf(linear_to_db(levels[layer]), -80.0) + offset
 
 
-## Adds a looping city layer when the map sets one
-func _add_city(layer: String, stream: AudioStream) -> void:
+## Adds a looping local layer when the map sets one
+func _add_local(layer: String, stream: AudioStream) -> void:
 	if not stream:
 		return
 	var player := AudioStreamPlayer.new()
